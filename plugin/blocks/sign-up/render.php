@@ -50,7 +50,7 @@ $euteajudo_terms   = \EuTeAjudo\Site\ContentPages::url( \EuTeAjudo\Site\ContentP
 			<label class="eta-choice"><input type="radio" name="age" value="adult"<?php checked( FormState::value( 'age' ), 'adult' ); ?><?php echo View::invalid_attr( 'age' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static attribute. ?>> <?php esc_html_e( 'I am 18 or older', 'euteajudo' ); ?></label>
 			<label class="eta-choice"><input type="radio" name="age" value="minor"> <?php esc_html_e( 'I am under 18', 'euteajudo' ); ?></label>
 			<label class="eta-choice"><input type="checkbox" name="consent" value="1"<?php checked( FormState::value( 'consent' ), '1' ); ?><?php echo View::invalid_attr( 'consent', 'eta-consent-note' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>> <span>
-				<?php esc_html_e( 'I agree that an artificial intelligence made to welcome people reads what I write so it can reply to me, including through services outside Brazil.', 'euteajudo' ); ?>
+				<?php esc_html_e( 'I agree that an artificial intelligence made to welcome people, and Helpers approved by the site, read what I write so they can reply to me. The artificial intelligence may use services outside Brazil.', 'euteajudo' ); ?>
 				<?php
 				if ( '' !== $euteajudo_privacy && '' !== $euteajudo_terms ) {
 					printf(

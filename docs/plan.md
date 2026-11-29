@@ -121,9 +121,9 @@ Pronto quando: um trecho suspeito fica em análise, o veredito o devolve ou o re
 Objetivo: abrir o site já com Ajudadores aprovados pelo Administrador ([ADR 0011](adr/0011-human-helpers.md)).
 
 1. Papel Ajudador, Candidatura em "Quero ajudar" e aprovação no painel (feito na 0.16.0).
-2. Pedidos para ajudar (só Resumo e Categoria, sem Gravidade crítica), Ver o Pedido (registrado) e Entrar para ajudar.
-3. Conversa com várias pessoas e Conversas que acompanho.
-4. Aberto a novos Ajudadores (o Amigo escolhe).
+2. Pedidos para ajudar (só Resumo e Categoria, sem Gravidade crítica), Ver o Pedido (registrado) e Entrar para ajudar (feito na 0.17.0).
+3. Conversa com várias pessoas e Conversas que acompanho (feito na 0.17.0).
+4. Aberto a novos Ajudadores (o Amigo escolhe; feito na 0.17.0).
 5. Busca, filtros e paginação em Meus pedidos, Pedidos para ajudar e Conversas que acompanho.
 6. Desconforto, Afastamento e Denúncia.
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { signedInFriend } from './support/helpers.js';
+import { signedInFriend, wp } from './support/helpers.js';
 
 /*
  * Applying to be a Helper and the administrator's decision (ADR 0011).
@@ -87,5 +87,86 @@ test.describe( 'Helper applications', () => {
 			'Você é Ajudador'
 		);
 		expect( email ).toContain( '@' );
+	} );
+
+	test( 'a Helper finds a request by its summary, joins, replies, and the author closes it to new Helpers', async ( {
+		page,
+		browser,
+		request,
+	}, testInfo ) => {
+		await signedInFriend( page, request, testInfo, 'author-h' );
+		await page.goto( '/escrever/' );
+		await page.getByLabel( 'Título' ).fill( 'Pedido para Ajudadores' );
+		await page
+			.getByLabel( 'O que está acontecendo?' )
+			.fill( 'Texto que o Ajudador lê antes de decidir.' );
+		await page.getByRole( 'button', { name: 'Enviar pedido' } ).click();
+		const code = new URL( page.url() ).pathname
+			.split( '/' )
+			.filter( Boolean )
+			.pop();
+		const summary = `Resumo de teste ${ testInfo.project.name } ${ Date.now() }`;
+		wp( 'euteajudo', 'summary', code, summary );
+
+		const helperContext = await browser.newContext( {
+			ignoreHTTPSErrors: true,
+		} );
+		const helper = await helperContext.newPage();
+		const helperEmail = await signedInFriend(
+			helper,
+			request,
+			testInfo,
+			'helper-h'
+		);
+		wp( 'user', 'set-role', helperEmail, 'eta_helper' );
+
+		await helper.goto( '/ajudar/' );
+		const item = helper.locator( '.eta-board li', { hasText: summary } );
+		await expect( item ).toBeVisible();
+		await expect( item ).not.toContainText( 'Pedido para Ajudadores' );
+		const a11y = await new AxeBuilder( { page: helper } ).analyze();
+		expect(
+			a11y.violations
+				.filter( ( v ) =>
+					[ 'serious', 'critical' ].includes( v.impact )
+				)
+				.map( ( v ) => v.id )
+		).toEqual( [] );
+
+		await item.getByRole( 'link' ).click();
+		await expect( helper ).toHaveURL( new RegExp( `/ajudar/${ code }/$` ) );
+		await expect( helper.locator( '.eta-msg-request' ) ).toContainText(
+			'Texto que o Ajudador lê'
+		);
+		await expect( helper.getByLabel( 'Responder' ) ).toHaveCount( 0 );
+		await helper
+			.getByRole( 'button', { name: 'Quero ajudar neste pedido' } )
+			.click();
+		await helper
+			.getByLabel( 'Responder' )
+			.fill( 'Oi. Estou aqui com você.' );
+		await helper.getByRole( 'button', { name: 'Enviar resposta' } ).click();
+		await expect( helper.locator( '.eta-msg-mine' ).last() ).toContainText(
+			'Estou aqui com você'
+		);
+
+		await page.reload();
+		await expect( page.locator( '.eta-msg-other' ).last() ).toContainText(
+			'Estou aqui com você'
+		);
+		await page
+			.getByRole( 'button', { name: 'Deixar só quem já está aqui' } )
+			.click();
+		await expect(
+			page.getByRole( 'button', { name: 'Abrir para novos Ajudadores' } )
+		).toBeVisible();
+
+		await helper.reload();
+		await expect( helper.getByLabel( 'Responder' ) ).toBeVisible();
+		await helper.goto( '/ajudar/' );
+		await expect(
+			helper.locator( '.eta-board li', { hasText: summary } )
+		).toHaveCount( 0 );
+		await helperContext.close();
 	} );
 } );

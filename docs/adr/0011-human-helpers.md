@@ -20,6 +20,15 @@ O MVP previa só o Agente de IA respondendo e deixava os Ajudadores humanos para
 - **Aberto a novos Ajudadores (sim ou não):** com "não", o Pedido sai da lista e só quem já entrou continua. O Amigo muda quando quiser.
 - O Desconforto e o Afastamento do glossário (tirar um Ajudador da conversa) entram numa etapa seguinte.
 
+## Como ficou na tela
+
+- A página "Ajudar" (`/ajudar/`, no menu só para Ajudadores) tem duas abas: "Pedidos para ajudar" e "Conversas que acompanho", com paginação de 20 em 20. A lista de Pedidos mostra Resumo, Categoria principal, quantos Ajudadores já estão e a data; os mais antigos primeiro. Um Pedido só entra nela depois da Triagem (precisa de Resumo) e sem verificação de privacidade pendente.
+- O Ajudador abre a conversa em `/ajudar/<código>/`; o autor continua em `/meus-pedidos/<código>/`. Antes de entrar, o Ajudador vê o Resumo, a conversa inteira e o botão "Quero ajudar neste pedido", sem campo de resposta. Depois de entrar, responde e pode "Deixar de acompanhar"; o que escreveu fica.
+- O autor vê "Quem pode entrar" na conversa, com o botão para deixar só quem já está ou abrir de novo. O autor nunca vê o Resumo.
+- Quando o autor escreve, cada Ajudador da conversa recebe um e-mail sem conteúdo, e só um até abrir a conversa de novo. Quando um Ajudador escreve, o autor recebe o aviso de Resposta nova de sempre.
+- No painel, a caixa "Pedido" mostra os Ajudadores com a data de entrada, se o Pedido está fechado a novos e cada abertura por Ajudador que estava decidindo.
+- O consentimento do cadastro (versão 2026-11-29), o aviso na conversa, a Política de privacidade e os Termos de uso dizem que Ajudadores aprovados também leem e respondem.
+
 ## Agente e privacidade
 
 - O Agente continua respondendo mesmo com Ajudadores na conversa.
@@ -31,9 +40,9 @@ Meus pedidos, Pedidos para ajudar e Conversas que acompanho têm busca, filtros 
 
 ## Etapas
 
-1. Papel Ajudador, candidatura e aprovação no painel.
-2. Pedidos para ajudar, Ver o Pedido e Entrar para ajudar.
-3. Conversa com várias pessoas e Conversas que acompanho.
-4. Aberto a novos Ajudadores.
+1. Papel Ajudador, candidatura e aprovação no painel (0.16.0).
+2. Pedidos para ajudar, Ver o Pedido e Entrar para ajudar (0.17.0).
+3. Conversa com várias pessoas e Conversas que acompanho (0.17.0).
+4. Aberto a novos Ajudadores (0.17.0).
 5. Busca, filtros e paginação nas três listas.
 6. Desconforto, Afastamento e Denúncia.

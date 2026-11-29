@@ -244,7 +244,8 @@
 		bottom: 0;
 		z-index: 50;
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr; /* Three items, or four for Helpers, always on one row. */
 		gap: 0;
 		background: var(--wp--preset--color--surface);
 		border-top: 1px solid var(--wp--preset--color--line);
@@ -302,4 +303,60 @@
 }
 .eta-application dd {
 	margin: 0;
+}
+/* Help: tabs between the board and the conversations a Helper follows. */
+.eta-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--wp--preset--spacing--50);
+	margin: 0 0 var(--wp--preset--spacing--40);
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+.eta-tabs a {
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+	color: var(--wp--preset--color--text-muted);
+	text-decoration: none;
+	border-bottom: 3px solid transparent;
+	margin-bottom: -1px;
+}
+.eta-tabs a[aria-current="page"] {
+	color: var(--wp--preset--color--text);
+	font-weight: 700;
+	border-bottom-color: var(--wp--preset--color--accent);
+}
+.eta-pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--wp--preset--spacing--30);
+	margin-top: var(--wp--preset--spacing--40);
+	color: var(--wp--preset--color--text-muted);
+}
+.eta-pages a {
+	display: flex;
+	align-items: center;
+	min-height: 48px;
+}
+/* What a Helper sees above a conversation: the Summary and who is in it. */
+.eta-helper-brief {
+	margin: var(--wp--preset--spacing--40) 0;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--card);
+}
+.eta-helper-brief p {
+	margin: 0;
+}
+.eta-helper-brief p + p {
+	margin-top: var(--wp--preset--spacing--20);
+}
+.eta-join {
+	margin-top: var(--wp--preset--spacing--50);
+}
+.eta-access h3 {
+	margin: 0 0 var(--wp--preset--spacing--20);
+	font-size: var(--wp--preset--font-size--medium);
 }

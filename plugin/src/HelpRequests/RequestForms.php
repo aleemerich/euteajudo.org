@@ -169,14 +169,15 @@ final class RequestForms {
 	 * @param \WP_Post              $post Request.
 	 * @param array<string, string> $args Query arguments.
 	 */
-	private static function back( \WP_Post $post, array $args ): string {
-		return array() === $args ? Conversations::url( $post ) : add_query_arg( $args, Conversations::url( $post ) );
+	public static function back( \WP_Post $post, array $args ): string {
+		$url = Conversations::url( $post, get_current_user_id() );
+		return array() === $args ? $url : add_query_arg( $args, $url );
 	}
 
 	/**
 	 * My requests with a "not found" message.
 	 */
-	private static function not_found(): string {
+	public static function not_found(): string {
 		return Pages::url( Pages::MY_REQUESTS, array( 'eta_auth_error' => 'not_found' ) );
 	}
 }

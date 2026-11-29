@@ -93,6 +93,11 @@ final class Migrations {
 				self::agent_capabilities();
 				Accounts\Pages::install(); // Adds "Quero ajudar".
 			},
+			'0.17.0' => static function (): void {
+				Accounts\Pages::install(); // Adds "Ajudar".
+				HelpRequests\Conversations::add_rule();
+				flush_rewrite_rules( false );
+			},
 		);
 	}
 

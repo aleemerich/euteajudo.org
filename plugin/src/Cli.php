@@ -11,6 +11,7 @@ namespace EuTeAjudo;
 
 use EuTeAjudo\Accounts\EmailConfirmation;
 use EuTeAjudo\Accounts\Roles;
+use EuTeAjudo\Agents\AgentWork;
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType;
 use EuTeAjudo\HelpRequests\Replies;
@@ -131,6 +132,61 @@ final class Cli {
 			return;
 		}
 		\WP_CLI::success( 'Reply ' . $result . ' added.' );
+	}
+
+	/**
+	 * Gives a request a Summary and a main Category, as the Agent's triage would, so it can reach
+	 * the Helpers' board while testing by hand.
+	 *
+	 * ## OPTIONS
+	 *
+	 * <code>
+	 * : Request code (the last part of its address).
+	 *
+	 * <summary>
+	 * : One-sentence Summary.
+	 *
+	 * [--category=<slug>]
+	 * : Main Category.
+	 * ---
+	 * default: emotional
+	 * ---
+	 *
+	 * [--severity=<slug>]
+	 * : Severity.
+	 * ---
+	 * default: medium
+	 * ---
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp euteajudo summary abc123def456 "Perdeu o emprego e não dorme."
+	 *
+	 * @param string[]              $args       Positional arguments.
+	 * @param array<string, string> $assoc_args Options.
+	 */
+	public function summary( array $args, array $assoc_args ): void {
+		$request = HelpRequests::find_by_code( $args[0] ?? '' );
+		if ( null === $request ) {
+			\WP_CLI::error( 'Request not found.' );
+			return;
+		}
+		$category = sanitize_key( $assoc_args['category'] ?? 'emotional' );
+		$severity = sanitize_key( $assoc_args['severity'] ?? 'medium' );
+		if ( ! term_exists( $category, HelpRequestType::CATEGORY ) || ! term_exists( $severity, HelpRequestType::SEVERITY ) ) {
+			\WP_CLI::error( 'Unknown category or severity.' );
+			return;
+		}
+		wp_update_post(
+			array(
+				'ID'           => $request->ID,
+				'post_excerpt' => HelpRequests::mask()->mask( sanitize_text_field( $args[1] ?? '' ) ),
+			)
+		);
+		update_post_meta( $request->ID, AgentWork::MAIN_CATEGORY_META, $category );
+		wp_set_object_terms( $request->ID, array( $category ), HelpRequestType::CATEGORY );
+		wp_set_object_terms( $request->ID, array( $severity ), HelpRequestType::SEVERITY );
+		\WP_CLI::success( 'Summary saved.' );
 	}
 
 	/**
