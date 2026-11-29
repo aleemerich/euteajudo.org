@@ -11,12 +11,15 @@ namespace EuTeAjudo\HelpRequests;
 
 use EuTeAjudo\Accounts\AccountDeletion;
 use EuTeAjudo\Accounts\Aliases;
+use EuTeAjudo\Helpers\Participation;
 
 /**
  * Neutral emails: the subject and body never carry the title or any text of a request, because
  * an inbox is often seen by other people.
  */
 final class Notifications {
+
+	public const HELPER_NOTIFIED_PREFIX = '_eta_helper_notified_';
 
 	/**
 	 * Hooks the new reply email.
@@ -34,7 +37,11 @@ final class Notifications {
 	public static function new_reply( int $comment_id, \WP_Comment $comment ): void {
 		unset( $comment_id );
 		$post = HelpRequests::get( (int) $comment->comment_post_ID );
-		if ( null === $post || HelpRequestType::REPLY !== $comment->comment_type || (int) $comment->user_id === (int) $post->post_author ) {
+		if ( null === $post || HelpRequestType::REPLY !== $comment->comment_type ) {
+			return;
+		}
+		if ( (int) $comment->user_id === (int) $post->post_author ) {
+			self::tell_helpers( $post );
 			return;
 		}
 		self::send(
@@ -72,5 +79,33 @@ final class Notifications {
 			return;
 		}
 		wp_mail( $author->user_email, $subject, sprintf( $body, Aliases::label( Aliases::number_of( $author->ID ) ), Conversations::url( $post ) ) );
+	}
+
+	/**
+	 * Tells the Helpers in a request that its author wrote, without any content. One email until
+	 * the Helper opens the conversation again, so a run of messages does not flood anyone.
+	 *
+	 * @param \WP_Post $post Request.
+	 */
+	private static function tell_helpers( \WP_Post $post ): void {
+		foreach ( Participation::participants( $post->ID ) as $helper_id ) {
+			$helper = get_userdata( $helper_id );
+			$key    = self::HELPER_NOTIFIED_PREFIX . $helper_id;
+			if ( ! $helper instanceof \WP_User || AccountDeletion::is_deleted( $helper_id ) || ! is_email( $helper->user_email )
+				|| (int) get_post_meta( $post->ID, $key, true ) >= max( 1, Participation::seen_at( $post->ID, $helper_id ) ) ) {
+				continue;
+			}
+			update_post_meta( $post->ID, $key, time() );
+			wp_mail(
+				$helper->user_email,
+				__( 'EuTeAjudo: new message in a conversation you follow', 'euteajudo' ),
+				sprintf(
+					/* translators: 1: Helper's alias, 2: link to the conversation. */
+					__( "Hi, %1\$s.\n\nThe person you are helping wrote again. To read it, sign in:\n%2\$s\n\nTake care of yourself too.\n\nEuTeAjudo.org", 'euteajudo' ),
+					Aliases::label( Aliases::number_of( $helper_id ) ),
+					Conversations::url( $post, $helper_id )
+				)
+			);
+		}
 	}
 }

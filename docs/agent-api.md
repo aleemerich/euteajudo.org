@@ -24,7 +24,7 @@ Criar a conta do Agente: `wp euteajudo agent create` (mostra login, senha e URL 
 | `author_alias` | Apelido do autor, ex.: "Amigo 48213" |
 | `agent_alias` | Apelido com que a Resposta será publicada neste Pedido |
 | `created_at`, `author_active_at` | Datas em ISO 8601 (UTC). `author_active_at` serve para a espera de 10 minutos antes de responder |
-| `messages` | Em ordem. A primeira (`id` 0) é o texto do Pedido. Cada item: `id`, `from` (`author` ou `helper`), `alias`, `text`, `date`, `deleted` (Resposta apagada: `text` vem vazio), `thanked` (o autor marcou "isso me ajudou"). Só a versão atual de cada texto vem pela API |
+| `messages` | Em ordem. A primeira (`id` 0) é o texto do Pedido. Cada item: `id`, `from` (`author` ou `helper`; `helper` vale para Agentes, Administradores e Ajudadores humanos), `alias`, `text`, `date`, `deleted` (Resposta apagada: `text` vem vazio), `thanked` (o autor marcou "isso me ajudou"). Só a versão atual de cada texto vem pela API |
 | `last_author_message_id` | Valor que deve ir em `in_reply_to` ao responder |
 | `failures`, `reserved_by_you` | Controle |
 | `triage` | `main_category`, `categories`, `severity`, `risk_signals`, `summary` (vazios antes da primeira Triagem) |

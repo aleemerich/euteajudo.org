@@ -54,6 +54,7 @@ final class Messages {
 			'agreements_required'  => __( 'To help here, all the agreements need to be checked.', 'euteajudo' ),
 			'not_allowed'          => __( 'This cannot be done here. Your requests are in My requests.', 'euteajudo' ),
 			'not_found'            => __( 'We could not find this request. Your requests are in My requests.', 'euteajudo' ),
+			'closed_to_new'        => __( 'The person who wrote this request preferred to keep only the people already in the conversation.', 'euteajudo' ),
 			default                => '',
 		};
 	}

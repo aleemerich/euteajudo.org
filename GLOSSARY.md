@@ -26,6 +26,16 @@ Formulário "Quero ajudar" que um Amigo envia para virar Ajudador: motivação, 
 _Evitar_: inscrição, cadastro de voluntário
 _Código_: `helper_application` · CPT `eta_helper_app`
 
+**Pedidos para ajudar**:
+Lista dos Pedidos que esperam Ajudadores, com só o Resumo e a Categoria de cada um. Ficam de fora os de Gravidade crítica, os ainda sem Triagem e os fechados a novos Ajudadores.
+_Evitar_: mural, feed, fila
+_Código_: `board` · `Participation::board()`
+
+**Aberto a novos Ajudadores**:
+Escolha do autor de um Pedido: com "não", só quem já está na conversa continua, e o Pedido sai de Pedidos para ajudar. O autor muda quando quiser.
+_Evitar_: conversa fechada, privado
+_Código_: `open_to_new` · metadado `_eta_closed_to_new`
+
 **Combinados**:
 Termo de responsabilidade do Ajudador, aceito item por item na Candidatura.
 _Evitar_: regras, contrato

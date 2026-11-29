@@ -19,6 +19,7 @@ use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\Schedules;
 use EuTeAjudo\HelpRequests\View;
+use EuTeAjudo\Helpers\Participation;
 
 /**
  * The native list and edit screens, adjusted: alias instead of author, triage filters, the
@@ -284,6 +285,7 @@ final class HelpRequestsAdmin {
 			echo '<dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd>';
 		}
 		echo '</dl>';
+		self::helpers_facts( $post->ID );
 		echo self::versions( MessageHistory::request_versions( $post->ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in versions().
 		echo '<p class="description">' . esc_html__( 'The status changes with the conversation. Saving keeps the status and records the edit.', 'euteajudo' ) . '</p>';
 		submit_button( __( 'Save changes', 'euteajudo' ), 'primary', 'save', false );
@@ -530,6 +532,35 @@ final class HelpRequestsAdmin {
 			$out .= '</ul>';
 		}
 		return $out;
+	}
+
+	/**
+	 * Helpers in the request and every opening by a Helper who was deciding (ADR 0011).
+	 *
+	 * @param int $request_id Request ID.
+	 */
+	private static function helpers_facts( int $request_id ): void {
+		$name   = static fn ( int $user_id ): string => Aliases::label( Aliases::number_of( $user_id ) );
+		$joined = Participation::joined( $request_id );
+		echo '<p><strong>' . esc_html__( 'Helpers', 'euteajudo' ) . ':</strong> ';
+		echo esc_html(
+			array() === $joined
+				? __( 'none', 'euteajudo' )
+				: implode( ', ', array_map( static fn ( int $user_id, int $time ): string => $name( $user_id ) . ' (' . View::numeric_date_time( $time ) . ')', array_keys( $joined ), $joined ) )
+		);
+		echo '</p>';
+		if ( ! Participation::open_to_new( $request_id ) ) {
+			echo '<p class="description">' . esc_html__( 'The author closed it to new Helpers.', 'euteajudo' ) . '</p>';
+		}
+		$views = Participation::views( $request_id );
+		if ( array() !== $views ) {
+			/* translators: %d: number of openings. */
+			echo '<details><summary>' . esc_html( sprintf( _n( 'Opened %d time by Helpers deciding', 'Opened %d times by Helpers deciding', count( $views ), 'euteajudo' ), count( $views ) ) ) . '</summary><ul>';
+			foreach ( $views as $view ) {
+				echo '<li>' . esc_html( $name( $view['user'] ) . ', ' . View::numeric_date_time( $view['time'] ) ) . '</li>';
+			}
+			echo '</ul></details>';
+		}
 	}
 
 	/**

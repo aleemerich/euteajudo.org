@@ -11,6 +11,7 @@ namespace EuTeAjudo\HelpRequests;
 
 use EuTeAjudo\Accounts\AccountDeletion;
 use EuTeAjudo\Accounts\Aliases;
+use EuTeAjudo\Helpers\Participation;
 
 /**
  * Replies are native comments of type eta_reply, stored without email, IP or user agent, with
@@ -43,7 +44,7 @@ final class Replies {
 			return new \WP_Error( 'not_allowed' );
 		}
 		$is_author = (int) $post->post_author === $user_id;
-		if ( ! $is_author && ! self::can_help( $user_id ) ) {
+		if ( ! $is_author && ! self::can_help( $user_id ) && ! Participation::is_participant( $request_id, $user_id ) ) {
 			return new \WP_Error( 'not_allowed' );
 		}
 		if ( HelpRequestType::CLOSED === $post->post_status ) {

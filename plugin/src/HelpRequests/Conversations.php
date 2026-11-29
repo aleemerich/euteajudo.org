@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EuTeAjudo\HelpRequests;
 
 use EuTeAjudo\Accounts\Pages;
+use EuTeAjudo\Helpers\Participation;
 
 /**
  * A conversation lives at /<my requests page>/<code>/ (ADR 0005). The code is random; anyone who
@@ -42,15 +43,17 @@ final class Conversations {
 	}
 
 	/**
-	 * Maps /<my requests path>/<code>/ to the My requests page with the code.
+	 * Maps /<my requests path>/<code>/ (the author) and /<help path>/<code>/ (Helpers) to their
+	 * page with the code.
 	 */
 	public static function add_rule(): void {
-		$page_id = Pages::id( Pages::MY_REQUESTS );
-		$path    = $page_id > 0 ? get_page_uri( $page_id ) : '';
-		if ( ! is_string( $path ) || '' === $path ) {
-			return;
+		foreach ( array( Pages::MY_REQUESTS, Pages::HELP ) as $key ) {
+			$page_id = Pages::id( $key );
+			$path    = $page_id > 0 ? get_page_uri( $page_id ) : '';
+			if ( is_string( $path ) && '' !== $path ) {
+				add_rewrite_rule( '^' . preg_quote( $path, '#' ) . '/([a-z0-9]{12})/?$', 'index.php?page_id=' . $page_id . '&' . self::QUERY_VAR . '=$matches[1]', 'top' );
+			}
 		}
-		add_rewrite_rule( '^' . preg_quote( $path, '#' ) . '/([a-z0-9]{12})/?$', 'index.php?page_id=' . $page_id . '&' . self::QUERY_VAR . '=$matches[1]', 'top' );
 	}
 
 	/**
@@ -61,18 +64,20 @@ final class Conversations {
 	 * @param \WP_Post $before  Post before the update.
 	 */
 	public static function refresh_rules_on_slug_change( int $post_id, \WP_Post $after, \WP_Post $before ): void {
-		if ( Pages::id( Pages::MY_REQUESTS ) === $post_id && ( $after->post_name !== $before->post_name || $after->post_parent !== $before->post_parent ) ) {
+		if ( in_array( $post_id, array( Pages::id( Pages::MY_REQUESTS ), Pages::id( Pages::HELP ) ), true ) && ( $after->post_name !== $before->post_name || $after->post_parent !== $before->post_parent ) ) {
 			delete_option( 'rewrite_rules' );
 		}
 	}
 
 	/**
-	 * Address of a conversation.
+	 * Address of a conversation: under My requests for its author, under Help for anyone else.
 	 *
 	 * @param \WP_Post $request Help request.
+	 * @param int|null $viewer  Who will open it (the author when null).
 	 */
-	public static function url( \WP_Post $request ): string {
-		return trailingslashit( Pages::url( Pages::MY_REQUESTS ) ) . $request->post_name . '/';
+	public static function url( \WP_Post $request, ?int $viewer = null ): string {
+		$page = null === $viewer || (int) $request->post_author === $viewer ? Pages::MY_REQUESTS : Pages::HELP;
+		return trailingslashit( Pages::url( $page ) ) . $request->post_name . '/';
 	}
 
 	/**
@@ -116,8 +121,16 @@ final class Conversations {
 			return;
 		}
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) : 'GET';
-		if ( 'GET' === $method && get_current_user_id() === (int) $post->post_author ) {
+		$viewer = get_current_user_id();
+		if ( 'GET' !== $method ) {
+			return;
+		}
+		if ( $viewer === (int) $post->post_author ) {
 			HelpRequests::mark_seen( $post->ID );
+		} elseif ( Participation::is_participant( $post->ID, $viewer ) ) {
+			Participation::mark_seen( $post->ID, $viewer );
+		} elseif ( Participation::can_preview( $post, $viewer ) ) {
+			Participation::record_view( $post->ID, $viewer );
 		}
 	}
 }

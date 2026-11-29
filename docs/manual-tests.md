@@ -87,6 +87,29 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
 - [ ] **Tirar o papel**: na candidatura aprovada, clique em "Tirar o papel de Ajudador". A conta volta a ser Amigo, sem e-mail. A candidatura mostra as duas linhas: a aprovação e a retirada.
 - [ ] **Só leitura**: na lista de candidaturas não há "Lixeira" nem ações em massa. Exclua a conta do Amigo recusado em Minha conta: a candidatura continua no painel, com o aviso de que a conta foi excluída.
 
+## B3. Ajudadores na conversa
+
+Use três janelas: o autor (Amigo comum), o Ajudador aprovado na parte B2 e o painel.
+
+- [ ] **Sem Resumo, sem lista**: como autor, escreva um Pedido. Como Ajudador, abra "Ajudar" no menu: o Pedido não aparece, porque ainda não tem Resumo.
+- [ ] **Resumo**: rode `ddev wp euteajudo summary <código> "Perdeu o emprego e não dorme."` (faz o papel da Triagem do Agente).
+  - Esperado: na aba "Pedidos para ajudar", o Pedido aparece com o Resumo, "Emocional" e "Ainda sem Ajudador". O título e o texto não aparecem.
+- [ ] **Ler para decidir**: abra o Pedido.
+  - Esperado: o endereço é `/ajudar/<código>/`. Aparecem o Resumo, a conversa inteira e "Quero ajudar neste pedido", sem campo de resposta.
+  - No painel, a caixa "Pedido" mostra "Aberto 1 vez por Ajudadores decidindo".
+- [ ] **Entrar**: clique em "Quero ajudar neste pedido" e responda.
+  - Esperado: o aviso "Agora você acompanha esta conversa". O Pedido sai de "Pedidos para ajudar" e aparece em "Conversas que acompanho".
+  - O autor recebe "EuTeAjudo: você tem uma nova mensagem", e na conversa a resposta aparece com o Apelido do Ajudador.
+- [ ] **Autor escreve de volta**: como autor, responda duas vezes seguidas.
+  - Esperado: o Ajudador recebe um único "EuTeAjudo: mensagem nova numa conversa que você acompanha", sem texto. Em "Conversas que acompanho", o Pedido mostra "Mensagem nova".
+- [ ] **Quem pode entrar**: como autor, em "Quem pode entrar", clique em "Deixar só quem já está aqui".
+  - Esperado: o Pedido some de "Pedidos para ajudar" para outros Ajudadores. O Ajudador que já está continua lendo e respondendo. Um segundo Ajudador que tente abrir o endereço recebe página não encontrada.
+  - Clique em "Abrir para novos Ajudadores": o Pedido volta à lista.
+- [ ] **Deixar de acompanhar**: como Ajudador, use "Deixar de acompanhar esta conversa".
+  - Esperado: o que ele escreveu fica, e o campo de resposta some.
+- [ ] **Gravidade crítica**: no painel, marque a Gravidade "crítica" no Pedido. Ele some de "Pedidos para ajudar".
+- [ ] **Cadastro**: numa janela anônima, em Criar conta, o consentimento fala da inteligência artificial e dos Ajudadores aprovados.
+
 ## C. Pedido do Amigo
 
 - [ ] **Escrever**: com um Amigo, vá em Escrever. Use o título "Teste de pedido" e um texto com um telefone, como "me liga 11912345678", e um e-mail.

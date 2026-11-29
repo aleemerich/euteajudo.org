@@ -11,6 +11,7 @@ namespace EuTeAjudo\HelpRequests;
 
 use EuTeAjudo\Accounts\AccountDeletion;
 use EuTeAjudo\Accounts\EmailConfirmation;
+use EuTeAjudo\Helpers\Participation;
 
 /**
  * Creating, finding, closing and reopening help requests, and who may see them.
@@ -96,7 +97,8 @@ final class HelpRequests {
 	}
 
 	/**
-	 * Whether a user may see a request: its author or an administrator.
+	 * Whether a user may see a request: its author, an administrator, a Helper who joined it, or
+	 * a Helper deciding whether to join while it is open to new Helpers (ADR 0011).
 	 *
 	 * @param int $request_id Request ID.
 	 * @param int $user_id    User ID.
@@ -106,7 +108,10 @@ final class HelpRequests {
 		if ( null === $post || $user_id <= 0 ) {
 			return false;
 		}
-		return (int) $post->post_author === $user_id || user_can( $user_id, 'edit_others_eta_help_requests' );
+		return (int) $post->post_author === $user_id
+			|| user_can( $user_id, 'edit_others_eta_help_requests' )
+			|| Participation::is_participant( $post->ID, $user_id )
+			|| Participation::can_preview( $post, $user_id );
 	}
 
 	/**

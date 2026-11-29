@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EuTeAjudo 0.16.0\n"
+"Project-Id-Version: EuTeAjudo 0.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/plugin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T17:08:51-03:00\n"
+"POT-Creation-Date: 2026-11-29T17:22:56-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: euteajudo\n"
@@ -43,7 +43,7 @@ msgstr ""
 #: blocks/email-confirmation/render.php:30
 #: blocks/sign-in/render.php:37
 #: blocks/sign-up/render.php:41
-#: src/Accounts/Pages.php:136
+#: src/Accounts/Pages.php:138
 msgid "Sign in"
 msgstr ""
 
@@ -100,7 +100,8 @@ msgid "Helpers answer other Friends' requests. If you want to be one, tell us a 
 msgstr ""
 
 #: blocks/account/render.php:51
-#: src/Accounts/Pages.php:144
+#: blocks/help-board/render.php:38
+#: src/Accounts/Pages.php:146
 msgid "I want to help"
 msgstr ""
 
@@ -133,22 +134,29 @@ msgstr ""
 msgid "Delete my account"
 msgstr ""
 
-#: blocks/app-nav/render.php:16
-#: src/Accounts/Pages.php:142
+#: blocks/app-nav/render.php:17
+#: src/Accounts/Pages.php:144
 msgid "Write"
 msgstr ""
 
-#: blocks/app-nav/render.php:17
-#: blocks/my-requests/render.php:70
-#: src/Accounts/Pages.php:143
+#: blocks/app-nav/render.php:18
+#: src/Accounts/Pages.php:145
+#: templates/conversation.php:41
 msgid "My requests"
 msgstr ""
 
-#: blocks/app-nav/render.php:18
+#: blocks/app-nav/render.php:19
 msgid "Account"
 msgstr ""
 
-#: blocks/app-nav/render.php:21
+#: blocks/app-nav/render.php:24
+#: blocks/help-board/render.php:49
+#: src/Accounts/Pages.php:147
+#: templates/conversation.php:43
+msgid "Help"
+msgstr ""
+
+#: blocks/app-nav/render.php:28
 msgid "Main"
 msgstr ""
 
@@ -164,6 +172,80 @@ msgstr ""
 
 #: blocks/email-confirmation/render.php:32
 msgid "Open the link we sent to your email to confirm it."
+msgstr ""
+
+#: blocks/help-board/render.php:37
+msgid "This page is for Helpers, Friends approved to answer other Friends' requests."
+msgstr ""
+
+#: blocks/help-board/render.php:44
+msgid "You stopped following that conversation."
+msgstr ""
+
+#: blocks/help-board/render.php:50
+msgid "Requests waiting for help"
+msgstr ""
+
+#: blocks/help-board/render.php:51
+msgid "Conversations I follow"
+msgstr ""
+
+#: blocks/help-board/render.php:55
+msgid "Here you see only the summary of each request. Open one to read the whole conversation and decide whether you want to help."
+msgstr ""
+
+#: blocks/help-board/render.php:57
+msgid "No request is waiting for help right now. Thank you for checking."
+msgstr ""
+
+#: blocks/help-board/render.php:74
+msgid "No Helper yet"
+msgstr ""
+
+#. translators: %d: number of Helpers.
+#: blocks/help-board/render.php:76
+#, php-format
+msgid "%d Helper"
+msgid_plural "%d Helpers"
+msgstr[0] ""
+msgstr[1] ""
+
+#: blocks/help-board/render.php:90
+msgid "You do not follow any conversation yet. When you join a request, it appears here."
+msgstr ""
+
+#: blocks/help-board/render.php:102
+#: src/HelpRequests/HelpRequestType.php:106
+#: src/HelpRequests/View.php:28
+msgid "Closed"
+msgstr ""
+
+#: blocks/help-board/render.php:102
+msgid "New message"
+msgstr ""
+
+#: blocks/help-board/render.php:102
+#: src/HelpRequests/HelpRequestType.php:101
+#: src/HelpRequests/View.php:27
+msgid "In conversation"
+msgstr ""
+
+#: blocks/help-board/render.php:114
+msgid "Pages"
+msgstr ""
+
+#: blocks/help-board/render.php:116
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: blocks/help-board/render.php:121
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: blocks/help-board/render.php:125
+msgid "Next"
 msgstr ""
 
 #: blocks/helper-application/render.php:39
@@ -306,111 +388,6 @@ msgstr ""
 msgid "New reply"
 msgstr ""
 
-#. translators: %s: date the request was written.
-#: blocks/my-requests/render.php:75
-#, php-format
-msgid "Written on %s"
-msgstr ""
-
-#: blocks/my-requests/render.php:82
-msgid "Your request arrived and will be read with care. The reply may take a few hours; we let you know by email."
-msgstr ""
-
-#: blocks/my-requests/render.php:96
-#: blocks/my-requests/render.php:132
-#: src/Admin/HelpRequestsAdmin.php:307
-msgid "Edit"
-msgstr ""
-
-#: blocks/my-requests/render.php:99
-#: blocks/write/render.php:30
-msgid "Title"
-msgstr ""
-
-#: blocks/my-requests/render.php:101
-#: blocks/my-requests/render.php:136
-msgid "Text"
-msgstr ""
-
-#: blocks/my-requests/render.php:103
-#: blocks/my-requests/render.php:137
-#: src/Admin/HelpRequestsAdmin.php:289
-msgid "Save changes"
-msgstr ""
-
-#: blocks/my-requests/render.php:117
-msgid "You"
-msgstr ""
-
-#: blocks/my-requests/render.php:141
-msgid "Delete"
-msgstr ""
-
-#: blocks/my-requests/render.php:145
-msgid "Delete this message? The conversation will show that it was deleted."
-msgstr ""
-
-#: blocks/my-requests/render.php:146
-msgid "Delete message"
-msgstr ""
-
-#: blocks/my-requests/render.php:156
-msgid "This helped me"
-msgstr ""
-
-#: blocks/my-requests/render.php:165
-msgid "This request is closed. You can reopen it whenever you want to keep talking."
-msgstr ""
-
-#: blocks/my-requests/render.php:169
-msgid "Reopen request"
-msgstr ""
-
-#: blocks/my-requests/render.php:176
-msgid "Your message arrived. The reply may take a few hours; we let you know by email."
-msgstr ""
-
-#. translators: %s: alias of who wrote the reply.
-#: blocks/my-requests/render.php:181
-#: src/Admin/HelpRequestsAdmin.php:325
-#: src/Admin/HelpRequestsAdmin.php:426
-msgid "Reply"
-msgstr ""
-
-#: blocks/my-requests/render.php:182
-msgid "Write whenever you want"
-msgstr ""
-
-#: blocks/my-requests/render.php:183
-#: src/Admin/HelpRequestsAdmin.php:333
-msgid "Send reply"
-msgstr ""
-
-#: blocks/my-requests/render.php:187
-msgid "If you already said what you needed, you can close this request. You can reopen it whenever you want."
-msgstr ""
-
-#: blocks/my-requests/render.php:189
-#: blocks/my-requests/render.php:198
-msgid "Close request"
-msgstr ""
-
-#: blocks/my-requests/render.php:193
-msgid "If you want, tell us why you are closing"
-msgstr ""
-
-#: blocks/my-requests/render.php:194
-msgid "I feel better"
-msgstr ""
-
-#: blocks/my-requests/render.php:195
-msgid "I would rather stop here"
-msgstr ""
-
-#: blocks/my-requests/render.php:196
-msgid "I prefer not to say"
-msgstr ""
-
 #: blocks/password-request/render.php:18
 msgid "If this email has an account, we sent a link to create a new password. Check your inbox and the spam folder."
 msgstr ""
@@ -440,7 +417,7 @@ msgid "Ask for a new link"
 msgstr ""
 
 #: blocks/password-reset/render.php:30
-#: src/Accounts/Pages.php:139
+#: src/Accounts/Pages.php:141
 msgid "New password"
 msgstr ""
 
@@ -474,7 +451,7 @@ msgid "Password"
 msgstr ""
 
 #: blocks/sign-in/render.php:45
-#: src/Accounts/Pages.php:138
+#: src/Accounts/Pages.php:140
 msgid "Forgot password"
 msgstr ""
 
@@ -543,7 +520,7 @@ msgid "I am under 18"
 msgstr ""
 
 #: blocks/sign-up/render.php:53
-msgid "I agree that an artificial intelligence made to welcome people reads what I write so it can reply to me, including through services outside Brazil."
+msgid "I agree that an artificial intelligence made to welcome people, and Helpers approved by the site, read what I write so they can reply to me. The artificial intelligence may use services outside Brazil."
 msgstr ""
 
 #. translators: 1: link to the terms of use, 2: link to the privacy policy.
@@ -575,7 +552,7 @@ msgstr ""
 
 #. translators: %d: minimum number of characters.
 #: blocks/sign-up/render.php:80
-#: src/Accounts/Pages.php:137
+#: src/Accounts/Pages.php:139
 msgid "Create account"
 msgstr ""
 
@@ -585,6 +562,11 @@ msgstr ""
 
 #: blocks/write/render.php:25
 msgid "Your email is confirmed. Whenever you are ready, write here what is happening."
+msgstr ""
+
+#: blocks/write/render.php:30
+#: templates/conversation.php:103
+msgid "Title"
 msgstr ""
 
 #: blocks/write/render.php:30
@@ -791,6 +773,10 @@ msgstr ""
 msgid "We could not find this request. Your requests are in My requests."
 msgstr ""
 
+#: src/Accounts/Forms/Messages.php:57
+msgid "The person who wrote this request preferred to keep only the people already in the conversation."
+msgstr ""
+
 #: src/Accounts/Forms/Notices.php:27
 msgid "EuTeAjudo: account access"
 msgstr ""
@@ -845,11 +831,11 @@ msgstr ""
 msgid "or with email"
 msgstr ""
 
-#: src/Accounts/Pages.php:140
+#: src/Accounts/Pages.php:142
 msgid "Confirm email"
 msgstr ""
 
-#: src/Accounts/Pages.php:141
+#: src/Accounts/Pages.php:143
 msgid "My account"
 msgstr ""
 
@@ -987,203 +973,227 @@ msgstr ""
 msgid "Nothing changed. The application may have been decided already."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:136
-#: src/Admin/HelpRequestsAdmin.php:273
+#: src/Admin/HelpRequestsAdmin.php:137
+#: src/Admin/HelpRequestsAdmin.php:274
 msgid "Author"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:137
-#: src/Admin/HelpRequestsAdmin.php:272
+#: src/Admin/HelpRequestsAdmin.php:138
+#: src/Admin/HelpRequestsAdmin.php:273
 msgid "Status"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:138
+#: src/Admin/HelpRequestsAdmin.php:139
 msgid "Author last wrote"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:139
+#: src/Admin/HelpRequestsAdmin.php:140
 msgid "Replies"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:162
-#: src/Admin/HelpRequestsAdmin.php:210
+#: src/Admin/HelpRequestsAdmin.php:163
+#: src/Admin/HelpRequestsAdmin.php:211
 msgid "Privacy check pending"
 msgstr ""
 
 #. translators: %d: number of failed verifications.
-#: src/Admin/HelpRequestsAdmin.php:167
+#: src/Admin/HelpRequestsAdmin.php:168
 #, php-format
 msgid "%d failed verification"
 msgid_plural "%d failed verifications"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/HelpRequestsAdmin.php:190
+#: src/Admin/HelpRequestsAdmin.php:191
 msgid "All severities"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:191
+#: src/Admin/HelpRequestsAdmin.php:192
 msgid "All categories"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:206
+#: src/Admin/HelpRequestsAdmin.php:207
 msgid "Any situation"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:208
+#: src/Admin/HelpRequestsAdmin.php:209
 msgid "No Agent reply for 24h"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:209
+#: src/Admin/HelpRequestsAdmin.php:210
 msgid "Failed verification"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:256
+#: src/Admin/HelpRequestsAdmin.php:257
 msgid "Request"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:257
+#: src/Admin/HelpRequestsAdmin.php:258
 msgid "Summary (not shown to the author)"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:259
+#: src/Admin/HelpRequestsAdmin.php:260
 msgid "Privacy check"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:261
+#: src/Admin/HelpRequestsAdmin.php:262
 msgid "Conversation"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:274
+#: src/Admin/HelpRequestsAdmin.php:275
 msgid "Agent alias"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:275
+#: src/Admin/HelpRequestsAdmin.php:276
 msgid "Written on"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:276
+#: src/Admin/HelpRequestsAdmin.php:277
 msgid "Failed verifications"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:280
+#: src/Admin/HelpRequestsAdmin.php:281
 msgid "Closed by"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:288
+#: src/Admin/HelpRequestsAdmin.php:290
 msgid "The status changes with the conversation. Saving keeps the status and records the edit."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:301
+#: src/Admin/HelpRequestsAdmin.php:291
+#: templates/conversation.php:107
+#: templates/conversation.php:142
+msgid "Save changes"
+msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:303
 msgid "author"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:305
+#: src/Admin/HelpRequestsAdmin.php:307
 msgid "marked \"this helped me\""
 msgstr ""
 
+#: src/Admin/HelpRequestsAdmin.php:309
+#: templates/conversation.php:100
+#: templates/conversation.php:137
+msgid "Edit"
+msgstr ""
+
 #. translators: 1: who deleted, 2: date and time.
-#: src/Admin/HelpRequestsAdmin.php:312
+#: src/Admin/HelpRequestsAdmin.php:314
 #, php-format
 msgid "Deleted by %1$s on %2$s. The text is in the history below."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:320
+#: src/Admin/HelpRequestsAdmin.php:322
 msgid "This request is closed. Only the author can reopen it."
 msgstr ""
 
+#. translators: %s: alias of who wrote the reply.
 #: src/Admin/HelpRequestsAdmin.php:327
+#: src/Admin/HelpRequestsAdmin.php:428
+#: templates/conversation.php:195
+msgid "Reply"
+msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:329
 msgid "Reply as"
 msgstr ""
 
 #. translators: %s: administrator's alias.
-#: src/Admin/HelpRequestsAdmin.php:329
+#: src/Admin/HelpRequestsAdmin.php:331
 #, php-format
 msgid "Reply as %s (you)"
 msgstr ""
 
 #. translators: %s: Agent alias of this request.
-#: src/Admin/HelpRequestsAdmin.php:331
+#: src/Admin/HelpRequestsAdmin.php:333
 #, php-format
 msgid "Reply as %s (Agent alias in this request)"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:366
+#: src/Admin/HelpRequestsAdmin.php:335
+#: templates/conversation.php:197
+msgid "Send reply"
+msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:368
 msgid "The Agent cannot reply until these texts are checked. The privacy Agent usually does it; you can decide here if it is late. Removed passages stay in the history."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:369
+#: src/Admin/HelpRequestsAdmin.php:371
 msgid "Request text"
 msgstr ""
 
 #. translators: 1: which text, 2: date and time.
-#: src/Admin/HelpRequestsAdmin.php:372
+#: src/Admin/HelpRequestsAdmin.php:374
 #, php-format
 msgid "%1$s, waiting since %2$s"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:375
+#: src/Admin/HelpRequestsAdmin.php:377
 msgid "Nothing was held: the privacy Agent reads the whole text looking for names or addresses."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:380
+#: src/Admin/HelpRequestsAdmin.php:382
 msgid "Personal data: remove"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:381
+#: src/Admin/HelpRequestsAdmin.php:383
 msgid "Not personal data: put back"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:383
+#: src/Admin/HelpRequestsAdmin.php:385
 msgid "Finish this check"
 msgstr ""
 
 #. translators: %s: alias of who wrote the reply.
-#: src/Admin/HelpRequestsAdmin.php:426
+#: src/Admin/HelpRequestsAdmin.php:428
 #, php-format
 msgid "Reply by %s"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:448
+#: src/Admin/HelpRequestsAdmin.php:450
 msgid "Help request saved."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:463
+#: src/Admin/HelpRequestsAdmin.php:465
 msgid "Privacy check finished. The Agent can reply now, if nothing else is waiting."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:463
+#: src/Admin/HelpRequestsAdmin.php:465
 msgid "The privacy check was not finished. The text may have changed; open the request again."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:474
+#: src/Admin/HelpRequestsAdmin.php:476
 msgid "Reply sent."
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:474
+#: src/Admin/HelpRequestsAdmin.php:476
 msgid "The reply was not sent. Check that it is not empty and that the request is open."
 msgstr ""
 
 #. translators: 1: who deleted, 2: date and time.
-#: src/Admin/HelpRequestsAdmin.php:495
+#: src/Admin/HelpRequestsAdmin.php:497
 #, php-format
 msgid "Deleted by %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: who checked, 2: date and time.
-#: src/Admin/HelpRequestsAdmin.php:497
+#: src/Admin/HelpRequestsAdmin.php:499
 #, php-format
 msgid "Privacy check by %1$s on %2$s"
 msgstr ""
 
 #. translators: 1: who edited, 2: date and time.
-#: src/Admin/HelpRequestsAdmin.php:499
+#: src/Admin/HelpRequestsAdmin.php:501
 #, php-format
 msgid "Replaced by %1$s on %2$s"
 msgstr ""
 
 #. translators: %d: number of earlier versions.
-#: src/Admin/HelpRequestsAdmin.php:505
+#: src/Admin/HelpRequestsAdmin.php:507
 #, php-format
 msgid "History: %d earlier version"
 msgid_plural "History: %d earlier versions"
@@ -1191,18 +1201,38 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: passages, separated by commas.
-#: src/Admin/HelpRequestsAdmin.php:519
+#: src/Admin/HelpRequestsAdmin.php:521
 #, php-format
 msgid "Being checked in this version: %s"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:526
+#: src/Admin/HelpRequestsAdmin.php:528
 msgid "not personal, put back"
 msgstr ""
 
-#: src/Admin/HelpRequestsAdmin.php:526
+#: src/Admin/HelpRequestsAdmin.php:528
 msgid "personal, removed"
 msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:545
+msgid "Helpers"
+msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:548
+msgid "none"
+msgstr ""
+
+#: src/Admin/HelpRequestsAdmin.php:553
+msgid "The author closed it to new Helpers."
+msgstr ""
+
+#. translators: %d: number of openings.
+#: src/Admin/HelpRequestsAdmin.php:558
+#, php-format
+msgid "Opened %d time by Helpers deciding"
+msgid_plural "Opened %d times by Helpers deciding"
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Agents/AgentWork.php:427
 msgid "EuTeAjudo: an Agent reply failed verification"
@@ -1427,7 +1457,7 @@ msgstr ""
 msgid "Also allowed, from the support services: %s"
 msgstr ""
 
-#: src/HelpRequests/HelpRequests.php:200
+#: src/HelpRequests/HelpRequests.php:205
 msgid "[removed to protect you]"
 msgstr ""
 
@@ -1481,11 +1511,6 @@ msgid_plural "Awaiting reply <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/HelpRequests/HelpRequestType.php:101
-#: src/HelpRequests/View.php:27
-msgid "In conversation"
-msgstr ""
-
 #. translators: %s: number of help requests.
 #: src/HelpRequests/HelpRequestType.php:103
 #, php-format
@@ -1493,11 +1518,6 @@ msgid "In conversation <span class=\"count\">(%s)</span>"
 msgid_plural "In conversation <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
-
-#: src/HelpRequests/HelpRequestType.php:106
-#: src/HelpRequests/View.php:28
-msgid "Closed"
-msgstr ""
 
 #. translators: %s: number of help requests.
 #: src/HelpRequests/HelpRequestType.php:108
@@ -1519,12 +1539,12 @@ msgstr ""
 msgid "Risk signals"
 msgstr ""
 
-#: src/HelpRequests/Notifications.php:42
+#: src/HelpRequests/Notifications.php:49
 msgid "EuTeAjudo: you have a new message"
 msgstr ""
 
 #. translators: 1: author's alias, 2: link to the conversation.
-#: src/HelpRequests/Notifications.php:44
+#: src/HelpRequests/Notifications.php:51
 #, php-format
 msgid ""
 "Hi, %1$s.\n"
@@ -1535,18 +1555,36 @@ msgid ""
 "EuTeAjudo.org"
 msgstr ""
 
-#: src/HelpRequests/Notifications.php:56
+#: src/HelpRequests/Notifications.php:63
 msgid "EuTeAjudo: one of your requests was closed"
 msgstr ""
 
 #. translators: 1: author's alias, 2: link to the conversation.
-#: src/HelpRequests/Notifications.php:58
+#: src/HelpRequests/Notifications.php:65
 #, php-format
 msgid ""
 "Hi, %1$s.\n"
 "\n"
 "One of your requests had no new messages for 30 days and was closed. You can reopen it whenever you want:\n"
 "%2$s\n"
+"\n"
+"EuTeAjudo.org"
+msgstr ""
+
+#: src/HelpRequests/Notifications.php:101
+msgid "EuTeAjudo: new message in a conversation you follow"
+msgstr ""
+
+#. translators: 1: Helper's alias, 2: link to the conversation.
+#: src/HelpRequests/Notifications.php:104
+#, php-format
+msgid ""
+"Hi, %1$s.\n"
+"\n"
+"The person you are helping wrote again. To read it, sign in:\n"
+"%2$s\n"
+"\n"
+"Take care of yourself too.\n"
 "\n"
 "EuTeAjudo.org"
 msgstr ""
@@ -1693,7 +1731,7 @@ msgid "Message deleted on %s"
 msgstr ""
 
 #: src/HelpRequests/View.php:111
-msgid "The replies here are written by an artificial intelligence made to welcome people, with care and rules of respect. If things are very hard right now, call 188 (CVV), at any time."
+msgid "The replies here are written by an artificial intelligence made to welcome people and by Helpers, people approved by the site, with care and rules of respect. If things are very hard right now, call 188 (CVV), at any time."
 msgstr ""
 
 #: src/Privacy/UserDirectory.php:43
@@ -1786,6 +1824,148 @@ msgstr ""
 msgid "Mark the categories, severities and risk signals this service fits. The Agent receives the services that match the triage of each request."
 msgstr ""
 
+#. translators: %s: date the request was written.
+#: templates/conversation.php:51
+#, php-format
+msgid "Written on %s"
+msgstr ""
+
+#. translators: 1: author's alias, 2: date the request was written.
+#: templates/conversation.php:53
+#, php-format
+msgid "Written by %1$s on %2$s"
+msgstr ""
+
+#: templates/conversation.php:59
+msgid "Summary"
+msgstr ""
+
+#: templates/conversation.php:65
+msgid "No Helper in this conversation yet. The site's artificial intelligence also replies here."
+msgstr ""
+
+#. translators: %d: number of Helpers.
+#: templates/conversation.php:67
+#, php-format
+msgid "%d Helper in this conversation. The site's artificial intelligence also replies here."
+msgid_plural "%d Helpers in this conversation. The site's artificial intelligence also replies here."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/conversation.php:77
+msgid "You now follow this conversation. Take your time; you can reply whenever you are ready."
+msgstr ""
+
+#: templates/conversation.php:80
+msgid "Your request arrived and will be read with care. The reply may take a few hours; we let you know by email."
+msgstr ""
+
+#: templates/conversation.php:105
+#: templates/conversation.php:141
+msgid "Text"
+msgstr ""
+
+#: templates/conversation.php:122
+msgid "You"
+msgstr ""
+
+#: templates/conversation.php:146
+msgid "Delete"
+msgstr ""
+
+#: templates/conversation.php:150
+msgid "Delete this message? The conversation will show that it was deleted."
+msgstr ""
+
+#: templates/conversation.php:151
+msgid "Delete message"
+msgstr ""
+
+#: templates/conversation.php:161
+msgid "This helped me"
+msgstr ""
+
+#: templates/conversation.php:170
+msgid "This request is closed. You can reopen it whenever you want to keep talking."
+msgstr ""
+
+#: templates/conversation.php:174
+msgid "Reopen request"
+msgstr ""
+
+#: templates/conversation.php:181
+msgid "Your message arrived. The reply may take a few hours; we let you know by email."
+msgstr ""
+
+#: templates/conversation.php:186
+msgid "If you want to help in this conversation, join it. From then on you can reply, and it appears in the conversations you follow."
+msgstr ""
+
+#: templates/conversation.php:189
+msgid "I want to help in this request"
+msgstr ""
+
+#: templates/conversation.php:196
+msgid "Write whenever you want"
+msgstr ""
+
+#: templates/conversation.php:203
+msgid "Stop following this conversation"
+msgstr ""
+
+#: templates/conversation.php:206
+msgid "What you wrote stays in the conversation. You can come back while it is open to new Helpers."
+msgstr ""
+
+#: templates/conversation.php:207
+msgid "Stop following"
+msgstr ""
+
+#: templates/conversation.php:215
+msgid "Who can join"
+msgstr ""
+
+#: templates/conversation.php:220
+msgid "Helpers, people approved by the site, can find this request by its summary and join to help. You can keep only the people already here whenever you want."
+msgstr ""
+
+#: templates/conversation.php:221
+msgid "Only the people already here can follow this conversation. You can open it again to new Helpers whenever you want."
+msgstr ""
+
+#: templates/conversation.php:228
+msgid "Keep only who is already here"
+msgstr ""
+
+#: templates/conversation.php:228
+msgid "Open to new Helpers"
+msgstr ""
+
+#: templates/conversation.php:232
+msgid "If you already said what you needed, you can close this request. You can reopen it whenever you want."
+msgstr ""
+
+#: templates/conversation.php:234
+#: templates/conversation.php:243
+msgid "Close request"
+msgstr ""
+
+#: templates/conversation.php:238
+msgid "If you want, tell us why you are closing"
+msgstr ""
+
+#: templates/conversation.php:239
+msgid "I feel better"
+msgstr ""
+
+#: templates/conversation.php:240
+msgid "I would rather stop here"
+msgstr ""
+
+#: templates/conversation.php:241
+msgid "I prefer not to say"
+msgstr ""
+
 #: blocks/account-link/block.json
 msgctxt "block title"
 msgid "Account link"
@@ -1824,6 +2004,16 @@ msgstr ""
 #: blocks/email-confirmation/block.json
 msgctxt "block description"
 msgid "Result of the email confirmation link."
+msgstr ""
+
+#: blocks/help-board/block.json
+msgctxt "block title"
+msgid "Help"
+msgstr ""
+
+#: blocks/help-board/block.json
+msgctxt "block description"
+msgid "For Helpers: requests waiting for help and the conversations they follow, or one conversation when the address has a code."
 msgstr ""
 
 #: blocks/helper-application/block.json

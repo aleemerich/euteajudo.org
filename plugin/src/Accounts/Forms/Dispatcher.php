@@ -12,6 +12,7 @@ namespace EuTeAjudo\Accounts\Forms;
 use EuTeAjudo\Accounts\EmailConfirmation;
 use EuTeAjudo\Accounts\Pages;
 use EuTeAjudo\Helpers\ApplicationForm;
+use EuTeAjudo\Helpers\HelperForms;
 use EuTeAjudo\HelpRequests\RequestForms;
 
 /**
@@ -41,6 +42,9 @@ final class Dispatcher {
 		'close'            => array( 'code', 'reason' ),
 		'reopen'           => array( 'code' ),
 		'helper_apply'     => ApplicationForm::FIELDS,
+		'helper_join'      => array( 'code' ),
+		'helper_leave'     => array( 'code' ),
+		'helper_access'    => array( 'code', 'open' ),
 	);
 
 	/**
@@ -137,6 +141,9 @@ final class Dispatcher {
 			'close'            => RequestForms::close( $input ),
 			'reopen'           => RequestForms::reopen( $input ),
 			'helper_apply'     => ApplicationForm::submit( $input ),
+			'helper_join'      => HelperForms::join( $input ),
+			'helper_leave'     => HelperForms::leave( $input ),
+			'helper_access'    => HelperForms::access( $input ),
 		};
 	}
 
