@@ -109,6 +109,11 @@ Use três janelas: o autor (Amigo comum), o Ajudador aprovado na parte B2 e o pa
   - Esperado: o que ele escreveu fica, e o campo de resposta some.
 - [ ] **Gravidade crítica**: no painel, marque a Gravidade "crítica" no Pedido. Ele some de "Pedidos para ajudar".
 - [ ] **Cadastro**: numa janela anônima, em Criar conta, o consentimento fala da inteligência artificial e dos Ajudadores aprovados.
+- [ ] **Busca em Pedidos para ajudar**: dê Resumo a dois Pedidos com assuntos diferentes (`ddev wp euteajudo summary <código> "Dívidas" --category=financial`). Busque uma palavra do Resumo, filtre por assunto, por "Os assuntos que escolhi" e por "Só pedidos ainda sem Ajudador".
+  - Esperado: só os Pedidos certos, a contagem "N resultados" e "Limpar busca". Sem resultado: "Nenhum pedido combina com esta busca".
+- [ ] **Busca em Conversas que acompanho**: filtre por "Mensagem nova" e "Encerradas", e busque pelo título.
+- [ ] **Meus pedidos com muitos Pedidos**: rode `ddev wp euteajudo seed --friends=1` ou escreva mais de 20 Pedidos com o mesmo Amigo.
+  - Esperado: aparecem a busca, o filtro de situação e "Página 1 de 2" com "Próxima". Os filtros continuam ao trocar de página.
 
 ## C. Pedido do Amigo
 

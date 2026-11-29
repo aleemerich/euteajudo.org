@@ -36,7 +36,13 @@ O MVP previa só o Agente de IA respondendo e deixava os Ajudadores humanos para
 
 ## Listas grandes
 
-Meus pedidos, Pedidos para ajudar e Conversas que acompanho têm busca, filtros e paginação no servidor, com os filtros no endereço da página. A participação fica num metadado por Ajudador no Pedido (uma linha por pessoa), dentro das estruturas nativas (ADR 0003). Se o volume passar de centenas de milhares de Pedidos, vale rever com uma tabela própria.
+Meus pedidos, Pedidos para ajudar e Conversas que acompanho têm busca, filtros e paginação no servidor (20 por página), com os filtros no endereço da página (`busca`, `situacao`, `categoria`, `sem_ajudador`, `pagina`):
+
+- Meus pedidos: busca no título e situação (Resposta nova, Aguardando resposta, Em conversa, Encerrado). O formulário só aparece quando há mais de 20 Pedidos ou um filtro em uso.
+- Pedidos para ajudar: busca no Resumo, assunto (um específico ou "os assuntos que escolhi" na candidatura) e "só pedidos ainda sem Ajudador".
+- Conversas que acompanho: busca no título e situação (mensagem nova, abertas, encerradas).
+
+"Resposta nova" e "mensagem nova" dependem da última visita de cada pessoa, então esses dois filtros são resolvidos em PHP sobre a lista da pessoa, que é pequena. A participação fica num metadado por Ajudador no Pedido (uma linha por pessoa), dentro das estruturas nativas (ADR 0003). Se o volume passar de centenas de milhares de Pedidos, vale rever com uma tabela própria.
 
 ## Etapas
 
@@ -44,5 +50,5 @@ Meus pedidos, Pedidos para ajudar e Conversas que acompanho têm busca, filtros 
 2. Pedidos para ajudar, Ver o Pedido e Entrar para ajudar (0.17.0).
 3. Conversa com várias pessoas e Conversas que acompanho (0.17.0).
 4. Aberto a novos Ajudadores (0.17.0).
-5. Busca, filtros e paginação nas três listas.
+5. Busca, filtros e paginação nas três listas (0.17.0, sem migração).
 6. Desconforto, Afastamento e Denúncia.

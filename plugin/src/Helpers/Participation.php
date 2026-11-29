@@ -11,6 +11,7 @@ namespace EuTeAjudo\Helpers;
 
 use EuTeAjudo\Agents\AgentWork;
 use EuTeAjudo\HelpRequests\HelpRequests;
+use EuTeAjudo\HelpRequests\Lists;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
 use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\PrivacyChecks;
@@ -28,8 +29,6 @@ final class Participation {
 	public const VIEWS_META  = '_eta_helper_views';
 	public const CLOSED_META = '_eta_closed_to_new';
 	public const SEEN_PREFIX = '_eta_helper_seen_';
-
-	public const PER_PAGE = 20;
 
 	private const CRITICAL        = 'critical';
 	private const VIEW_LOG_WINDOW = HOUR_IN_SECONDS;
@@ -237,35 +236,49 @@ final class Participation {
 	 * Requests on the board for a Helper: open, not theirs, not joined yet. Oldest first, so the
 	 * ones waiting longest are seen first.
 	 *
-	 * @param int $user_id Helper.
-	 * @param int $page    Page, from 1.
-	 * @return array{items: \WP_Post[], pages: int}
+	 * @param int                  $user_id Helper.
+	 * @param array<string, mixed> $filters busca (in the Summary), categoria (a slug, or "mine"
+	 *                                      for the subjects chosen when applying), sem_ajudador, pagina.
+	 * @return array{items: \WP_Post[], pages: int, total: int}
 	 */
-	public static function board( int $user_id, int $page ): array {
-		$query = new \WP_Query(
+	public static function board( int $user_id, array $filters = array() ): array {
+		$meta = array(
+			array(
+				'key'     => AgentWork::MAIN_CATEGORY_META,
+				'compare' => 'EXISTS',
+			),
+			array(
+				'key'     => self::CLOSED_META,
+				'compare' => 'NOT EXISTS',
+			),
+			array(
+				'key'     => PrivacyChecks::REQUEST_META,
+				'compare' => 'NOT EXISTS',
+			),
+		);
+		if ( ! empty( $filters['sem_ajudador'] ) ) {
+			$meta[] = array(
+				'key'     => self::HELPER_META,
+				'compare' => 'NOT EXISTS',
+			);
+		}
+		$categories = self::categories_for( $user_id, (string) ( $filters['categoria'] ?? '' ) );
+		if ( array() !== $categories ) {
+			$meta[] = array(
+				'key'     => AgentWork::MAIN_CATEGORY_META,
+				'value'   => $categories,
+				'compare' => 'IN',
+			);
+		}
+		$result          = Lists::page(
 			array(
 				'post_type'      => Type::POST_TYPE,
 				'post_status'    => AgentWork::OPEN_STATUSES,
 				'author__not_in' => array( $user_id ),
 				'post__not_in'   => self::joined_ids( $user_id ),
-				'posts_per_page' => self::PER_PAGE,
-				'paged'          => max( 1, $page ),
 				'orderby'        => 'date',
 				'order'          => 'ASC',
-				'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Indexed keys, paged.
-					array(
-						'key'     => AgentWork::MAIN_CATEGORY_META,
-						'compare' => 'EXISTS',
-					),
-					array(
-						'key'     => self::CLOSED_META,
-						'compare' => 'NOT EXISTS',
-					),
-					array(
-						'key'     => PrivacyChecks::REQUEST_META,
-						'compare' => 'NOT EXISTS',
-					),
-				),
+				'meta_query'     => $meta, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Indexed keys, paged.
 				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Paged.
 					array(
 						'taxonomy' => Type::SEVERITY,
@@ -274,44 +287,66 @@ final class Participation {
 						'operator' => 'NOT IN',
 					),
 				),
-			)
+			) + Lists::search( (string) ( $filters['busca'] ?? '' ), 'post_excerpt' ),
+			(int) ( $filters['pagina'] ?? 1 )
 		);
-		return array(
-			'items' => array_values( array_filter( $query->posts, static fn ( $post ): bool => $post instanceof \WP_Post && '' !== $post->post_excerpt ) ),
-			'pages' => (int) $query->max_num_pages,
-		);
+		$result['items'] = array_values( array_filter( $result['items'], static fn ( \WP_Post $post ): bool => '' !== $post->post_excerpt ) );
+		return $result;
 	}
 
 	/**
 	 * Requests a Helper joined, most recently active first.
 	 *
-	 * @param int $user_id Helper.
-	 * @param int $page    Page, from 1.
-	 * @return array{items: \WP_Post[], pages: int}
+	 * @param int                  $user_id Helper.
+	 * @param array<string, mixed> $filters busca (in the title), situacao (nova, abertas, encerrado), pagina.
+	 * @return array{items: \WP_Post[], pages: int, total: int}
 	 */
-	public static function following( int $user_id, int $page ): array {
+	public static function following( int $user_id, array $filters = array() ): array {
 		$ids = self::joined_ids( $user_id );
 		if ( array() === $ids ) {
 			return array(
 				'items' => array(),
 				'pages' => 0,
+				'total' => 0,
 			);
 		}
-		$query = new \WP_Query(
-			array(
-				'post_type'      => Type::POST_TYPE,
-				'post_status'    => Type::STATUSES,
-				'post__in'       => $ids,
-				'posts_per_page' => self::PER_PAGE,
-				'paged'          => max( 1, $page ),
-				'orderby'        => 'modified',
-				'order'          => 'DESC',
-			)
-		);
-		return array(
-			'items' => array_values( array_filter( $query->posts, static fn ( $post ): bool => $post instanceof \WP_Post ) ),
-			'pages' => (int) $query->max_num_pages,
-		);
+		$situation = (string) ( $filters['situacao'] ?? '' );
+		$args      = array(
+			'post_type'   => Type::POST_TYPE,
+			'post_status' => match ( $situation ) {
+				'encerrado'       => array( Type::CLOSED ),
+				'abertas', 'nova' => AgentWork::OPEN_STATUSES,
+				default           => Type::STATUSES,
+			},
+			'post__in'    => $ids,
+			'orderby'     => 'modified',
+			'order'       => 'DESC',
+		) + Lists::search( (string) ( $filters['busca'] ?? '' ), 'post_title' );
+		if ( 'nova' === $situation ) {
+			return Lists::slice( array_filter( Lists::all( $args ), static fn ( \WP_Post $post ): bool => self::has_unseen( $post->ID, $user_id ) ), (int) ( $filters['pagina'] ?? 1 ) );
+		}
+		return Lists::page( $args, (int) ( $filters['pagina'] ?? 1 ) );
+	}
+
+	/**
+	 * Category slugs for a board filter: one slug, or "mine" for the subjects the Helper chose
+	 * when applying.
+	 *
+	 * @param int    $user_id Helper.
+	 * @param string $filter  Filter value.
+	 * @return string[]
+	 */
+	public static function categories_for( int $user_id, string $filter ): array {
+		if ( 'meus' !== $filter ) {
+			return '' === $filter ? array() : array( $filter );
+		}
+		foreach ( HelperApplications::all_for( $user_id ) as $application ) {
+			if ( HelperApplications::APPROVED === HelperApplications::decision( $application->ID ) ) {
+				$chosen = HelperApplications::answers( $application->ID )['categories'] ?? array();
+				return is_array( $chosen ) ? array_values( array_map( 'strval', $chosen ) ) : array();
+			}
+		}
+		return array();
 	}
 
 	/**

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T17:22:56-03:00\n"
+"POT-Creation-Date: 2026-11-29T17:35:13-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: euteajudo\n"
@@ -100,7 +100,7 @@ msgid "Helpers answer other Friends' requests. If you want to be one, tell us a 
 msgstr ""
 
 #: blocks/account/render.php:51
-#: blocks/help-board/render.php:38
+#: blocks/help-board/render.php:37
 #: src/Accounts/Pages.php:146
 msgid "I want to help"
 msgstr ""
@@ -150,7 +150,7 @@ msgid "Account"
 msgstr ""
 
 #: blocks/app-nav/render.php:24
-#: blocks/help-board/render.php:49
+#: blocks/help-board/render.php:48
 #: src/Accounts/Pages.php:147
 #: templates/conversation.php:43
 msgid "Help"
@@ -174,78 +174,99 @@ msgstr ""
 msgid "Open the link we sent to your email to confirm it."
 msgstr ""
 
-#: blocks/help-board/render.php:37
+#: blocks/help-board/render.php:36
 msgid "This page is for Helpers, Friends approved to answer other Friends' requests."
 msgstr ""
 
-#: blocks/help-board/render.php:44
+#: blocks/help-board/render.php:43
 msgid "You stopped following that conversation."
 msgstr ""
 
-#: blocks/help-board/render.php:50
+#: blocks/help-board/render.php:49
 msgid "Requests waiting for help"
 msgstr ""
 
-#: blocks/help-board/render.php:51
+#: blocks/help-board/render.php:50
 msgid "Conversations I follow"
 msgstr ""
 
-#: blocks/help-board/render.php:55
-msgid "Here you see only the summary of each request. Open one to read the whole conversation and decide whether you want to help."
+#: blocks/help-board/render.php:56
+msgid "All subjects"
 msgstr ""
 
 #: blocks/help-board/render.php:57
+msgid "The subjects I chose"
+msgstr ""
+
+#: blocks/help-board/render.php:72
+msgid "Here you see only the summary of each request. Open one to read the whole conversation and decide whether you want to help."
+msgstr ""
+
+#: blocks/help-board/render.php:77
+msgid "Search in the summaries"
+msgstr ""
+
+#: blocks/help-board/render.php:81
+msgid "Subject"
+msgstr ""
+
+#: blocks/help-board/render.php:92
 msgid "No request is waiting for help right now. Thank you for checking."
 msgstr ""
 
-#: blocks/help-board/render.php:74
+#: blocks/help-board/render.php:109
 msgid "No Helper yet"
 msgstr ""
 
 #. translators: %d: number of Helpers.
-#: blocks/help-board/render.php:76
+#: blocks/help-board/render.php:111
 #, php-format
 msgid "%d Helper"
 msgid_plural "%d Helpers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: blocks/help-board/render.php:90
-msgid "You do not follow any conversation yet. When you join a request, it appears here."
+#: blocks/help-board/render.php:129
+#: blocks/my-requests/render.php:46
+msgid "Search by title"
 msgstr ""
 
-#: blocks/help-board/render.php:102
+#: blocks/help-board/render.php:133
+#: blocks/my-requests/render.php:50
+msgid "Situation"
+msgstr ""
+
+#: blocks/help-board/render.php:135
+#: blocks/my-requests/render.php:52
+msgid "All"
+msgstr ""
+
+#: blocks/help-board/render.php:136
+#: blocks/help-board/render.php:160
+msgid "New message"
+msgstr ""
+
+#: blocks/help-board/render.php:137
+msgid "Open"
+msgstr ""
+
+#: blocks/help-board/render.php:138
+#: blocks/help-board/render.php:160
+#: blocks/my-requests/render.php:56
 #: src/HelpRequests/HelpRequestType.php:106
 #: src/HelpRequests/View.php:28
 msgid "Closed"
 msgstr ""
 
-#: blocks/help-board/render.php:102
-msgid "New message"
+#: blocks/help-board/render.php:148
+msgid "You do not follow any conversation yet. When you join a request, it appears here."
 msgstr ""
 
-#: blocks/help-board/render.php:102
+#: blocks/help-board/render.php:160
+#: blocks/my-requests/render.php:55
 #: src/HelpRequests/HelpRequestType.php:101
 #: src/HelpRequests/View.php:27
 msgid "In conversation"
-msgstr ""
-
-#: blocks/help-board/render.php:114
-msgid "Pages"
-msgstr ""
-
-#: blocks/help-board/render.php:116
-msgid "Previous"
-msgstr ""
-
-#. translators: 1: current page, 2: number of pages.
-#: blocks/help-board/render.php:121
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#: blocks/help-board/render.php:125
-msgid "Next"
 msgstr ""
 
 #: blocks/helper-application/render.php:39
@@ -375,17 +396,28 @@ msgstr ""
 msgid "Send application"
 msgstr ""
 
-#: blocks/my-requests/render.php:44
+#: blocks/my-requests/render.php:39
 msgid "New request"
 msgstr ""
 
-#: blocks/my-requests/render.php:46
+#: blocks/my-requests/render.php:53
+#: blocks/my-requests/render.php:77
+#: src/HelpRequests/View.php:24
+msgid "New reply"
+msgstr ""
+
+#: blocks/my-requests/render.php:54
+#: src/HelpRequests/HelpRequestType.php:96
+#: src/HelpRequests/View.php:29
+msgid "Awaiting reply"
+msgstr ""
+
+#: blocks/my-requests/render.php:66
 msgid "Nothing here yet. When you want to write, just start."
 msgstr ""
 
-#: blocks/my-requests/render.php:55
-#: src/HelpRequests/View.php:24
-msgid "New reply"
+#: blocks/my-requests/render.php:68
+msgid "No request matches this search."
 msgstr ""
 
 #: blocks/password-request/render.php:18
@@ -1498,11 +1530,6 @@ msgid_plural "Awaiting triage <span class=\"count\">(%s)</span>"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/HelpRequests/HelpRequestType.php:96
-#: src/HelpRequests/View.php:29
-msgid "Awaiting reply"
-msgstr ""
-
 #. translators: %s: number of help requests.
 #: src/HelpRequests/HelpRequestType.php:98
 #, php-format
@@ -1537,6 +1564,44 @@ msgstr ""
 
 #: src/HelpRequests/HelpRequestType.php:130
 msgid "Risk signals"
+msgstr ""
+
+#: src/HelpRequests/Lists.php:158
+msgid "Only requests without a Helper yet"
+msgstr ""
+
+#: src/HelpRequests/Lists.php:160
+msgid "Search"
+msgstr ""
+
+#. translators: %d: number of results.
+#: src/HelpRequests/Lists.php:176
+#, php-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/HelpRequests/Lists.php:177
+msgid "Clear search"
+msgstr ""
+
+#: src/HelpRequests/Lists.php:203
+msgid "Pages"
+msgstr ""
+
+#: src/HelpRequests/Lists.php:204
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages.
+#: src/HelpRequests/Lists.php:206
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: src/HelpRequests/Lists.php:207
+msgid "Next"
 msgstr ""
 
 #: src/HelpRequests/Notifications.php:49
