@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T13:25:18-03:00\n"
+"POT-Creation-Date: 2026-11-29T13:49:37-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: euteajudo\n"
@@ -240,23 +240,27 @@ msgid "Send reply"
 msgstr ""
 
 #: blocks/my-requests/render.php:186
-#: blocks/my-requests/render.php:195
+msgid "If you already said what you needed, you can close this request. You can reopen it whenever you want."
+msgstr ""
+
+#: blocks/my-requests/render.php:188
+#: blocks/my-requests/render.php:197
 msgid "Close request"
 msgstr ""
 
-#: blocks/my-requests/render.php:190
+#: blocks/my-requests/render.php:192
 msgid "If you want, tell us why you are closing"
 msgstr ""
 
-#: blocks/my-requests/render.php:191
+#: blocks/my-requests/render.php:193
 msgid "I feel better"
 msgstr ""
 
-#: blocks/my-requests/render.php:192
+#: blocks/my-requests/render.php:194
 msgid "I would rather stop here"
 msgstr ""
 
-#: blocks/my-requests/render.php:193
+#: blocks/my-requests/render.php:195
 msgid "I prefer not to say"
 msgstr ""
 

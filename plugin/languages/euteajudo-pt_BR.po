@@ -710,16 +710,16 @@ msgstr "Escreva quando quiser"
 msgid "Send reply"
 msgstr "Enviar resposta"
 
-#: blocks/my-requests/render.php:186
-#: blocks/my-requests/render.php:195
+#: blocks/my-requests/render.php:188
+#: blocks/my-requests/render.php:197
 msgid "Close request"
 msgstr "Encerrar pedido"
 
-#: blocks/my-requests/render.php:191
+#: blocks/my-requests/render.php:193
 msgid "I feel better"
 msgstr "Estou melhor"
 
-#: blocks/my-requests/render.php:193
+#: blocks/my-requests/render.php:195
 msgid "I prefer not to say"
 msgstr "Prefiro não dizer"
 
@@ -1204,11 +1204,11 @@ msgstr "Seu pedido chegou e vai ser lido com atenção. A resposta pode levar al
 msgid "Your message arrived. The reply may take a few hours; we let you know by email."
 msgstr "Sua mensagem chegou. A resposta pode levar algumas horas; a gente avisa por e-mail."
 
-#: blocks/my-requests/render.php:190
+#: blocks/my-requests/render.php:192
 msgid "If you want, tell us why you are closing"
 msgstr "Se quiser, conte por que está encerrando"
 
-#: blocks/my-requests/render.php:192
+#: blocks/my-requests/render.php:194
 msgid "I would rather stop here"
 msgstr "Prefiro parar por aqui"
 
@@ -1367,3 +1367,7 @@ msgstr "Editada em %s"
 #, php-format
 msgid "Message deleted on %s"
 msgstr "Mensagem apagada em %s"
+
+#: blocks/my-requests/render.php:186
+msgid "If you already said what you needed, you can close this request. You can reopen it whenever you want."
+msgstr "Se você já disse o que precisava, pode encerrar este pedido. Dá para reabrir quando quiser."
