@@ -12,9 +12,9 @@ namespace EuTeAjudo\Admin;
 use EuTeAjudo\Accounts\Aliases;
 use EuTeAjudo\Agents\AgentAliases;
 use EuTeAjudo\Agents\AgentWork;
-use EuTeAjudo\HelpRequests\EditAudit;
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
+use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\Schedules;
 use EuTeAjudo\HelpRequests\View;
@@ -267,15 +267,7 @@ final class HelpRequestsAdmin {
 			echo '<dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd>';
 		}
 		echo '</dl>';
-		foreach ( EditAudit::log( $post->ID ) as $entry ) {
-			$who = get_userdata( $entry['user'] );
-			/* translators: 1: who edited, 2: date. */
-			echo '<p class="description">' . esc_html( sprintf( __( 'Edited by %1$s on %2$s', 'euteajudo' ), $who ? $who->display_name : '?', (string) wp_date( 'Y-m-d H:i', $entry['time'] ) ) ) . '</p>';
-		}
-		$original = (string) get_post_meta( $post->ID, EditAudit::ORIGINAL_CONTENT_META, true );
-		if ( '' !== $original ) {
-			echo '<details><summary>' . esc_html__( 'Original text', 'euteajudo' ) . '</summary>' . View::paragraphs( $original ) . '</details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View.
-		}
+		echo self::versions( MessageHistory::request_versions( $post->ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in versions().
 		echo '<p class="description">' . esc_html__( 'The status changes with the conversation. Saving keeps the status and records the edit.', 'euteajudo' ) . '</p>';
 		submit_button( __( 'Save changes', 'euteajudo' ), 'primary', 'save', false );
 	}
@@ -296,11 +288,15 @@ final class HelpRequestsAdmin {
 				echo ' · ' . esc_html__( 'marked "this helped me"', 'euteajudo' );
 			}
 			echo ' · <a href="' . esc_url( admin_url( 'comment.php?action=editcomment&c=' . (int) $reply->comment_ID ) ) . '">' . esc_html__( 'Edit', 'euteajudo' ) . '</a></p>';
-			echo View::paragraphs( $reply->comment_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View.
-			$original = (string) get_comment_meta( (int) $reply->comment_ID, EditAudit::ORIGINAL_CONTENT_META, true );
-			if ( '' !== $original ) {
-				echo '<details><summary>' . esc_html__( 'Original text', 'euteajudo' ) . '</summary>' . View::paragraphs( $original ) . '</details>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View.
+			$deleted_at = MessageHistory::deleted_at( (int) $reply->comment_ID );
+			if ( $deleted_at > 0 ) {
+				$deleter = get_userdata( (int) get_comment_meta( (int) $reply->comment_ID, MessageHistory::DELETED_BY_META, true ) );
+				/* translators: 1: who deleted, 2: date and time. */
+				echo '<p><em>' . esc_html( sprintf( __( 'Deleted by %1$s on %2$s. The text is in the history below.', 'euteajudo' ), $deleter ? $deleter->display_name : '?', View::numeric_date_time( $deleted_at ) ) ) . '</em></p>';
+			} else {
+				echo View::paragraphs( $reply->comment_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View.
 			}
+			echo self::versions( MessageHistory::reply_versions( (int) $reply->comment_ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in versions().
 			echo '</div>';
 		}
 		if ( Type::CLOSED === $post->post_status ) {
@@ -378,6 +374,34 @@ final class HelpRequestsAdmin {
 			esc_attr( $ok ? 'success' : 'error' ),
 			esc_html( $ok ? __( 'Reply sent.', 'euteajudo' ) : __( 'The reply was not sent. Check that it is not empty and that the request is open.', 'euteajudo' ) )
 		);
+	}
+
+	/**
+	 * Earlier versions of a text, oldest first, each with who replaced or deleted it and when.
+	 * Only administrators reach this screen (ADR 0009).
+	 *
+	 * @param array<int, array<string, mixed>> $versions Versions from MessageHistory.
+	 */
+	private static function versions( array $versions ): string {
+		if ( array() === $versions ) {
+			return '';
+		}
+		$items = '';
+		foreach ( $versions as $version ) {
+			$who  = get_userdata( (int) ( $version['user'] ?? 0 ) );
+			$name = $who ? $who->display_name : '?';
+			$when = View::numeric_date_time( (int) ( $version['time'] ?? 0 ) );
+			$line = MessageHistory::DELETED === ( $version['action'] ?? '' )
+				/* translators: 1: who deleted, 2: date and time. */
+				? sprintf( __( 'Deleted by %1$s on %2$s', 'euteajudo' ), $name, $when )
+				/* translators: 1: who edited, 2: date and time. */
+				: sprintf( __( 'Replaced by %1$s on %2$s', 'euteajudo' ), $name, $when );
+			$title  = isset( $version['title'] ) ? '<p><strong>' . esc_html( (string) $version['title'] ) . '</strong></p>' : '';
+			$items .= '<li><p class="description">' . esc_html( $line ) . '</p>' . $title . View::paragraphs( (string) ( $version['content'] ?? '' ) ) . '</li>';
+		}
+		/* translators: %d: number of earlier versions. */
+		$summary = sprintf( _n( 'History: %d earlier version', 'History: %d earlier versions', count( $versions ), 'euteajudo' ), count( $versions ) );
+		return '<details class="eta-admin-history"><summary>' . esc_html( $summary ) . '</summary><ol>' . $items . '</ol></details>';
 	}
 
 	/**

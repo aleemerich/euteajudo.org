@@ -48,6 +48,21 @@ Texto publicado dentro de um Pedido, escrito por um Ajudador, por um Agente, por
 _Evitar_: comentário, mensagem, post
 _Código_: `reply` · `comment_type` `eta_reply`
 
+**Edição**:
+Mudança que quem escreveu faz no texto do Pedido ou numa Resposta, permitida enquanto ninguém mais tiver escrito depois e o Pedido estiver aberto. A conversa mostra "Editada em" com data e hora.
+_Evitar_: alteração, correção
+_Código_: `edit` · `MessageChanges`
+
+**Resposta apagada**:
+Resposta que quem a escreveu tirou da conversa, nas mesmas condições da Edição. A conversa mostra "Mensagem apagada em" com data e hora no lugar do texto. O texto do Pedido não pode ser apagado.
+_Evitar_: excluída, removida
+_Código_: `deleted` · metadado de comentário `_eta_deleted_at`
+
+**Histórico**:
+Todas as versões anteriores de um texto, com quem mudou e quando. Só o Administrador o vê, no painel, para fins de segurança e auditoria.
+_Evitar_: log, revisões
+_Código_: `MessageHistory` · metadado `_eta_versions`
+
 **Triagem**:
 Avaliação de um Pedido que estima a Gravidade da situação e a Categoria da ajuda necessária. Todos os envolvidos a veem, exceto o autor do Pedido.
 _Evitar_: classificação, análise
@@ -96,7 +111,7 @@ _Código_: `failure` · metadado `_eta_failures`
 ## Situação do Pedido
 
 **Aguardando Triagem**:
-O autor publicou o Pedido ou uma Resposta nova e o Agente ainda não refez a Triagem.
+O autor publicou o Pedido ou uma Resposta nova, ou editou ou apagou o que escreveu, e o Agente ainda não refez a Triagem.
 _Código_: status `eta_awaiting_triage`
 
 **Aguardando Resposta**:

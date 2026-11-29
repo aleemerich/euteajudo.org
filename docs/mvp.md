@@ -20,6 +20,7 @@ Amigos desabafam de forma anônima e um Agente de IA responde a todos. Ajudadore
 - Pedido com título obrigatório e texto livre, numa área limpa. Perguntas-guia aparecem como sugestão, sem campos.
 - Telefone, e-mail, CPF, CEP e links detectados viram "[removido para proteger você]".
 - Conversa assíncrona, uma thread por Pedido. Sem mensagens privadas, sem curtidas, ranking ou contadores públicos.
+- Quem escreveu pode editar o texto do Pedido ou uma Resposta, e apagar uma Resposta, enquanto ninguém mais tiver escrito depois. A conversa mostra "Editada em" ou "Mensagem apagada em" com data e hora; as versões anteriores ficam no Histórico, visível só para o Administrador ([ADR 0009](adr/0009-edit-and-delete-with-history.md)).
 - Agradecimento numa Resposta, visível só para quem a escreveu.
 - Encerramento com um clique e motivo opcional ("Estou melhor", "Não quero mais receber mensagens", "Prefiro não dizer"). Encerramento automático após 30 dias sem Respostas novas. O autor pode reabrir.
 - E-mails com remetente e assunto neutros, sem conteúdo do Pedido.

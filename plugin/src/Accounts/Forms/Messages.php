@@ -43,6 +43,8 @@ final class Messages {
 			'title_required'       => __( 'Give your request a title, so you can find it later.', 'euteajudo' ),
 			'body_required'        => __( 'The text is empty. Write a few lines to send your request.', 'euteajudo' ),
 			'empty'                => __( 'The reply is empty. Write something to send it.', 'euteajudo' ),
+			'edit_empty'           => __( 'The text is empty. Write something, or delete the message.', 'euteajudo' ),
+			'not_editable'         => __( 'Someone already replied after this message, so it stays as it is. You can keep talking below.', 'euteajudo' ),
 			'closed'               => __( 'This request is closed. Reopen it to keep talking.', 'euteajudo' ),
 			'not_allowed'          => __( 'This cannot be done here. Your requests are in My requests.', 'euteajudo' ),
 			'not_found'            => __( 'We could not find this request. Your requests are in My requests.', 'euteajudo' ),

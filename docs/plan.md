@@ -111,7 +111,7 @@ Objetivo: operar o site pelo painel do WordPress.
 
 - Lista de Pedidos com filtros por Gravidade, Categoria, status, "sem Resposta há 24h" e "falha na verificação".
 - Leitura do Pedido com Triagem, Resumo e Respostas.
-- Edição de qualquer Pedido ou Resposta, com o original guardado em metadado.
+- Edição de qualquer Pedido ou Resposta, com todas as versões anteriores guardadas no Histórico ([ADR 0009](adr/0009-edit-and-delete-with-history.md)).
 - Resposta com o próprio Apelido (padrão) ou com o Apelido do Agente do Pedido, com a autoria real em metadado.
 - Catálogo de Serviços de apoio pela interface nativa do CPT.
 - Estado do Agente: última consulta e tamanho da fila.

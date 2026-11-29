@@ -51,6 +51,39 @@ final class View {
 	}
 
 	/**
+	 * Full date and time with numbers, e.g. "29/11/2026 15:40".
+	 *
+	 * @param int $timestamp Unix time.
+	 */
+	public static function numeric_date_time( int $timestamp ): string {
+		/* translators: Numeric date and time format, see https://www.php.net/manual/datetime.format.php */
+		return (string) wp_date( __( 'm/d/Y H:i', 'euteajudo' ), $timestamp );
+	}
+
+	/**
+	 * "Edited on ..." under a text, or nothing if it was not edited by its writer.
+	 *
+	 * @param int $edited_at When the writer last edited it (0 if never).
+	 */
+	public static function edited_note( int $edited_at ): string {
+		if ( $edited_at <= 0 ) {
+			return '';
+		}
+		/* translators: %s: date and time of the edit. */
+		return '<p class="eta-msg-note">' . esc_html( sprintf( __( 'Edited on %s', 'euteajudo' ), self::numeric_date_time( $edited_at ) ) ) . '</p>';
+	}
+
+	/**
+	 * What a deleted reply shows instead of its text.
+	 *
+	 * @param int $deleted_at When it was deleted.
+	 */
+	public static function deleted_note( int $deleted_at ): string {
+		/* translators: %s: date and time of the deletion. */
+		return '<p class="eta-msg-note">' . esc_html( sprintf( __( 'Message deleted on %s', 'euteajudo' ), self::numeric_date_time( $deleted_at ) ) ) . '</p>';
+	}
+
+	/**
 	 * Stored text as escaped paragraphs.
 	 *
 	 * @param string $text Text.

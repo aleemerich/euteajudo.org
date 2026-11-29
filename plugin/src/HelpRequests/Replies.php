@@ -107,7 +107,7 @@ final class Replies {
 			return false;
 		}
 		$post = HelpRequests::get( (int) $reply->comment_post_ID );
-		if ( null === $post || (int) $post->post_author !== $user_id || (int) $reply->user_id === $user_id ) {
+		if ( null === $post || (int) $post->post_author !== $user_id || (int) $reply->user_id === $user_id || MessageHistory::is_deleted( $reply_id ) ) {
 			return false;
 		}
 		if ( self::is_thanked( $reply_id ) ) {

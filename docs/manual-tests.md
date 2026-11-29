@@ -90,6 +90,20 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - Esperado: o botão fica marcado. Clique de novo para desmarcar.
 - [ ] **Responder**: escreva uma resposta e envie.
   - Esperado: ela aparece na conversa como "Você", e o Pedido volta para "Aguardando resposta".
+- [ ] **Editar a Resposta**: embaixo da Resposta que você acabou de enviar, clique em "Editar", mude o texto e clique em "Salvar alterações".
+  - Esperado: o texto novo aparece com "Editada em dd/mm/aaaa hh:mm" embaixo, no horário de Brasília.
+  - A conversa não fala em versões guardadas.
+- [ ] **Apagar a Resposta**: clique em "Apagar" e confirme em "Apagar mensagem".
+  - Esperado: no lugar do texto aparece "Mensagem apagada em dd/mm/aaaa hh:mm".
+  - "Isso me ajudou", "Editar" e "Apagar" somem dessa mensagem.
+- [ ] **Texto do Pedido**: num Pedido novo, ainda sem Resposta, clique em "Editar" embaixo do texto, mude o título e o texto e salve.
+  - Esperado: o título novo aparece no topo e em Meus pedidos, com "Editada em ..." embaixo do texto.
+  - O texto do Pedido não tem "Apagar".
+- [ ] **Depois de uma Resposta**: rode `ddev wp euteajudo reply <código> "Estou aqui."` nesse Pedido e recarregue a conversa.
+  - Esperado: "Editar" some do texto do Pedido e das suas Respostas anteriores.
+- [ ] **Quem ajuda também edita**: entre como Administrador, abra a conversa pelo endereço do Pedido e escreva uma Resposta.
+  - Esperado: ela tem "Editar" e "Apagar" enquanto o Amigo não escrever de novo.
+  - Apague essa Resposta: o Amigo vê "Mensagem apagada em ..." e volta a poder editar o que escreveu antes dela.
 - [ ] **Encerrar**: em "Encerrar pedido", escolha "Estou melhor" e confirme.
   - Esperado: o aviso diz que o Pedido está encerrado, e em Meus pedidos o Pedido fica apagado.
 - [ ] **Reabrir**: clique em "Reabrir pedido".
@@ -104,15 +118,19 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - Teste os filtros de Gravidade, Categoria e Situação.
   - "Novo" não aparece: Pedidos não são criados pelo painel.
 - [ ] **Abrir um Pedido**: a caixa "Pedido" mostra status, Apelido do autor, Apelido do Agente e falhas. As caixas "Resumo (o autor não vê)" e "Conversa" aparecem.
-- [ ] **Editar com auditoria**: mude uma palavra do texto e clique em "Salvar alterações".
+- [ ] **Editar com auditoria**: mude uma palavra do texto e clique em "Salvar alterações". Depois mude outra e salve de novo.
   - Esperado: o status não muda.
-  - A caixa "Pedido" mostra "Editado por..." e "Texto original".
+  - A caixa "Pedido" mostra "Histórico: 2 versões anteriores". Ao abrir, cada versão aparece com "Substituída por ... em ...".
+  - Na conversa do Amigo, essa edição não aparece como "Editada", porque foi do Administrador.
 - [ ] **Resposta com o próprio Apelido**: em Conversa, escreva e envie com "Responder como Amigo N (você)".
 - [ ] **Resposta com o Apelido do Agente**: envie outra com "Responder como Amigo M (Apelido do Agente neste Pedido)".
   - Esperado: na janela do Amigo, cada Resposta aparece com o Apelido escolhido.
   - No painel, entre parênteses, aparece quem escreveu de verdade.
 - [ ] **Editar uma Resposta**: clique em "Editar" numa Resposta, mude o texto e salve.
-  - Esperado: ao voltar ao Pedido, a Resposta mostra "Texto original".
+  - Esperado: ao voltar ao Pedido, a Resposta mostra o histórico com a versão anterior.
+- [ ] **Histórico das mudanças do Amigo**: abra o Pedido em que o Amigo editou e apagou mensagens na parte D.
+  - Esperado: a Resposta apagada mostra "Apagada por Amigo N em ..." e, no histórico, todas as versões, inclusive o último texto antes de apagar.
+  - O texto do Pedido mostra o histórico com a versão anterior.
 - [ ] **Serviços de apoio**: em Pedidos > Serviços de apoio, os 6 serviços iniciais estão lá (CVV, SAMU, 190, 180, Disque 100, Pode Falar).
   - Abra um, mude o horário e salve: o campo fica.
 
@@ -156,6 +174,9 @@ API=https://euteajudo.ddev.site/wp-json/euteajudo/v1
   - Esperado: `eta_author_wrote_again` (409).
   - Refaça a Reserva, o Detalhe (anote o novo `last_author_message_id`) e a Triagem. Responda com `"in_reply_to":<esse número>`.
   - Esperado: `{"id":...}`. O Amigo vê a Resposta com o Apelido do Agente e recebe o e-mail de Resposta nova.
+- [ ] **Edição durante a Reserva**: reserve o Pedido de novo. Como Amigo, escreva uma Resposta e depois edite essa Resposta. Tente a Triagem pela API.
+  - Esperado: `eta_not_reserved` (409). Reserve e leia de novo: o Detalhe traz só o texto editado.
+  - Como Amigo, apague essa Resposta. No Detalhe, ela vem com `"deleted": true` e `text` vazio.
 - [ ] **Falha na verificação**: reserve outro Pedido e rode `curl -sk -u "$U:$P" -X POST $API/requests/<outro id>/failures`.
   - Esperado: `failures: 1`, `retry_in: 300`. No Mailpit chega um e-mail para o Administrador, sem o texto do Pedido.
   - O Pedido sai da fila por 5 minutos e aparece no filtro "Falha na verificação" do painel.

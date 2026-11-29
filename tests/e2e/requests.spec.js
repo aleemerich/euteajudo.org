@@ -70,6 +70,78 @@ test.describe( 'Help requests', () => {
 		await expect( page.getByLabel( 'Responder' ) ).toBeVisible();
 	} );
 
+	test( 'edit and delete while no one has answered, with date and time shown', async ( {
+		page,
+		request,
+	}, testInfo ) => {
+		const stamp = /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}/;
+		await signedInFriend( page, request, testInfo, 'edit' );
+		await page.goto( '/escrever/' );
+		await page.getByLabel( 'Título' ).fill( 'Título com erro' );
+		await page
+			.getByLabel( 'O que está acontecendo?' )
+			.fill( 'Texto com uma parte que eu não queria dizer.' );
+		await page.getByRole( 'button', { name: 'Enviar pedido' } ).click();
+		const code = codeFrom( page.url() );
+
+		const requestText = page.locator( '.eta-msg-request' );
+		await requestText.getByText( 'Editar', { exact: true } ).click();
+		await requestText.getByLabel( 'Título' ).fill( 'Título certo' );
+		await requestText
+			.getByLabel( 'Texto' )
+			.fill( 'Texto do jeito que eu quero.' );
+		const a11y = await new AxeBuilder( { page } ).analyze();
+		expect(
+			a11y.violations
+				.filter( ( v ) =>
+					[ 'serious', 'critical' ].includes( v.impact )
+				)
+				.map( ( v ) => v.id )
+		).toEqual( [] );
+		await requestText
+			.getByRole( 'button', { name: 'Salvar alterações' } )
+			.click();
+		await expect( page.locator( '.eta-request-title' ) ).toHaveText(
+			'Título certo'
+		);
+		await expect( requestText ).toContainText(
+			'Texto do jeito que eu quero'
+		);
+		await expect( requestText.locator( '.eta-msg-note' ) ).toHaveText(
+			new RegExp( 'Editada em ' + stamp.source )
+		);
+		await expect(
+			requestText.getByText( 'Apagar', { exact: true } )
+		).toHaveCount( 0 );
+
+		await page.getByLabel( 'Responder' ).fill( 'Primeira versão.' );
+		await page.getByRole( 'button', { name: 'Enviar resposta' } ).click();
+		const mine = page.locator( '.eta-msg-mine' ).last();
+		await mine.getByText( 'Editar', { exact: true } ).click();
+		await mine.getByLabel( 'Texto' ).fill( 'Segunda versão.' );
+		await mine.getByRole( 'button', { name: 'Salvar alterações' } ).click();
+		await expect( mine ).toContainText( 'Segunda versão' );
+		await expect( mine.locator( '.eta-msg-note' ) ).toHaveText(
+			new RegExp( 'Editada em ' + stamp.source )
+		);
+
+		await mine.getByText( 'Apagar', { exact: true } ).click();
+		await mine.getByRole( 'button', { name: 'Apagar mensagem' } ).click();
+		await expect( mine.locator( '.eta-msg-note' ) ).toHaveText(
+			new RegExp( 'Mensagem apagada em ' + stamp.source )
+		);
+		await expect( mine ).not.toContainText( 'Segunda versão' );
+		await expect( mine.getByText( 'Editar', { exact: true } ) ).toHaveCount(
+			0
+		);
+
+		wp( 'euteajudo', 'reply', code, 'Estou aqui.' );
+		await page.reload();
+		await expect(
+			requestText.getByText( 'Editar', { exact: true } )
+		).toHaveCount( 0 );
+	} );
+
 	test( 'other people get 404 and guests are sent to sign in', async ( {
 		page,
 		browser,

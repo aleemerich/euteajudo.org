@@ -15,9 +15,9 @@ use EuTeAjudo\Accounts\Pages;
 use EuTeAjudo\Accounts\Roles;
 use EuTeAjudo\Agents\AgentAliases;
 use EuTeAjudo\Agents\AgentWork;
-use EuTeAjudo\HelpRequests\EditAudit;
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
+use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\Schedules;
 use EuTeAjudo\Admin\HelpRequestsAdmin;
@@ -94,7 +94,7 @@ final class OperationTest extends TestCase {
 		update_post_meta( $this->request, HelpRequests::AUTHOR_ACTIVE_META, time() - $seconds );
 	}
 
-	public function test_editing_a_request_keeps_the_original_and_who_edited(): void {
+	public function test_editing_a_request_keeps_every_version_and_who_edited(): void {
 		wp_set_current_user( $this->admin->ID );
 		wp_update_post(
 			array(
@@ -109,14 +109,17 @@ final class OperationTest extends TestCase {
 			)
 		);
 
-		$this->assertSame( 'Texto original', get_post_meta( $this->request, EditAudit::ORIGINAL_CONTENT_META, true ) );
-		$log = EditAudit::log( $this->request );
-		$this->assertCount( 2, $log );
-		$this->assertSame( $this->admin->ID, $log[0]['user'] );
+		$versions = MessageHistory::request_versions( $this->request );
+		$this->assertSame( array( 'Texto original', 'Texto corrigido' ), array_column( $versions, 'content' ), 'Every earlier version is kept.' );
+		$this->assertSame( 'Título original', $versions[0]['title'] );
+		$this->assertSame( $this->admin->ID, $versions[0]['user'] );
 		$this->assertSame( Type::AWAITING_TRIAGE, get_post_status( $this->request ), 'Editing does not move the status.' );
+		$post = get_post( $this->request );
+		$this->assertInstanceOf( \WP_Post::class, $post );
+		$this->assertSame( 0, MessageHistory::request_edited_at( $post ), 'A moderation edit is not shown as an edit by the author.' );
 	}
 
-	public function test_editing_a_reply_keeps_the_original(): void {
+	public function test_editing_a_reply_keeps_every_version(): void {
 		$reply = Replies::add( $this->request, $this->author->ID, 'Resposta original' );
 		$this->assertIsInt( $reply );
 		wp_set_current_user( $this->admin->ID );
@@ -128,8 +131,11 @@ final class OperationTest extends TestCase {
 			)
 		);
 
-		$this->assertSame( 'Resposta original', get_comment_meta( $reply, EditAudit::ORIGINAL_CONTENT_META, true ) );
-		$this->assertSame( $this->admin->ID, (int) get_comment_meta( $reply, EditAudit::EDITED_BY_META, true ) );
+		$versions = MessageHistory::reply_versions( $reply );
+		$this->assertCount( 1, $versions );
+		$this->assertSame( 'Resposta original', $versions[0]['content'] );
+		$this->assertSame( $this->admin->ID, $versions[0]['user'] );
+		$this->assertSame( MessageHistory::EDITED, $versions[0]['action'] );
 	}
 
 	public function test_the_admin_editor_cannot_change_the_status_by_saving(): void {

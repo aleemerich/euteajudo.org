@@ -11,6 +11,8 @@ namespace EuTeAjudo\Agents;
 
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
+use EuTeAjudo\HelpRequests\MessageChanges;
+use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\Replies;
 
 /**
@@ -39,10 +41,23 @@ final class AgentWork {
 	public const OPEN_STATUSES = array( Type::AWAITING_TRIAGE, Type::AWAITING_REPLY, Type::IN_CONVERSATION );
 
 	/**
-	 * Hooks the failure reset on a new message from the author.
+	 * Hooks the failure reset on a new message from the author, and the fresh start when the
+	 * author edits or deletes what they wrote.
 	 */
 	public static function register(): void {
 		add_action( 'wp_insert_comment', array( self::class, 'reset_failures_on_author_reply' ), 20, 2 );
+		add_action( MessageChanges::AUTHOR_CHANGED_ACTION, array( self::class, 'start_over' ) );
+	}
+
+	/**
+	 * The author changed words an Agent may be reading: the reservation ends, so the Agent's
+	 * next triage or reply is refused and it reserves and reads the request again.
+	 *
+	 * @param int $request_id Request ID.
+	 */
+	public static function start_over( int $request_id ): void {
+		update_post_meta( $request_id, self::RESERVATION_META, self::encode( 0, 0 ) );
+		self::clear_failures( $request_id );
 	}
 
 	/**
@@ -262,13 +277,14 @@ final class AgentWork {
 	public static function last_author_message_id( \WP_Post $post ): int {
 		$ids = get_comments(
 			array(
-				'post_id' => $post->ID,
-				'type'    => Type::REPLY,
-				'user_id' => (int) $post->post_author,
-				'orderby' => array( 'comment_date_gmt', 'comment_ID' ),
-				'order'   => 'DESC',
-				'number'  => 1,
-				'fields'  => 'ids',
+				'post_id'    => $post->ID,
+				'type'       => Type::REPLY,
+				'user_id'    => (int) $post->post_author,
+				'meta_query' => MessageHistory::not_deleted_clause(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few replies per request.
+				'orderby'    => array( 'comment_date_gmt', 'comment_ID' ),
+				'order'      => 'DESC',
+				'number'     => 1,
+				'fields'     => 'ids',
 			)
 		);
 		return is_array( $ids ) && isset( $ids[0] ) && is_numeric( $ids[0] ) ? (int) $ids[0] : 0;
