@@ -8,6 +8,8 @@ E0 → ID → E1 → E2 → E3 → E4 → E5 ─┐
                        E2 → E7 ────┘
 ```
 
+E9 (verificação de privacidade por IA) vem depois de E3 e antes de qualquer Ajudador humano.
+
 E4 e E5 são do Agente e ficam detalhadas no repositório privado `euteajudo.org-agente`. E5 e E6 podem andar em paralelo depois de E3. A parte B de E0 pode andar em paralelo com ID.
 
 ## Pendências
@@ -104,6 +106,15 @@ Pronto quando: testes de integração simulam um Agente que lista pendências, r
 ## E4 e E5. Agente
 
 Detalhadas no repositório privado. A plataforma só precisa estar com a E3 pronta.
+
+## E9. Verificação de privacidade por IA
+
+Objetivo: um segundo Agente, só para dados pessoais, com um modelo barato ([ADR 0010](adr/0010-personal-data-layers-and-allowed-links.md)).
+
+- Plataforma: trechos suspeitos viram "[informação em análise]", com o original guardado à parte (`_eta_privacy_holds`); papel e rotas próprias na API para a fila, o detalhe e o veredito; o Agente que responde só recebe texto já verificado; aviso ao Administrador se a verificação atrasar.
+- Agente de privacidade: no repositório privado.
+
+Pronto quando: um trecho suspeito fica em análise, o veredito o devolve ou o remove com registro no Histórico, e o Agente que responde nunca lê um texto com verificação pendente. Precisa estar pronta antes de existirem Ajudadores humanos.
 
 ## E6. Telas do Administrador
 

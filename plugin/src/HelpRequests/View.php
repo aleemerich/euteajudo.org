@@ -84,12 +84,24 @@ final class View {
 	}
 
 	/**
-	 * Stored text as escaped paragraphs.
+	 * Stored text as escaped paragraphs. Links to allowed sites become links that open in a new
+	 * tab and send no referrer, so the site never tells them where the person came from.
 	 *
 	 * @param string $text Text.
 	 */
 	public static function paragraphs( string $text ): string {
-		return wpautop( esc_html( $text ) );
+		$html  = esc_html( $text );
+		$links = HelpRequests::mask()->allowed_links( $text );
+		if ( array() !== $links ) {
+			$anchors = array();
+			foreach ( $links as $index => $link ) {
+				$href              = preg_match( '#^https?://#i', $link ) ? $link : 'https://' . $link;
+				$anchors[ $index ] = '<a href="' . esc_url( $href ) . '" target="_blank" rel="noopener noreferrer nofollow">' . esc_html( $link ) . '</a>';
+				$html              = str_replace( esc_html( $link ), "\u{0}" . $index . "\u{0}", $html );
+			}
+			$html = (string) preg_replace_callback( '/\x{0}(\d+)\x{0}/u', static fn ( array $found ): string => $anchors[ (int) $found[1] ] ?? '', $html );
+		}
+		return wpautop( $html );
 	}
 
 	/**

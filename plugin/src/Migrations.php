@@ -81,6 +81,9 @@ final class Migrations {
 			'0.13.0' => static function (): void {
 				HelpRequests\MessageHistory::import_legacy_audit();
 			},
+			'0.14.0' => static function (): void {
+				HelpRequests\AllowedSites::install();
+			},
 		);
 	}
 

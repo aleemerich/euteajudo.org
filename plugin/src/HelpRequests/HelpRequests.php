@@ -185,7 +185,7 @@ final class HelpRequests {
 	}
 
 	/**
-	 * Mask with the placeholder in the site language.
+	 * Mask with the placeholder in the site language and the allowed sites.
 	 */
 	public static function mask(): PersonalDataMask {
 		$switched    = switch_to_locale( get_locale() );
@@ -193,7 +193,7 @@ final class HelpRequests {
 		if ( $switched ) {
 			restore_previous_locale();
 		}
-		return new PersonalDataMask( $placeholder );
+		return new PersonalDataMask( $placeholder, AllowedSites::hosts() );
 	}
 
 	/**

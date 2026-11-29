@@ -10,24 +10,51 @@ declare(strict_types=1);
 namespace EuTeAjudo\HelpRequests;
 
 /**
- * Replaces emails, links, CPF, CEP and phone numbers with a placeholder before text is stored,
- * so nothing written in a help request or reply can identify the person.
+ * Replaces emails, links, CPF, CEP, phone numbers and social handles with a placeholder before
+ * text is stored, so nothing written in a help request or reply can identify the person. Links
+ * to allowed sites (support services and others the administrator lists) stay.
  *
- * Regular expressions cover the formats people actually type in Brazil; a street address written
- * out in words is not detected (known limit, see docs/mvp.md). Pure PHP, fully unit-tested.
+ * Regular expressions cover the formats people actually type in Brazil, including the usual ways
+ * around a filter: email spoken out ("arroba", "ponto com"), numbers written as words or with
+ * spaces between digits, and "@handle". Names and street addresses are not detected (known limit,
+ * see docs/mvp.md). Pure PHP, fully unit-tested.
  */
 final class PersonalDataMask {
 
 	/**
-	 * Patterns, applied in order. Emails come before links, links before numbers.
+	 * A digit or a number word, as people spell out phone numbers.
 	 */
-	private const PATTERNS = array(
+	private const NUMBER = '(?:zero|uma|um|duas|dois|treze|tr[eê]s|quatorze|catorze|quatro|cinco|seis?|sete|oito|nove|meia|dezesseis|dezessete|dezoito|dezenove|dez|onze|doze|quinze|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|\d{1,2})';
+
+	/**
+	 * Words that follow "instagram é" in ordinary sentences, so they are not taken for a handle.
+	 */
+	private const NOT_A_HANDLE = '(?:um|uma|o|a|os|as|muito|muita|ruim|bom|boa|não|nao|mais|meu|minha|só|so|tudo|isso|esse|essa|onde|quando|sempre|nunca|horrível|horrivel|tóxico|toxico|difícil|dificil)';
+
+	/**
+	 * Link patterns: with scheme or www, and bare domain followed by a path.
+	 */
+	private const LINKS = array(
+		'/\b(?:https?:\/\/|www\.)[^\s<>"\']*[^\s.,;:!?)<>"\']/iu',
+		'/\b[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.(?:com|net|org|br|me|io|co|info|app|social)(?:\.[a-z]{2})?\/[^\s<>"\']*[^\s.,;:!?)<>"\']/iu',
+	);
+
+	/**
+	 * Patterns applied before links (emails, including spoken ones).
+	 */
+	private const BEFORE_LINKS = array(
 		// Email address.
 		'/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/u',
-		// Link with scheme or www, without trailing punctuation.
-		'/\b(?:https?:\/\/|www\.)\S*[^\s.,;:!?)]/iu',
-		// Bare domain followed by a path, e.g. instagram.com/name.
-		'/\b[a-z0-9\-]+(?:\.[a-z0-9\-]+)*\.(?:com|net|org|br|me|io|co|info|app|social)(?:\.[a-z]{2})?\/\S*[^\s.,;:!?)]/iu',
+		// Email spoken or spaced out: "maria ponto silva arroba gmail ponto com", "maria @ gmail . com".
+		'/[\p{L}0-9_+\-]+(?:\s*(?:\.|\bponto\b)\s*[\p{L}0-9_+\-]+)*\s*(?:@|\barroba\b)\s*[\p{L}0-9\-]+(?:\s*(?:\.|\bponto\b)\s*[a-z]{2,4}\b)+/iu',
+		// Same with a known provider and no ending: "fulano arroba hotmail".
+		'/[\p{L}0-9_+\-]+(?:\s*(?:\.|\bponto\b)\s*[\p{L}0-9_+\-]+)*\s*(?:@|\barroba\b)\s*(?:gmail|hotmail|outlook|yahoo|icloud|live|bol|uol|terra|protonmail|proton)\b/iu',
+	);
+
+	/**
+	 * Patterns applied after links.
+	 */
+	private const AFTER_LINKS = array(
 		// CPF with punctuation.
 		'/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/u',
 		// CEP.
@@ -35,14 +62,21 @@ final class PersonalDataMask {
 		// Phone numbers (and other long digit runs such as a plain CPF): optional country code,
 		// optional area code, then 4 or 5 digits and 4 digits, with spaces, dots or hyphens.
 		'/(?<![\w])(?:\+\d{1,3}[\s.\-]?)?(?:\(?\d{2}\)?[\s.\-]?)?\d{4,5}[\s.\-]?\d{4}(?![\w])/u',
+		// Seven or more digits or number words in a row: "nove oito sete...", "9 8 7 6...".
+		'/(?<![\p{L}\d])' . self::NUMBER . '(?:(?:\s*[,.;\-\/]\s*|\s+(?:e\s+)?)' . self::NUMBER . '){6,}(?![\p{L}\d])/iu',
+		// Handle: "@maria_silva22".
+		'/(?<![\w@.])@[A-Za-z0-9_](?:[A-Za-z0-9_.]{1,28}[A-Za-z0-9_])?/u',
+		// Handle after a network name: "meu insta é maria.silva", "tiktok: maria".
+		'/\b(?:insta(?:gram)?|tik\s?tok|twitter|telegram|discord|snap(?:chat)?|face(?:book)?|threads|kwai)(?:\s*[:=]\s*|\s+(?:é|eh)\s+)\K@?(?!' . self::NOT_A_HANDLE . '(?![\p{L}0-9_]))[\p{L}0-9_](?:[\p{L}0-9_.]{1,28}[\p{L}0-9_])?/iu',
 	);
 
 	/**
 	 * Creates a mask.
 	 *
-	 * @param string $placeholder Text that replaces each match, e.g. "[removido para proteger você]".
+	 * @param string   $placeholder   Text that replaces each match, e.g. "[removido para proteger você]".
+	 * @param string[] $allowed_hosts Sites whose links stay, e.g. "cvv.org.br" (subdomains too).
 	 */
-	public function __construct( private readonly string $placeholder ) {}
+	public function __construct( private readonly string $placeholder, private readonly array $allowed_hosts = array() ) {}
 
 	/**
 	 * Returns the text with personal data replaced.
@@ -50,10 +84,30 @@ final class PersonalDataMask {
 	 * @param string $text Text.
 	 */
 	public function mask( string $text ): string {
-		foreach ( self::PATTERNS as $pattern ) {
+		$text = str_replace( "\u{0}", '', $text ); // Reserved below to set allowed links aside.
+		foreach ( self::BEFORE_LINKS as $pattern ) {
 			$text = (string) preg_replace( $pattern, $this->placeholder, $text );
 		}
-		return $text;
+		// Allowed links are set aside while the other patterns run, so digits or "@" inside them
+		// (a page number, for instance) are not taken for a phone or a handle.
+		$kept = array();
+		foreach ( self::LINKS as $pattern ) {
+			$text = (string) preg_replace_callback(
+				$pattern,
+				function ( array $found ) use ( &$kept ): string {
+					if ( ! $this->is_allowed_link( $found[0] ) ) {
+						return $this->placeholder;
+					}
+					$kept[] = $found[0];
+					return "\u{0}" . ( count( $kept ) - 1 ) . "\u{0}";
+				},
+				$text
+			);
+		}
+		foreach ( self::AFTER_LINKS as $pattern ) {
+			$text = (string) preg_replace( $pattern, $this->placeholder, $text );
+		}
+		return (string) preg_replace_callback( '/\x{0}(\d+)\x{0}/u', static fn ( array $found ): string => $kept[ (int) $found[1] ] ?? '', $text );
 	}
 
 	/**
@@ -63,5 +117,43 @@ final class PersonalDataMask {
 	 */
 	public function contains_personal_data( string $text ): bool {
 		return $this->mask( $text ) !== $text;
+	}
+
+	/**
+	 * Links to allowed sites found in a text, longest first.
+	 *
+	 * @param string $text Text.
+	 * @return string[]
+	 */
+	public function allowed_links( string $text ): array {
+		$links = array();
+		foreach ( self::LINKS as $pattern ) {
+			if ( preg_match_all( $pattern, $text, $matches ) ) {
+				$links = array_merge( $links, array_filter( $matches[0], array( $this, 'is_allowed_link' ) ) );
+			}
+		}
+		$links = array_values( array_unique( $links ) );
+		usort( $links, static fn ( string $a, string $b ): int => strlen( $b ) <=> strlen( $a ) );
+		return $links;
+	}
+
+	/**
+	 * Whether a link points to an allowed site or one of its subdomains.
+	 *
+	 * @param string $link Link as written.
+	 */
+	public function is_allowed_link( string $link ): bool {
+		$with_scheme = preg_match( '/^https?:\/\//i', $link ) ? $link : 'http://' . $link;
+		$host        = strtolower( (string) parse_url( $with_scheme, PHP_URL_HOST ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Pure PHP class, no WordPress here.
+		if ( '' === $host ) {
+			return false;
+		}
+		foreach ( $this->allowed_hosts as $allowed ) {
+			$allowed = strtolower( trim( $allowed ) );
+			if ( '' !== $allowed && ( $host === $allowed || str_ends_with( $host, '.' . $allowed ) ) ) {
+				return true;
+			}
+		}
+		return false;
 	}
 }
