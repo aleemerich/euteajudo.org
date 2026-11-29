@@ -75,6 +75,10 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - Esperado: a conversa abre com "Pedido enviado".
   - O telefone e o e-mail viram "[removido para proteger você]".
   - O aviso sobre a IA aparece embaixo.
+- [ ] **Dados escritos para escapar**: numa Resposta, escreva "meu número é nove oito sete seis cinco quatro três dois um", "meu e-mail é fulano arroba gmail ponto com" e "meu insta é fulano.silva".
+  - Esperado: os três viram "[removido para proteger você]". Frases como "eu sei, eu sei" ou "o instagram é muito ruim" ficam como estão.
+- [ ] **Links**: escreva "veja https://cvv.org.br e https://instagram.com/alguem".
+  - Esperado: o link do CVV fica e é clicável (abre em outra aba). O do Instagram vira "[removido para proteger você]".
 - [ ] **Meus pedidos**: o Pedido aparece como "Aguardando resposta".
 - [ ] **Acesso de outra pessoa**: copie o endereço da conversa. Numa terceira janela anônima, entre com outro Amigo (use um do seed) e cole o endereço.
   - Esperado: página não encontrada (404).
@@ -133,6 +137,9 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - O texto do Pedido mostra o histórico com a versão anterior.
 - [ ] **Serviços de apoio**: em Pedidos > Serviços de apoio, os 6 serviços iniciais estão lá (CVV, SAMU, 190, 180, Disque 100, Pode Falar).
   - Abra um, mude o horário e salve: o campo fica.
+- [ ] **Sites permitidos**: em Pedidos > Sites permitidos, a lista começa com "gov.br", e embaixo aparecem os sites dos Serviços de apoio.
+  - Inclua "https://www.mapadasaudemental.com.br/inicio" e uma linha qualquer sem site, e salve: fica só "mapadasaudemental.com.br".
+  - Como Amigo, escreva um link para esse site: ele fica no texto.
 
 ## F. API do Agente
 

@@ -1278,7 +1278,7 @@ msgstr "Não encontramos este pedido. Seus pedidos estão em Meus pedidos."
 msgid "[removed to protect you]"
 msgstr "[removido para proteger você]"
 
-#: src/HelpRequests/View.php:99
+#: src/HelpRequests/View.php:111
 msgid "The replies here are written by an artificial intelligence made to welcome people, with care and rules of respect. If things are very hard right now, call 188 (CVV), at any time."
 msgstr "As respostas daqui são escritas por uma inteligência artificial feita para acolher, com atenção e com regras de respeito. Se estiver muito difícil agora, ligue 188 (CVV), a qualquer hora."
 
@@ -1371,3 +1371,23 @@ msgstr "Mensagem apagada em %s"
 #: blocks/my-requests/render.php:186
 msgid "If you already said what you needed, you can close this request. You can reopen it whenever you want."
 msgstr "Se você já disse o que precisava, pode encerrar este pedido. Dá para reabrir quando quiser."
+
+#: src/HelpRequests/AllowedSites.php:111
+#: src/HelpRequests/AllowedSites.php:112
+#: src/HelpRequests/AllowedSites.php:141
+msgid "Allowed sites"
+msgstr "Sites permitidos"
+
+#: src/HelpRequests/AllowedSites.php:142
+msgid "Links in requests and replies are removed to protect people, except links to these sites and to the sites of the support services. Subdomains are included: \"gov.br\" also allows \"www.gov.br/saude\"."
+msgstr "Links em pedidos e respostas são tirados para proteger as pessoas, menos os links para estes sites e para os sites dos serviços de apoio. Subdomínios entram junto: \"gov.br\" também permite \"www.gov.br/saude\"."
+
+#: src/HelpRequests/AllowedSites.php:145
+msgid "One site per line"
+msgstr "Um site por linha"
+
+#. translators: %s: comma-separated sites.
+#: src/HelpRequests/AllowedSites.php:150
+#, php-format
+msgid "Also allowed, from the support services: %s"
+msgstr "Também permitidos, pelos serviços de apoio: %s"

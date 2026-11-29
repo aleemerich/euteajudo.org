@@ -18,7 +18,7 @@ Amigos desabafam de forma anônima e um Agente de IA responde a todos. Ajudadore
 ## Pedido e conversa
 
 - Pedido com título obrigatório e texto livre, numa área limpa. Perguntas-guia aparecem como sugestão, sem campos.
-- Telefone, e-mail, CPF, CEP e links detectados viram "[removido para proteger você]".
+- Telefone, e-mail, CPF, CEP, perfis de rede social e links detectados viram "[removido para proteger você]", inclusive escritos por extenso ou falados ("arroba", "ponto com"). Links para Serviços de apoio e para os sites que o Administrador permite ficam ([ADR 0010](adr/0010-personal-data-layers-and-allowed-links.md)).
 - Conversa assíncrona, uma thread por Pedido. Sem mensagens privadas, sem curtidas, ranking ou contadores públicos.
 - Quem escreveu pode editar o texto do Pedido ou uma Resposta, e apagar uma Resposta, enquanto ninguém mais tiver escrito depois. A conversa mostra "Editada em" ou "Mensagem apagada em" com data e hora; as versões anteriores ficam no Histórico, visível só para o Administrador ([ADR 0009](adr/0009-edit-and-delete-with-history.md)).
 - Agradecimento numa Resposta, visível só para quem a escreveu.
