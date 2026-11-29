@@ -1,12 +1,14 @@
 <?php
 /**
- * "My account" block: alias, email, appearance, sign out and deletion.
+ * "My account" block: alias, email, appearance, helping, sign out and deletion.
  *
  * @package EuTeAjudo
  */
 
 use EuTeAjudo\Accounts\Aliases;
 use EuTeAjudo\Accounts\Forms\View;
+use EuTeAjudo\Accounts\Pages;
+use EuTeAjudo\Helpers\HelperApplications;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -39,6 +41,16 @@ $euteajudo_user = wp_get_current_user();
 		<p class="eta-note"><?php esc_html_e( 'The change is applied right away and saved only in this browser.', 'euteajudo' ); ?></p>
 		<p class="eta-saved" role="status" aria-live="polite" data-saved="<?php esc_attr_e( 'Appearance saved.', 'euteajudo' ); ?>"></p>
 	</fieldset>
+
+	<?php $euteajudo_helper_state = HelperApplications::state( $euteajudo_user->ID )['state']; ?>
+	<?php if ( 'staff' !== $euteajudo_helper_state ) : ?>
+		<h2 class="eta-section"><?php esc_html_e( 'Helping other Friends', 'euteajudo' ); ?></h2>
+		<?php if ( 'helper' === $euteajudo_helper_state ) : ?>
+			<p><?php esc_html_e( 'You are a Helper. Thank you for being here for other people.', 'euteajudo' ); ?></p>
+		<?php else : ?>
+			<p><?php esc_html_e( 'Helpers answer other Friends\' requests. If you want to be one, tell us a little about you.', 'euteajudo' ); ?> <a href="<?php echo esc_url( Pages::url( Pages::HELPER_APPLICATION ) ); ?>"><?php esc_html_e( 'I want to help', 'euteajudo' ); ?></a></p>
+		<?php endif; ?>
+	<?php endif; ?>
 
 	<h2 class="eta-section"><?php esc_html_e( 'Sign out', 'euteajudo' ); ?></h2>
 	<p><?php esc_html_e( 'If other people use this device, sign out when you finish.', 'euteajudo' ); ?> <a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Sign out of this device', 'euteajudo' ); ?></a></p>

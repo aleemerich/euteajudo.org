@@ -116,6 +116,19 @@ Objetivo: um segundo Agente, só para dados pessoais, com um modelo barato ([ADR
 
 Pronto quando: um trecho suspeito fica em análise, o veredito o devolve ou o remove com registro no Histórico, e o Agente que responde nunca lê um texto com verificação pendente. Precisa estar pronta antes de existirem Ajudadores humanos.
 
+## E10. Ajudadores humanos
+
+Objetivo: abrir o site já com Ajudadores aprovados pelo Administrador ([ADR 0011](adr/0011-human-helpers.md)).
+
+1. Papel Ajudador, Candidatura em "Quero ajudar" e aprovação no painel (feito na 0.16.0).
+2. Pedidos para ajudar (só Resumo e Categoria, sem Gravidade crítica), Ver o Pedido (registrado) e Entrar para ajudar.
+3. Conversa com várias pessoas e Conversas que acompanho.
+4. Aberto a novos Ajudadores (o Amigo escolhe).
+5. Busca, filtros e paginação em Meus pedidos, Pedidos para ajudar e Conversas que acompanho.
+6. Desconforto, Afastamento e Denúncia.
+
+Pronto quando: um Amigo se candidata, é aprovado, encontra um Pedido pelo Resumo, entra, conversa junto com o Agente, e o autor fecha o Pedido para novos Ajudadores.
+
 ## E6. Telas do Administrador
 
 Objetivo: operar o site pelo painel do WordPress.

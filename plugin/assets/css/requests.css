@@ -274,3 +274,32 @@
 		padding-bottom: 72px;
 	}
 }
+/* "Quero ajudar": the example message to answer. */
+.eta-example {
+	margin: var(--wp--preset--spacing--30) 0 var(--wp--preset--spacing--40);
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	border-left: 3px solid var(--wp--preset--color--line-strong);
+	color: var(--wp--preset--color--text-muted);
+	font-style: italic;
+}
+/* "Quero ajudar": the person's own applications, read-only. */
+.eta-application {
+	margin: var(--wp--preset--spacing--30) 0;
+	padding: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--preset--border-radius--card);
+}
+.eta-application summary {
+	cursor: pointer;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+}
+.eta-application dt {
+	margin-top: var(--wp--preset--spacing--30);
+	font-weight: 600;
+}
+.eta-application dd {
+	margin: 0;
+}

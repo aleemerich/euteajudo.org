@@ -18,7 +18,7 @@ use const EuTeAjudo\VERSION;
  */
 final class Blocks {
 
-	public const NAMES = array( 'sign-in', 'sign-up', 'password-request', 'password-reset', 'email-confirmation', 'account-link', 'account', 'write', 'my-requests', 'app-nav' );
+	public const NAMES = array( 'sign-in', 'sign-up', 'password-request', 'password-reset', 'email-confirmation', 'account-link', 'account', 'write', 'my-requests', 'app-nav', 'helper-application' );
 
 	/**
 	 * Hooks block registration.

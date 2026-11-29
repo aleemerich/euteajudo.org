@@ -16,6 +16,7 @@ final class Roles {
 
 	public const FRIEND        = 'eta_friend';
 	public const AGENT         = 'eta_agent';
+	public const HELPER        = 'eta_helper';
 	public const PRIVACY_AGENT = 'eta_privacy_agent';
 
 	/**
@@ -28,6 +29,9 @@ final class Roles {
 		}
 		if ( null === get_role( self::AGENT ) ) {
 			add_role( self::AGENT, 'Agent', array( 'read' => true ) );
+		}
+		if ( null === get_role( self::HELPER ) ) {
+			add_role( self::HELPER, 'Helper', array( 'read' => true ) );
 		}
 		if ( null === get_role( self::PRIVACY_AGENT ) ) {
 			add_role( self::PRIVACY_AGENT, 'Privacy agent', array( 'read' => true ) );

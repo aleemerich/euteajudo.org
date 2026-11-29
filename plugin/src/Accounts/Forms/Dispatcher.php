@@ -11,6 +11,7 @@ namespace EuTeAjudo\Accounts\Forms;
 
 use EuTeAjudo\Accounts\EmailConfirmation;
 use EuTeAjudo\Accounts\Pages;
+use EuTeAjudo\Helpers\ApplicationForm;
 use EuTeAjudo\HelpRequests\RequestForms;
 
 /**
@@ -39,6 +40,7 @@ final class Dispatcher {
 		'thanks'           => array( 'code', 'reply' ),
 		'close'            => array( 'code', 'reason' ),
 		'reopen'           => array( 'code' ),
+		'helper_apply'     => ApplicationForm::FIELDS,
 	);
 
 	/**
@@ -69,7 +71,7 @@ final class Dispatcher {
 		}
 		nocache_headers();
 
-		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && ( is_user_logged_in() || ! Pages::is_current( array( Pages::ACCOUNT, Pages::WRITE, Pages::MY_REQUESTS ) ) ) ) {
+		if ( isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === $_SERVER['REQUEST_METHOD'] && ( is_user_logged_in() || ! Pages::is_current( Pages::SIGNED_IN_ONLY ) ) ) {
 			self::finish( self::dispatch_post() );
 		}
 
@@ -88,7 +90,7 @@ final class Dispatcher {
 			self::finish( \EuTeAjudo\Accounts\Redirects::landing( get_current_user_id() ) );
 		}
 
-		if ( ! is_user_logged_in() && Pages::is_current( array( Pages::ACCOUNT, Pages::WRITE, Pages::MY_REQUESTS ) ) ) {
+		if ( ! is_user_logged_in() && Pages::is_current( Pages::SIGNED_IN_ONLY ) ) {
 			$here = isset( $_SERVER['REQUEST_URI'] ) ? home_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) : home_url( '/' );
 			self::finish( Pages::url( Pages::SIGN_IN, array( 'redirect_to' => $here ) ) );
 		}
@@ -110,6 +112,13 @@ final class Dispatcher {
 		$input = array();
 		foreach ( self::FIELDS[ $form ] as $field ) {
 			// Passwords are taken verbatim; handlers sanitize every other field for its use.
+			if ( str_ends_with( $field, '[]' ) ) {
+				// Lists (checkboxes) arrive as one value per line.
+				$name           = substr( $field, 0, -2 );
+				$values         = isset( $_POST[ $name ] ) && is_array( $_POST[ $name ] ) ? array_filter( wp_unslash( $_POST[ $name ] ), 'is_string' ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- See comment above.
+				$input[ $name ] = implode( "\n", array_map( 'sanitize_key', $values ) );
+				continue;
+			}
 			$input[ $field ] = isset( $_POST[ $field ] ) && is_string( $_POST[ $field ] ) ? wp_unslash( $_POST[ $field ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- See comment above.
 		}
 
@@ -127,6 +136,7 @@ final class Dispatcher {
 			'thanks'           => RequestForms::thanks( $input ),
 			'close'            => RequestForms::close( $input ),
 			'reopen'           => RequestForms::reopen( $input ),
+			'helper_apply'     => ApplicationForm::submit( $input ),
 		};
 	}
 

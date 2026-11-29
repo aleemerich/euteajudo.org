@@ -51,6 +51,8 @@ final class Plugin {
 		HelpRequests\MessageHistory::register();
 		HelpRequests\AllowedSites::register();
 		HelpRequests\PrivacyChecks::register();
+		Helpers\HelperApplications::register();
+		Admin\HelperApplicationsAdmin::register();
 		Agents\PrivacyApi::register();
 		HelpRequests\Notifications::register();
 		HelpRequests\Schedules::register();
