@@ -124,7 +124,7 @@ Objetivo: abrir o site já com Ajudadores aprovados pelo Administrador ([ADR 001
 2. Pedidos para ajudar (só Resumo e Categoria, sem Gravidade crítica), Ver o Pedido (registrado) e Entrar para ajudar (feito na 0.17.0).
 3. Conversa com várias pessoas e Conversas que acompanho (feito na 0.17.0).
 4. Aberto a novos Ajudadores (o Amigo escolhe; feito na 0.17.0).
-5. Busca, filtros e paginação em Meus pedidos, Pedidos para ajudar e Conversas que acompanho.
+5. Busca, filtros e paginação em Meus pedidos, Pedidos para ajudar e Conversas que acompanho (feito).
 6. Desconforto, Afastamento e Denúncia.
 
 Pronto quando: um Amigo se candidata, é aprovado, encontra um Pedido pelo Resumo, entra, conversa junto com o Agente, e o autor fecha o Pedido para novos Ajudadores.

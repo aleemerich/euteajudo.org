@@ -504,6 +504,7 @@ msgid_plural "Awaiting triage <span class=\"count\">(%s)</span>"
 msgstr[0] "Aguardando triagem <span class=\"count\">(%s)</span>"
 msgstr[1] "Aguardando triagem <span class=\"count\">(%s)</span>"
 
+#: blocks/my-requests/render.php:54
 #: src/HelpRequests/HelpRequestType.php:96
 #: src/HelpRequests/View.php:29
 msgid "Awaiting reply"
@@ -517,7 +518,8 @@ msgid_plural "Awaiting reply <span class=\"count\">(%s)</span>"
 msgstr[0] "Aguardando resposta <span class=\"count\">(%s)</span>"
 msgstr[1] "Aguardando resposta <span class=\"count\">(%s)</span>"
 
-#: blocks/help-board/render.php:102
+#: blocks/help-board/render.php:160
+#: blocks/my-requests/render.php:55
 #: src/HelpRequests/HelpRequestType.php:101
 #: src/HelpRequests/View.php:27
 msgid "In conversation"
@@ -531,7 +533,9 @@ msgid_plural "In conversation <span class=\"count\">(%s)</span>"
 msgstr[0] "Em conversa <span class=\"count\">(%s)</span>"
 msgstr[1] "Em conversa <span class=\"count\">(%s)</span>"
 
-#: blocks/help-board/render.php:102
+#: blocks/help-board/render.php:138
+#: blocks/help-board/render.php:160
+#: blocks/my-requests/render.php:56
 #: src/HelpRequests/HelpRequestType.php:106
 #: src/HelpRequests/View.php:28
 msgid "Closed"
@@ -665,15 +669,16 @@ msgstr "Conta"
 msgid "Main"
 msgstr "Principal"
 
-#: blocks/my-requests/render.php:44
+#: blocks/my-requests/render.php:39
 msgid "New request"
 msgstr "Novo pedido"
 
-#: blocks/my-requests/render.php:46
+#: blocks/my-requests/render.php:66
 msgid "Nothing here yet. When you want to write, just start."
 msgstr "Nada por aqui ainda. Quando quiser escrever, é só começar."
 
-#: blocks/my-requests/render.php:55
+#: blocks/my-requests/render.php:53
+#: blocks/my-requests/render.php:77
 #: src/HelpRequests/View.php:24
 msgid "New reply"
 msgstr "Resposta nova"
@@ -1503,7 +1508,7 @@ msgid "Helpers answer other Friends' requests. If you want to be one, tell us a 
 msgstr "Ajudadores respondem aos pedidos de outros Amigos. Se quiser ser um deles, conte um pouco sobre você."
 
 #: blocks/account/render.php:51
-#: blocks/help-board/render.php:38
+#: blocks/help-board/render.php:37
 #: src/Accounts/Pages.php:146
 msgid "I want to help"
 msgstr "Quero ajudar"
@@ -1957,71 +1962,72 @@ msgid "Approved on %1$s by %2$s"
 msgstr "Aprovada em %1$s por %2$s"
 
 #: blocks/app-nav/render.php:24
-#: blocks/help-board/render.php:49
+#: blocks/help-board/render.php:48
 #: src/Accounts/Pages.php:147
 #: templates/conversation.php:43
 msgid "Help"
 msgstr "Ajudar"
 
-#: blocks/help-board/render.php:37
+#: blocks/help-board/render.php:36
 msgid "This page is for Helpers, Friends approved to answer other Friends' requests."
 msgstr "Esta página é para Ajudadores, Amigos aprovados para responder aos pedidos de outros Amigos."
 
-#: blocks/help-board/render.php:44
+#: blocks/help-board/render.php:43
 msgid "You stopped following that conversation."
 msgstr "Você deixou de acompanhar aquela conversa."
 
-#: blocks/help-board/render.php:50
+#: blocks/help-board/render.php:49
 msgid "Requests waiting for help"
 msgstr "Pedidos para ajudar"
 
-#: blocks/help-board/render.php:51
+#: blocks/help-board/render.php:50
 msgid "Conversations I follow"
 msgstr "Conversas que acompanho"
 
-#: blocks/help-board/render.php:55
+#: blocks/help-board/render.php:72
 msgid "Here you see only the summary of each request. Open one to read the whole conversation and decide whether you want to help."
 msgstr "Aqui aparece só o resumo de cada pedido. Abra um para ler a conversa inteira e decidir se quer ajudar."
 
-#: blocks/help-board/render.php:57
+#: blocks/help-board/render.php:92
 msgid "No request is waiting for help right now. Thank you for checking."
 msgstr "Nenhum pedido esperando ajuda agora. Obrigado por passar aqui."
 
-#: blocks/help-board/render.php:74
+#: blocks/help-board/render.php:109
 msgid "No Helper yet"
 msgstr "Ainda sem Ajudador"
 
 #. translators: %d: number of Helpers.
-#: blocks/help-board/render.php:76
+#: blocks/help-board/render.php:111
 #, php-format
 msgid "%d Helper"
 msgid_plural "%d Helpers"
 msgstr[0] "%d Ajudador"
 msgstr[1] "%d Ajudadores"
 
-#: blocks/help-board/render.php:90
+#: blocks/help-board/render.php:148
 msgid "You do not follow any conversation yet. When you join a request, it appears here."
 msgstr "Você ainda não acompanha nenhuma conversa. Quando entrar num pedido, ele aparece aqui."
 
-#: blocks/help-board/render.php:102
+#: blocks/help-board/render.php:136
+#: blocks/help-board/render.php:160
 msgid "New message"
 msgstr "Mensagem nova"
 
-#: blocks/help-board/render.php:114
+#: src/HelpRequests/Lists.php:203
 msgid "Pages"
 msgstr "Páginas"
 
-#: blocks/help-board/render.php:116
+#: src/HelpRequests/Lists.php:204
 msgid "Previous"
 msgstr "Anterior"
 
 #. translators: 1: current page, 2: number of pages.
-#: blocks/help-board/render.php:121
+#: src/HelpRequests/Lists.php:206
 #, php-format
 msgid "Page %1$d of %2$d"
 msgstr "Página %1$d de %2$d"
 
-#: blocks/help-board/render.php:125
+#: src/HelpRequests/Lists.php:207
 msgid "Next"
 msgstr "Próxima"
 
@@ -2158,3 +2164,62 @@ msgstr "Ajudar"
 msgctxt "block description"
 msgid "For Helpers: requests waiting for help and the conversations they follow, or one conversation when the address has a code."
 msgstr ""
+
+#: blocks/help-board/render.php:56
+msgid "All subjects"
+msgstr "Todos os assuntos"
+
+#: blocks/help-board/render.php:57
+msgid "The subjects I chose"
+msgstr "Os assuntos que escolhi"
+
+#: blocks/help-board/render.php:77
+msgid "Search in the summaries"
+msgstr "Buscar nos resumos"
+
+#: blocks/help-board/render.php:81
+msgid "Subject"
+msgstr "Assunto"
+
+#: blocks/help-board/render.php:129
+#: blocks/my-requests/render.php:46
+msgid "Search by title"
+msgstr "Buscar pelo título"
+
+#: blocks/help-board/render.php:133
+#: blocks/my-requests/render.php:50
+msgid "Situation"
+msgstr "Situação"
+
+#: blocks/help-board/render.php:135
+#: blocks/my-requests/render.php:52
+msgid "All"
+msgstr "Todos"
+
+#: blocks/help-board/render.php:137
+msgid "Open"
+msgstr "Abertas"
+
+#: blocks/my-requests/render.php:68
+msgid "No request matches this search."
+msgstr "Nenhum pedido combina com esta busca."
+
+#: src/HelpRequests/Lists.php:158
+msgid "Only requests without a Helper yet"
+msgstr "Só pedidos ainda sem Ajudador"
+
+#: src/HelpRequests/Lists.php:160
+msgid "Search"
+msgstr "Buscar"
+
+#. translators: %d: number of results.
+#: src/HelpRequests/Lists.php:176
+#, php-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] "%d resultado"
+msgstr[1] "%d resultados"
+
+#: src/HelpRequests/Lists.php:177
+msgid "Clear search"
+msgstr "Limpar busca"

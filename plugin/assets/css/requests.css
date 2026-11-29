@@ -360,3 +360,40 @@
 	margin: 0 0 var(--wp--preset--spacing--20);
 	font-size: var(--wp--preset--font-size--medium);
 }
+/* Search and filters above the long lists. */
+.eta-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: var(--wp--preset--spacing--30) var(--wp--preset--spacing--40);
+	margin: var(--wp--preset--spacing--40) 0;
+}
+.eta-filters .eta-filter {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+.eta-filters .eta-filter label {
+	margin: 0 0 var(--wp--preset--spacing--20);
+	font-weight: 600;
+}
+.eta-filters .eta-filter input,
+.eta-filters .eta-filter select {
+	width: 100%;
+	min-height: 48px;
+}
+.eta-filters .eta-filter-check {
+	flex: 1 1 100%;
+	margin: 0;
+}
+.eta-filters .eta-button {
+	flex: 0 0 auto;
+	width: auto;
+	margin: 0;
+}
+@media (max-width: 781px) {
+	.eta-filters .eta-button {
+		flex: 1 1 100%;
+	}
+}

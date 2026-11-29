@@ -13,6 +13,7 @@ use EuTeAjudo\Accounts\Pages;
 use EuTeAjudo\Agents\AgentWork;
 use EuTeAjudo\HelpRequests\Conversations;
 use EuTeAjudo\HelpRequests\HelpRequestType;
+use EuTeAjudo\HelpRequests\Lists;
 use EuTeAjudo\HelpRequests\View;
 use EuTeAjudo\Helpers\HelperApplications;
 use EuTeAjudo\Helpers\Participation;
@@ -25,10 +26,8 @@ if ( ! is_user_logged_in() ) {
 $euteajudo_viewer  = get_current_user_id();
 $euteajudo_code    = Conversations::current_code();
 $euteajudo_request = '' === $euteajudo_code ? null : Conversations::visible_request( $euteajudo_code );
-// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only list navigation.
-$euteajudo_tab  = isset( $_GET['ver'] ) && 'acompanho' === $_GET['ver'] ? 'following' : 'board';
-$euteajudo_page = isset( $_GET['pagina'] ) ? max( 1, absint( $_GET['pagina'] ) ) : 1;
-// phpcs:enable
+$euteajudo_tab     = isset( $_GET['ver'] ) && 'acompanho' === $_GET['ver'] ? 'following' : 'board'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list navigation.
+$euteajudo_filters = Lists::filters();
 ?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'eta-account eta-app' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes. ?>>
 <?php if ( null !== $euteajudo_request ) : ?>
@@ -51,10 +50,48 @@ $euteajudo_page = isset( $_GET['pagina'] ) ? max( 1, absint( $_GET['pagina'] ) )
 		<a href="<?php echo esc_url( add_query_arg( 'ver', 'acompanho', $euteajudo_base ) ); ?>"<?php echo 'following' === $euteajudo_tab ? ' aria-current="page"' : ''; ?>><?php esc_html_e( 'Conversations I follow', 'euteajudo' ); ?></a>
 	</nav>
 	<?php if ( 'board' === $euteajudo_tab ) : ?>
-		<?php $euteajudo_result = Participation::board( $euteajudo_viewer, $euteajudo_page ); ?>
+		<?php
+		$euteajudo_result = Participation::board( $euteajudo_viewer, $euteajudo_filters );
+		$euteajudo_cats   = array(
+			''     => __( 'All subjects', 'euteajudo' ),
+			'meus' => __( 'The subjects I chose', 'euteajudo' ),
+		);
+		$euteajudo_terms  = get_terms(
+			array(
+				'taxonomy'   => HelpRequestType::CATEGORY,
+				'hide_empty' => false,
+				'orderby'    => 'name',
+			)
+		);
+		foreach ( is_array( $euteajudo_terms ) ? $euteajudo_terms : array() as $euteajudo_term ) {
+			if ( $euteajudo_term instanceof WP_Term ) {
+				$euteajudo_cats[ $euteajudo_term->slug ] = $euteajudo_term->name;
+			}
+		}
+		?>
 		<p class="eta-note"><?php esc_html_e( 'Here you see only the summary of each request. Open one to read the whole conversation and decide whether you want to help.', 'euteajudo' ); ?></p>
-		<?php if ( array() === $euteajudo_result['items'] ) : ?>
+		<?php
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Lists.
+		echo Lists::form(
+			$euteajudo_base,
+			__( 'Search in the summaries', 'euteajudo' ),
+			$euteajudo_filters,
+			array(
+				'categoria' => array(
+					'label'   => __( 'Subject', 'euteajudo' ),
+					'options' => $euteajudo_cats,
+				),
+			),
+			array(),
+			true
+		);
+		echo Lists::summary( $euteajudo_result['total'], $euteajudo_filters, $euteajudo_base );
+		// phpcs:enable
+		?>
+		<?php if ( array() === $euteajudo_result['items'] && ! Lists::is_filtered( $euteajudo_filters ) ) : ?>
 			<p class="eta-note"><?php esc_html_e( 'No request is waiting for help right now. Thank you for checking.', 'euteajudo' ); ?></p>
+		<?php elseif ( array() === $euteajudo_result['items'] ) : ?>
+			<p class="eta-note"><?php esc_html_e( 'No request matches this search.', 'euteajudo' ); ?></p>
 		<?php else : ?>
 			<ul class="eta-requests eta-board">
 				<?php foreach ( $euteajudo_result['items'] as $euteajudo_item ) : ?>
@@ -85,9 +122,34 @@ $euteajudo_page = isset( $_GET['pagina'] ) ? max( 1, absint( $_GET['pagina'] ) )
 			</ul>
 		<?php endif; ?>
 	<?php else : ?>
-		<?php $euteajudo_result = Participation::following( $euteajudo_viewer, $euteajudo_page ); ?>
-		<?php if ( array() === $euteajudo_result['items'] ) : ?>
+		<?php
+		$euteajudo_result = Participation::following( $euteajudo_viewer, $euteajudo_filters );
+		$euteajudo_tabbed = add_query_arg( 'ver', 'acompanho', $euteajudo_base );
+		// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Lists.
+		echo Lists::form(
+			$euteajudo_base,
+			__( 'Search by title', 'euteajudo' ),
+			$euteajudo_filters,
+			array(
+				'situacao' => array(
+					'label'   => __( 'Situation', 'euteajudo' ),
+					'options' => array(
+						''          => __( 'All', 'euteajudo' ),
+						'nova'      => __( 'New message', 'euteajudo' ),
+						'abertas'   => __( 'Open', 'euteajudo' ),
+						'encerrado' => __( 'Closed', 'euteajudo' ),
+					),
+				),
+			),
+			array( 'ver' => 'acompanho' )
+		);
+		echo Lists::summary( $euteajudo_result['total'], $euteajudo_filters, $euteajudo_tabbed );
+		// phpcs:enable
+		?>
+		<?php if ( array() === $euteajudo_result['items'] && ! Lists::is_filtered( $euteajudo_filters ) ) : ?>
 			<p class="eta-note"><?php esc_html_e( 'You do not follow any conversation yet. When you join a request, it appears here.', 'euteajudo' ); ?></p>
+		<?php elseif ( array() === $euteajudo_result['items'] ) : ?>
+			<p class="eta-note"><?php esc_html_e( 'No request matches this search.', 'euteajudo' ); ?></p>
 		<?php else : ?>
 			<ul class="eta-requests">
 				<?php foreach ( $euteajudo_result['items'] as $euteajudo_item ) : ?>
@@ -109,22 +171,6 @@ $euteajudo_page = isset( $_GET['pagina'] ) ? max( 1, absint( $_GET['pagina'] ) )
 			</ul>
 		<?php endif; ?>
 	<?php endif; ?>
-	<?php if ( $euteajudo_result['pages'] > 1 ) : ?>
-		<?php $euteajudo_args = 'following' === $euteajudo_tab ? array( 'ver' => 'acompanho' ) : array(); ?>
-		<nav class="eta-pages" aria-label="<?php esc_attr_e( 'Pages', 'euteajudo' ); ?>">
-			<?php if ( $euteajudo_page > 1 ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( $euteajudo_args + array( 'pagina' => $euteajudo_page - 1 ), $euteajudo_base ) ); ?>"><?php esc_html_e( 'Previous', 'euteajudo' ); ?></a>
-			<?php endif; ?>
-			<span>
-				<?php
-				/* translators: 1: current page, 2: number of pages. */
-				echo esc_html( sprintf( __( 'Page %1$d of %2$d', 'euteajudo' ), $euteajudo_page, $euteajudo_result['pages'] ) );
-				?>
-			</span>
-			<?php if ( $euteajudo_page < $euteajudo_result['pages'] ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( $euteajudo_args + array( 'pagina' => $euteajudo_page + 1 ), $euteajudo_base ) ); ?>"><?php esc_html_e( 'Next', 'euteajudo' ); ?></a>
-			<?php endif; ?>
-		</nav>
-	<?php endif; ?>
+	<?php echo Lists::pagination( $euteajudo_base, $euteajudo_filters, 'following' === $euteajudo_tab ? array( 'ver' => 'acompanho' ) : array(), $euteajudo_result['pages'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in Lists. ?>
 <?php endif; ?>
 </div>

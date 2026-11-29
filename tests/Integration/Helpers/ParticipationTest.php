@@ -88,7 +88,7 @@ final class ParticipationTest extends TestCase {
 	 * @return int[]
 	 */
 	private function board(): array {
-		return array_map( static fn ( \WP_Post $p ): int => $p->ID, Participation::board( $this->helper->ID, 1 )['items'] );
+		return array_map( static fn ( \WP_Post $p ): int => $p->ID, Participation::board( $this->helper->ID )['items'] );
 	}
 
 	public function test_the_board_shows_only_triaged_open_requests_that_are_not_critical(): void {
@@ -131,7 +131,7 @@ final class ParticipationTest extends TestCase {
 
 		$this->assertTrue( Participation::join( $request->ID, $this->helper->ID ) );
 		$this->assertSame( array(), $this->board(), 'Joined requests leave the board.' );
-		$this->assertSame( array( $request->ID ), array_map( static fn ( \WP_Post $p ): int => $p->ID, Participation::following( $this->helper->ID, 1 )['items'] ) );
+		$this->assertSame( array( $request->ID ), array_map( static fn ( \WP_Post $p ): int => $p->ID, Participation::following( $this->helper->ID )['items'] ) );
 
 		reset_phpmailer_instance();
 		$reply = Replies::add( $request->ID, $this->helper->ID, 'Estou aqui com você.' );

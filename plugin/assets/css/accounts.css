@@ -13,7 +13,9 @@
 }
 .eta-form input[type="email"],
 .eta-form input[type="password"],
-.eta-form input[type="text"] {
+.eta-form input[type="text"],
+.eta-filters input[type="search"],
+.eta-filters select {
 	box-sizing: border-box;
 	width: 100%;
 	min-height: var(--wp--custom--touch-target, 48px);
