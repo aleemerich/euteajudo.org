@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace EuTeAjudo\Operations;
 
 use EuTeAjudo\Agents\AgentWork;
+use EuTeAjudo\HelpRequests\PrivacyChecks;
 
 /**
  * Turns off what the site does not use and would only widen the attack surface.
@@ -34,6 +35,6 @@ final class Hardening {
 	 * @param \WP_User $user      User.
 	 */
 	public static function application_passwords( bool $available, \WP_User $user ): bool {
-		return $available && ( user_can( $user, AgentWork::CAP ) || user_can( $user, 'manage_options' ) );
+		return $available && ( user_can( $user, AgentWork::CAP ) || user_can( $user, PrivacyChecks::CAP ) || user_can( $user, 'manage_options' ) );
 	}
 }

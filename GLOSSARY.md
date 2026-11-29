@@ -63,6 +63,21 @@ Todas as versões anteriores de um texto, com quem mudou e quando. Só o Adminis
 _Evitar_: log, revisões
 _Código_: `MessageHistory` · metadado `_eta_versions`
 
+**Verificação de privacidade**:
+Leitura de cada texto novo ou editado de um Amigo por um Agente de privacidade, antes de o Agente que responde lê-lo, para tirar dados pessoais que o filtro automático não pegou.
+_Evitar_: moderação, revisão
+_Código_: `privacy_check` · `PrivacyChecks`
+
+**Trecho em análise**:
+Parte de um texto que o filtro achou suspeita e que aparece como "[informação em análise]" até a Verificação de privacidade decidir se é dado pessoal.
+_Evitar_: trecho bloqueado, censura
+_Código_: `hold` · metadado `_eta_privacy_holds`
+
+**Agente de privacidade**:
+Agente separado do que responde, com um modelo mais barato, que só faz a Verificação de privacidade. Decide sozinho; o Administrador pode concluir uma verificação atrasada pelo painel.
+_Evitar_: moderador, filtro de IA
+_Código_: `privacy_agent` · papel `eta_privacy_agent`
+
 **Triagem**:
 Avaliação de um Pedido que estima a Gravidade da situação e a Categoria da ajuda necessária. Todos os envolvidos a veem, exceto o autor do Pedido.
 _Evitar_: classificação, análise

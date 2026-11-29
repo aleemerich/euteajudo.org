@@ -60,3 +60,31 @@ Resposta:
 | `eta_author_wrote_again` | 409 | `in_reply_to` não é a última mensagem do autor: ler de novo e refazer |
 | `eta_triage_required` | 409 | O autor escreveu e a Triagem precisa ser refeita antes da Resposta |
 | `eta_invalid_triage` | 400 | Slug desconhecido, categorias demais ou Resumo vazio |
+
+## Agente de privacidade
+
+Rotas só para o papel `eta_privacy_agent` (capability `eta_check_privacy`), criado com `wp euteajudo agent create --privacy` ([ADR 0010](adr/0010-personal-data-layers-and-allowed-links.md)). O Agente de privacidade não acessa as rotas acima, e o Agente que responde não acessa estas. A verificação só fica ligada depois que o primeiro Agente de privacidade é criado.
+
+1. `GET /privacy/queue?limit=20`: textos aguardando verificação, os mais antigos primeiro. Cada item: `kind` (`request` para o texto do Pedido, `reply` para uma Resposta), `id`, `waiting_since`.
+2. `GET /privacy/checks/{kind}/{id}`: `revision`, `text` (como está gravado, já sem os dados certos), `hold_placeholder` (o aviso que marca cada trecho em análise) e `holds`, na ordem dos avisos no texto. Cada trecho: `hold_id`, `original`, `rule` (`number_run`, `handle` ou `network_handle`), `before` e `after` (até 80 caracteres em volta). Não traz autor, título nem nada que identifique a conta. 404 `eta_not_pending` se o texto não espera verificação.
+3. `POST /privacy/checks/{kind}/{id}`: o veredito de cada trecho e, opcionalmente, trechos novos a remover.
+
+   ```json
+   {
+     "revision": "…",
+     "holds": [ { "hold_id": "…", "verdict": "personal", "reason": "telefone por extenso" } ],
+     "remove": [ { "text": "Rua das Flores, 120", "reason": "endereço" } ]
+   }
+   ```
+
+   `verdict` é `personal` (o trecho vira "[removido para proteger você]") ou `safe` (volta ao texto). Cada `remove.text` precisa aparecer exatamente no texto; todas as ocorrências são removidas. `reason` vai para o Histórico, até 200 caracteres. Resposta: `{ "checked": true }`.
+
+| Código | HTTP | Quando |
+|---|---|---|
+| `eta_not_pending` | 409 | O texto não espera verificação (outro Agente ou o Administrador já concluiu) |
+| `eta_changed` | 409 | O autor editou depois da leitura: ler de novo |
+| `eta_invalid_verdict` | 400 | Falta veredito para algum trecho, ou o veredito é desconhecido |
+| `eta_remove_not_found` | 400 | Um trecho de `remove` não está no texto (ou tem menos de 2 caracteres) |
+
+Do lado do Agente que responde: enquanto algum texto do Pedido espera verificação, o Pedido não aparece em `/queue`, e reserva, Triagem e Resposta devolvem 409 `eta_privacy_pending`.
+

@@ -190,6 +190,38 @@ API=https://euteajudo.ddev.site/wp-json/euteajudo/v1
 - [ ] **Widget**: no Painel, a última consulta virou "há alguns segundos".
 - [ ] `ddev wp euteajudo agent list` mostra o Agente e a última consulta.
 
+## F2. Verificação de privacidade
+
+Liga uma regra nova para todo o site local. No fim desta parte, desligue (último passo).
+
+- [ ] **Ligar**: rode `ddev wp euteajudo agent create --privacy` e anote USER e PASSWORD como `PU` e `PP`.
+  - Esperado: a mensagem "Privacy checks are on". No Painel, o widget ganha a linha "aguardando verificação de privacidade".
+- [ ] **Trecho em análise**: como Amigo, escreva um Pedido com "meu número é nove oito sete seis cinco quatro três dois e meu insta é maria.silva".
+  - Esperado: a conversa mostra "[informação em análise]" nos dois lugares.
+  - Em "Editar", o formulário mostra o texto completo, como você escreveu.
+- [ ] **O Agente que responde espera**: com o Agente da parte F, `curl -sk -u "$U:$P" $API/queue`.
+  - Esperado: o Pedido novo não aparece. Reservar devolve `eta_privacy_pending` (409).
+- [ ] **Painel**: em Pedidos, o filtro "Verificação de privacidade pendente" mostra o Pedido, e a coluna Status diz "Verificação de privacidade pendente".
+  - Abra o Pedido: a caixa "Verificação de privacidade" mostra cada trecho com o texto em volta.
+- [ ] **Veredito pela API**:
+
+  ```bash
+  curl -sk -u "$PU:$PP" $API/privacy/queue
+  curl -sk -u "$PU:$PP" $API/privacy/checks/request/<id>     # anote revision e os hold_id
+  curl -sk -u "$PU:$PP" -X POST -H 'Content-Type: application/json' \
+    -d '{"revision":"<revision>","holds":[{"hold_id":"<1º>","verdict":"personal","reason":"telefone"},{"hold_id":"<2º>","verdict":"safe"}]}' \
+    $API/privacy/checks/request/<id>
+  ```
+
+  - Esperado: `{"checked":true}`. Na conversa, o número vira "[removido para proteger você]" e "maria.silva" volta ao texto, sem "Editada".
+  - No painel, o Histórico do Pedido mostra "Verificação de privacidade por ..." com os dois trechos e o veredito de cada um.
+  - Agora o Pedido aparece em `$API/queue` para o Agente que responde.
+- [ ] **Decisão no painel**: escreva outra Resposta com "@maria_s". No Pedido, na caixa "Verificação de privacidade", escolha "É dado pessoal: remover" e clique em "Concluir esta verificação".
+  - Esperado: o aviso "Verificação concluída" e a Resposta com "[removido para proteger você]".
+- [ ] **Atraso**: escreva mais uma Resposta com "@maria_s". Rode `ddev wp post meta update <id> _eta_privacy_pending_since $(( $(date +%s) - 3600 ))` e `ddev wp cron event run euteajudo_alert_privacy_late`.
+  - Esperado: no Mailpit chega "EuTeAjudo: verificações de privacidade atrasadas", só com o link, sem texto.
+- [ ] **Desligar**: `ddev wp option delete eta_privacy_checks`. Conclua no painel a verificação que ficou pendente.
+
 ## G. Agendamentos
 
 - [ ] **Encerramento por inatividade**: rode `ddev wp euteajudo age <código> --days=31` e depois `ddev wp cron event run euteajudo_close_inactive`.

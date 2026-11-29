@@ -50,6 +50,8 @@ final class Plugin {
 		Agents\AgentCli::register();
 		HelpRequests\MessageHistory::register();
 		HelpRequests\AllowedSites::register();
+		HelpRequests\PrivacyChecks::register();
+		Agents\PrivacyApi::register();
 		HelpRequests\Notifications::register();
 		HelpRequests\Schedules::register();
 		Admin\HelpRequestsAdmin::register();

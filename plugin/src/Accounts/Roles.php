@@ -14,8 +14,9 @@ namespace EuTeAjudo\Accounts;
  */
 final class Roles {
 
-	public const FRIEND = 'eta_friend';
-	public const AGENT  = 'eta_agent';
+	public const FRIEND        = 'eta_friend';
+	public const AGENT         = 'eta_agent';
+	public const PRIVACY_AGENT = 'eta_privacy_agent';
 
 	/**
 	 * Creates the roles and makes new accounts Friends. Idempotent.
@@ -27,6 +28,9 @@ final class Roles {
 		}
 		if ( null === get_role( self::AGENT ) ) {
 			add_role( self::AGENT, 'Agent', array( 'read' => true ) );
+		}
+		if ( null === get_role( self::PRIVACY_AGENT ) ) {
+			add_role( self::PRIVACY_AGENT, 'Privacy agent', array( 'read' => true ) );
 		}
 		update_option( 'default_role', self::FRIEND );
 	}

@@ -11,6 +11,7 @@ namespace EuTeAjudo\Admin;
 
 use EuTeAjudo\Agents\AgentWork;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
+use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Schedules;
 
 /**
@@ -39,7 +40,7 @@ final class AgentStatus {
 	/**
 	 * Numbers shown in the widget.
 	 *
-	 * @return array{last_seen: int, waiting: int, late: int, failed: int}
+	 * @return array{last_seen: int, waiting: int, late: int, failed: int, privacy: int, privacy_late: int}
 	 */
 	public static function numbers(): array {
 		$count = static fn ( array $args ): int => count(
@@ -52,10 +53,12 @@ final class AgentStatus {
 			)
 		);
 		return array(
-			'last_seen' => (int) get_option( AgentWork::LAST_SEEN_OPTION, 0 ),
-			'waiting'   => $count( array( 'post_status' => array( Type::AWAITING_TRIAGE, Type::AWAITING_REPLY ) ) ),
-			'late'      => $count( Schedules::late_query() ),
-			'failed'    => $count( array( 'post_status' => AgentWork::OPEN_STATUSES ) + HelpRequestsAdmin::situation_query( 'failed' ) ),
+			'last_seen'    => (int) get_option( AgentWork::LAST_SEEN_OPTION, 0 ),
+			'waiting'      => $count( array( 'post_status' => array( Type::AWAITING_TRIAGE, Type::AWAITING_REPLY ) ) ),
+			'late'         => $count( Schedules::late_query() ),
+			'failed'       => $count( array( 'post_status' => AgentWork::OPEN_STATUSES ) + HelpRequestsAdmin::situation_query( 'failed' ) ),
+			'privacy'      => $count( array( 'post_status' => Type::STATUSES ) + PrivacyChecks::pending_query() ),
+			'privacy_late' => $count( array( 'post_status' => Type::STATUSES ) + PrivacyChecks::late_query() ),
 		);
 	}
 
@@ -78,6 +81,11 @@ final class AgentStatus {
 		/* translators: %d: number of requests. */
 		echo '<li><a href="' . esc_url( add_query_arg( 'eta_situation', 'late', $list ) ) . '">' . esc_html( sprintf( _n( '%d waiting more than 24h', '%d waiting more than 24h', $n['late'], 'euteajudo' ), $n['late'] ) ) . '</a></li>';
 		/* translators: %d: number of requests. */
-		echo '<li><a href="' . esc_url( add_query_arg( 'eta_situation', 'failed', $list ) ) . '">' . esc_html( sprintf( _n( '%d with failed verification', '%d with failed verification', $n['failed'], 'euteajudo' ), $n['failed'] ) ) . '</a></li></ul>';
+		echo '<li><a href="' . esc_url( add_query_arg( 'eta_situation', 'failed', $list ) ) . '">' . esc_html( sprintf( _n( '%d with failed verification', '%d with failed verification', $n['failed'], 'euteajudo' ), $n['failed'] ) ) . '</a></li>';
+		if ( PrivacyChecks::enabled() ) {
+			/* translators: 1: requests waiting, 2: of them, waiting more than 30 minutes. */
+			echo '<li><a href="' . esc_url( add_query_arg( 'eta_situation', 'privacy', $list ) ) . '">' . esc_html( sprintf( __( '%1$d waiting for a privacy check (%2$d for more than 30 min)', 'euteajudo' ), $n['privacy'], $n['privacy_late'] ) ) . '</a></li>';
+		}
+		echo '</ul>';
 	}
 }

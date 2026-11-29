@@ -54,10 +54,11 @@ final class Replies {
 			return new \WP_Error( 'empty' );
 		}
 
-		$id = wp_insert_comment(
+		$prepared = PrivacyChecks::prepare( $text, $user_id );
+		$id       = wp_insert_comment(
 			array(
 				'comment_post_ID'      => $request_id,
-				'comment_content'      => HelpRequests::mask()->mask( $text ),
+				'comment_content'      => $prepared['text'],
 				'comment_type'         => HelpRequestType::REPLY,
 				'user_id'              => $user_id,
 				'comment_author'       => Aliases::label( $alias_number ?? Aliases::number_of( $user_id ) ),
@@ -68,7 +69,11 @@ final class Replies {
 				'comment_approved'     => 1,
 			)
 		);
-		return false === $id ? new \WP_Error( 'unexpected' ) : $id;
+		if ( false === $id ) {
+			return new \WP_Error( 'unexpected' );
+		}
+		PrivacyChecks::start( 'reply', $id, $prepared['holds'], $user_id );
+		return $id;
 	}
 
 	/**

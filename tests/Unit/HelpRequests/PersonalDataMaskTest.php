@@ -125,4 +125,43 @@ final class PersonalDataMaskTest extends TestCase {
 		$this->assertSame( 'olha [removed]', $mask->mask( 'olha https://naocvv.org.br/x' ) );
 		$this->assertSame( 'leia www.gov.br/noticia/12345678 e me liga [removed]', $mask->mask( 'leia www.gov.br/noticia/12345678 e me liga 11912345678' ), 'Digits inside an allowed link are not a phone.' );
 	}
+
+	public function test_scan_removes_certain_data_and_holds_suspect_data_in_order(): void {
+		$mask   = new PersonalDataMask( self::R );
+		$result = $mask->scan( 'liga 11912345678 ou nove oito sete seis cinco quatro três dois, meu insta é maria.silva e @joao_22', '[held]' );
+
+		$this->assertSame( 'liga [removed] ou [held], meu insta é [held] e [held]', $result['text'] );
+		$this->assertSame(
+			array(
+				array(
+					'original' => 'nove oito sete seis cinco quatro três dois',
+					'rule'     => 'number_run',
+				),
+				array(
+					'original' => 'maria.silva',
+					'rule'     => 'network_handle',
+				),
+				array(
+					'original' => '@joao_22',
+					'rule'     => 'handle',
+				),
+			),
+			$result['holds'],
+			'Holds follow the order of the text, not the order of the rules.'
+		);
+	}
+
+	public function test_scan_keeps_a_typed_hold_placeholder_from_shifting_the_order(): void {
+		$result = ( new PersonalDataMask( self::R ) )->scan( 'escrevi [held] de propósito e @maria_s', '[held]' );
+
+		$this->assertSame( 'escrevi (held) de propósito e [held]', $result['text'] );
+		$this->assertCount( 1, $result['holds'] );
+	}
+
+	public function test_scan_without_suspects_holds_nothing(): void {
+		$result = ( new PersonalDataMask( self::R ) )->scan( 'tenho 35 anos', '[held]' );
+
+		$this->assertSame( 'tenho 35 anos', $result['text'] );
+		$this->assertSame( array(), $result['holds'] );
+	}
 }

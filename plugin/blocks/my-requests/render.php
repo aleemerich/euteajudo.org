@@ -13,6 +13,7 @@ use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType;
 use EuTeAjudo\HelpRequests\MessageChanges;
 use EuTeAjudo\HelpRequests\MessageHistory;
+use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\View;
 
@@ -98,7 +99,7 @@ $euteajudo_viewer  = get_current_user_id();
 						<label for="eta-edit-title"><?php esc_html_e( 'Title', 'euteajudo' ); ?></label>
 						<input id="eta-edit-title" name="title" type="text" maxlength="<?php echo (int) HelpRequests::MAX_TITLE; ?>" value="<?php echo esc_attr( $euteajudo_request->post_title ); ?>">
 						<label for="eta-edit-body"><?php esc_html_e( 'Text', 'euteajudo' ); ?></label>
-						<textarea id="eta-edit-body" name="body" rows="8"><?php echo esc_textarea( $euteajudo_request->post_content ); ?></textarea>
+						<textarea id="eta-edit-body" name="body" rows="8"><?php echo esc_textarea( PrivacyChecks::for_writer( 'request', $euteajudo_request->ID, $euteajudo_request->post_content ) ); ?></textarea>
 						<button class="eta-button wp-element-button" type="submit"><?php esc_html_e( 'Save changes', 'euteajudo' ); ?></button>
 					</form>
 				</details>
@@ -132,7 +133,7 @@ $euteajudo_viewer  = get_current_user_id();
 							<?php echo FormView::open( 'edit_reply' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
 								<input type="hidden" name="code" value="<?php echo esc_attr( $euteajudo_request->post_name ); ?>">
 								<input type="hidden" name="reply" value="<?php echo (int) $euteajudo_reply_id; ?>">
-								<textarea id="eta-edit-<?php echo (int) $euteajudo_reply_id; ?>" name="text" rows="5" aria-label="<?php esc_attr_e( 'Text', 'euteajudo' ); ?>"><?php echo esc_textarea( $euteajudo_reply->comment_content ); ?></textarea>
+								<textarea id="eta-edit-<?php echo (int) $euteajudo_reply_id; ?>" name="text" rows="5" aria-label="<?php esc_attr_e( 'Text', 'euteajudo' ); ?>"><?php echo esc_textarea( PrivacyChecks::for_writer( 'reply', $euteajudo_reply_id, $euteajudo_reply->comment_content ) ); ?></textarea>
 								<button class="eta-button wp-element-button" type="submit"><?php esc_html_e( 'Save changes', 'euteajudo' ); ?></button>
 							</form>
 						</details>

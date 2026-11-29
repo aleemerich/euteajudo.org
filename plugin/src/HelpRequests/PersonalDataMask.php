@@ -40,7 +40,7 @@ final class PersonalDataMask {
 	);
 
 	/**
-	 * Patterns applied before links (emails, including spoken ones).
+	 * Patterns applied before links (emails, including spoken ones). Always certain.
 	 */
 	private const BEFORE_LINKS = array(
 		// Email address.
@@ -52,9 +52,9 @@ final class PersonalDataMask {
 	);
 
 	/**
-	 * Patterns applied after links.
+	 * Patterns applied after links whose matches are certainly personal data.
 	 */
-	private const AFTER_LINKS = array(
+	private const CERTAIN_AFTER_LINKS = array(
 		// CPF with punctuation.
 		'/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/u',
 		// CEP.
@@ -62,12 +62,19 @@ final class PersonalDataMask {
 		// Phone numbers (and other long digit runs such as a plain CPF): optional country code,
 		// optional area code, then 4 or 5 digits and 4 digits, with spaces, dots or hyphens.
 		'/(?<![\w])(?:\+\d{1,3}[\s.\-]?)?(?:\(?\d{2}\)?[\s.\-]?)?\d{4,5}[\s.\-]?\d{4}(?![\w])/u',
+	);
+
+	/**
+	 * Patterns whose matches are only suspect: they may be innocent text, so when privacy checks
+	 * are on they wait for a verdict instead of being removed (ADR 0010). Keyed by rule name.
+	 */
+	private const SUSPECT = array(
 		// Seven or more digits or number words in a row: "nove oito sete...", "9 8 7 6...".
-		'/(?<![\p{L}\d])' . self::NUMBER . '(?:(?:\s*[,.;\-\/]\s*|\s+(?:e\s+)?)' . self::NUMBER . '){6,}(?![\p{L}\d])/iu',
+		'number_run'     => '/(?<![\p{L}\d])' . self::NUMBER . '(?:(?:\s*[,.;\-\/]\s*|\s+(?:e\s+)?)' . self::NUMBER . '){6,}(?![\p{L}\d])/iu',
 		// Handle: "@maria_silva22".
-		'/(?<![\w@.])@[A-Za-z0-9_](?:[A-Za-z0-9_.]{1,28}[A-Za-z0-9_])?/u',
+		'handle'         => '/(?<![\w@.])@[A-Za-z0-9_](?:[A-Za-z0-9_.]{1,28}[A-Za-z0-9_])?/u',
 		// Handle after a network name: "meu insta é maria.silva", "tiktok: maria".
-		'/\b(?:insta(?:gram)?|tik\s?tok|twitter|telegram|discord|snap(?:chat)?|face(?:book)?|threads|kwai)(?:\s*[:=]\s*|\s+(?:é|eh)\s+)\K@?(?!' . self::NOT_A_HANDLE . '(?![\p{L}0-9_]))[\p{L}0-9_](?:[\p{L}0-9_.]{1,28}[\p{L}0-9_])?/iu',
+		'network_handle' => '/\b(?:insta(?:gram)?|tik\s?tok|twitter|telegram|discord|snap(?:chat)?|face(?:book)?|threads|kwai)(?:\s*[:=]\s*|\s+(?:é|eh)\s+)\K@?(?!' . self::NOT_A_HANDLE . '(?![\p{L}0-9_]))[\p{L}0-9_](?:[\p{L}0-9_.]{1,28}[\p{L}0-9_])?/iu',
 	);
 
 	/**
@@ -79,12 +86,38 @@ final class PersonalDataMask {
 	public function __construct( private readonly string $placeholder, private readonly array $allowed_hosts = array() ) {}
 
 	/**
-	 * Returns the text with personal data replaced.
+	 * Returns the text with every match replaced, certain and suspect alike.
 	 *
 	 * @param string $text Text.
 	 */
 	public function mask( string $text ): string {
-		$text = str_replace( "\u{0}", '', $text ); // Reserved below to set allowed links aside.
+		return $this->run( $text, null )['text'];
+	}
+
+	/**
+	 * Removes certain personal data and sets suspect matches aside: each one becomes the hold
+	 * placeholder in the text, and the originals come back in the order they appear.
+	 *
+	 * @param string $text             Text.
+	 * @param string $hold_placeholder Text shown while a match waits, e.g. "[informação em análise]".
+	 * @return array{text: string, holds: list<array{original: string, rule: string}>}
+	 */
+	public function scan( string $text, string $hold_placeholder ): array {
+		// Someone typing the hold placeholder would shift the order of the holds; brackets make it
+		// recognisable, so theirs gets parentheses instead.
+		$own = str_replace( array( '[', ']' ), array( '(', ')' ), $hold_placeholder );
+		return $this->run( str_replace( $hold_placeholder, $own, $text ), $hold_placeholder );
+	}
+
+	/**
+	 * Applies the patterns. Without a hold placeholder, suspect matches are removed too.
+	 *
+	 * @param string      $text             Text.
+	 * @param string|null $hold_placeholder Hold placeholder, or null.
+	 * @return array{text: string, holds: list<array{original: string, rule: string}>}
+	 */
+	private function run( string $text, ?string $hold_placeholder ): array {
+		$text = str_replace( "\u{0}", '', $text ); // Reserved below to set text aside.
 		foreach ( self::BEFORE_LINKS as $pattern ) {
 			$text = (string) preg_replace( $pattern, $this->placeholder, $text );
 		}
@@ -104,10 +137,41 @@ final class PersonalDataMask {
 				$text
 			);
 		}
-		foreach ( self::AFTER_LINKS as $pattern ) {
+		foreach ( self::CERTAIN_AFTER_LINKS as $pattern ) {
 			$text = (string) preg_replace( $pattern, $this->placeholder, $text );
 		}
-		return (string) preg_replace_callback( '/\x{0}(\d+)\x{0}/u', static fn ( array $found ): string => $kept[ (int) $found[1] ] ?? '', $text );
+		$suspects = array();
+		foreach ( self::SUSPECT as $rule => $pattern ) {
+			$text = (string) preg_replace_callback(
+				$pattern,
+				function ( array $found ) use ( &$suspects, $rule, $hold_placeholder ): string {
+					if ( null === $hold_placeholder ) {
+						return $this->placeholder;
+					}
+					$suspects[] = array(
+						'original' => $found[0],
+						'rule'     => $rule,
+					);
+					return "\u{0}h" . ( count( $suspects ) - 1 ) . "\u{0}";
+				},
+				$text
+			);
+		}
+		// Holds are listed in the order they appear, which is how they are matched to the
+		// placeholders later.
+		$holds = array();
+		$text  = (string) preg_replace_callback(
+			'/\x{0}h(\d+)\x{0}/u',
+			static function ( array $found ) use ( &$holds, $suspects, $hold_placeholder ): string {
+				$holds[] = $suspects[ (int) $found[1] ];
+				return (string) $hold_placeholder;
+			},
+			$text
+		);
+		return array(
+			'text'  => (string) preg_replace_callback( '/\x{0}(\d+)\x{0}/u', static fn ( array $found ): string => $kept[ (int) $found[1] ] ?? '', $text ),
+			'holds' => $holds,
+		);
 	}
 
 	/**
