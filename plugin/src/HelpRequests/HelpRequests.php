@@ -53,14 +53,14 @@ final class HelpRequests {
 			return new \WP_Error( 'body_required' );
 		}
 
-		$mask = self::mask();
-		$id   = wp_insert_post(
+		$prepared = PrivacyChecks::prepare( $body, $user_id );
+		$id       = wp_insert_post(
 			array(
 				'post_type'      => HelpRequestType::POST_TYPE,
 				'post_status'    => HelpRequestType::AWAITING_TRIAGE,
 				'post_author'    => $user_id,
-				'post_title'     => $mask->mask( $title ),
-				'post_content'   => $mask->mask( $body ),
+				'post_title'     => self::mask()->mask( $title ),
+				'post_content'   => $prepared['text'],
 				'post_name'      => self::new_code(),
 				'comment_status' => 'open',
 				'ping_status'    => 'closed',
@@ -71,6 +71,7 @@ final class HelpRequests {
 			return $id;
 		}
 		update_post_meta( $id, self::AUTHOR_ACTIVE_META, time() );
+		PrivacyChecks::start( 'request', $id, $prepared['holds'], $user_id );
 		return $id;
 	}
 
@@ -188,12 +189,19 @@ final class HelpRequests {
 	 * Mask with the placeholder in the site language and the allowed sites.
 	 */
 	public static function mask(): PersonalDataMask {
+		return new PersonalDataMask( self::mask_placeholder(), AllowedSites::hosts() );
+	}
+
+	/**
+	 * What replaces removed personal data, in the site language.
+	 */
+	public static function mask_placeholder(): string {
 		$switched    = switch_to_locale( get_locale() );
 		$placeholder = __( '[removed to protect you]', 'euteajudo' );
 		if ( $switched ) {
 			restore_previous_locale();
 		}
-		return new PersonalDataMask( $placeholder, AllowedSites::hosts() );
+		return $placeholder;
 	}
 
 	/**

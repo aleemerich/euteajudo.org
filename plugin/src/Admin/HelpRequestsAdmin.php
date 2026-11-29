@@ -15,6 +15,7 @@ use EuTeAjudo\Agents\AgentWork;
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
 use EuTeAjudo\HelpRequests\MessageHistory;
+use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\Schedules;
 use EuTeAjudo\HelpRequests\View;
@@ -27,6 +28,7 @@ final class HelpRequestsAdmin {
 
 	public const ALIAS_USED_META = '_eta_alias_used';
 	public const REPLY_ACTION    = 'eta_admin_reply';
+	public const PRIVACY_ACTION  = 'eta_admin_privacy';
 
 	/**
 	 * Result of the reply sent with the last save, for the redirect.
@@ -34,6 +36,13 @@ final class HelpRequestsAdmin {
 	 * @var string
 	 */
 	private static string $reply_result = '';
+
+	/**
+	 * Result of the privacy check finished with the last save, for the redirect.
+	 *
+	 * @var string
+	 */
+	private static string $privacy_result = '';
 
 	/**
 	 * Hooks the screens.
@@ -46,6 +55,7 @@ final class HelpRequestsAdmin {
 		add_action( 'pre_get_posts', array( self::class, 'apply_filters' ) );
 		add_action( 'add_meta_boxes_' . Type::POST_TYPE, array( self::class, 'boxes' ) );
 		add_action( 'save_post_' . Type::POST_TYPE, array( self::class, 'reply_on_save' ), 20 );
+		add_action( 'save_post_' . Type::POST_TYPE, array( self::class, 'privacy_on_save' ), 20 );
 		add_filter( 'redirect_post_location', array( self::class, 'redirect_with_result' ) );
 		add_filter( 'post_updated_messages', array( self::class, 'messages' ) );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
@@ -100,6 +110,7 @@ final class HelpRequestsAdmin {
 	public static function situation_query( string $situation ): array {
 		return match ( $situation ) {
 			'late'   => Schedules::late_query(),
+			'privacy' => PrivacyChecks::pending_query(),
 			'failed' => array(
 				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few open requests.
 					array(
@@ -147,6 +158,9 @@ final class HelpRequestsAdmin {
 			case 'eta_status':
 				$status = get_post_status_object( $post->post_status );
 				echo esc_html( $status ? (string) $status->label : $post->post_status );
+				if ( PrivacyChecks::request_pending( $post_id ) ) {
+					echo '<br><strong>' . esc_html__( 'Privacy check pending', 'euteajudo' ) . '</strong>';
+				}
 				$failures = AgentWork::failures( $post_id );
 				if ( $failures > 0 ) {
 					/* translators: %d: number of failed verifications. */
@@ -191,8 +205,9 @@ final class HelpRequestsAdmin {
 		$current = self::param( 'eta_situation' );
 		echo '<select name="eta_situation"><option value="">' . esc_html__( 'Any situation', 'euteajudo' ) . '</option>';
 		foreach ( array(
-			'late'   => __( 'No Agent reply for 24h', 'euteajudo' ),
-			'failed' => __( 'Failed verification', 'euteajudo' ),
+			'late'    => __( 'No Agent reply for 24h', 'euteajudo' ),
+			'failed'  => __( 'Failed verification', 'euteajudo' ),
+			'privacy' => __( 'Privacy check pending', 'euteajudo' ),
 		) as $value => $label ) {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -234,13 +249,15 @@ final class HelpRequestsAdmin {
 	 * @param \WP_Post $post Request.
 	 */
 	public static function boxes( \WP_Post $post ): void {
-		unset( $post );
 		foreach ( array( 'commentsdiv', 'commentstatusdiv', 'authordiv', 'slugdiv', 'postexcerpt', 'submitdiv' ) as $box ) {
 			remove_meta_box( $box, Type::POST_TYPE, 'normal' );
 			remove_meta_box( $box, Type::POST_TYPE, 'side' );
 		}
 		add_meta_box( 'eta-request-status', __( 'Request', 'euteajudo' ), array( self::class, 'status_box' ), Type::POST_TYPE, 'side', 'high' );
 		add_meta_box( 'eta-request-summary', __( 'Summary (not shown to the author)', 'euteajudo' ), 'post_excerpt_meta_box', Type::POST_TYPE, 'normal', 'high' );
+		if ( PrivacyChecks::request_pending( $post->ID ) ) {
+			add_meta_box( 'eta-request-privacy', __( 'Privacy check', 'euteajudo' ), array( self::class, 'privacy_box' ), Type::POST_TYPE, 'normal', 'high' );
+		}
 		add_meta_box( 'eta-request-conversation', __( 'Conversation', 'euteajudo' ), array( self::class, 'conversation_box' ), Type::POST_TYPE, 'normal', 'default' );
 	}
 
@@ -339,11 +356,85 @@ final class HelpRequestsAdmin {
 	}
 
 	/**
+	 * Texts of the request waiting for a privacy check, each held passage with its original and
+	 * a choice, and a button to finish the check yourself (ADR 0010).
+	 *
+	 * @param \WP_Post $post Request.
+	 */
+	public static function privacy_box( \WP_Post $post ): void {
+		wp_nonce_field( self::PRIVACY_ACTION, '_eta_admin_privacy_nonce' );
+		echo '<p>' . esc_html__( 'The Agent cannot reply until these texts are checked. The privacy Agent usually does it; you can decide here if it is late. Removed passages stay in the history.', 'euteajudo' ) . '</p>';
+		foreach ( PrivacyChecks::pending_texts( $post->ID ) as $text ) {
+			$key   = $text['kind'] . ':' . $text['id'];
+			$label = 'request' === $text['kind'] ? __( 'Request text', 'euteajudo' ) : self::reply_label( $text['id'] );
+			echo '<div style="border-left:3px solid #dba617;padding:4px 12px;margin:12px 0">';
+			/* translators: 1: which text, 2: date and time. */
+			echo '<p><strong>' . esc_html( sprintf( __( '%1$s, waiting since %2$s', 'euteajudo' ), $label, View::numeric_date_time( $text['since'] ) ) ) . '</strong></p>';
+			$holds = PrivacyChecks::holds_in_context( $text['kind'], $text['id'] );
+			if ( array() === $holds ) {
+				echo '<p class="description">' . esc_html__( 'Nothing was held: the privacy Agent reads the whole text looking for names or addresses.', 'euteajudo' ) . '</p>';
+			}
+			foreach ( $holds as $hold ) {
+				$field = 'eta_privacy[' . $key . '][' . $hold['id'] . ']';
+				echo '<p>…' . esc_html( $hold['before'] ) . '<mark>' . esc_html( $hold['original'] ) . '</mark>' . esc_html( $hold['after'] ) . '…</p>';
+				echo '<p><label><input type="radio" name="' . esc_attr( $field ) . '" value="' . esc_attr( PrivacyChecks::PERSONAL ) . '" checked> ' . esc_html__( 'Personal data: remove', 'euteajudo' ) . '</label> &nbsp; ';
+				echo '<label><input type="radio" name="' . esc_attr( $field ) . '" value="' . esc_attr( PrivacyChecks::SAFE ) . '"> ' . esc_html__( 'Not personal data: put back', 'euteajudo' ) . '</label></p>';
+			}
+			echo '<p><button type="submit" name="eta_privacy_complete" value="' . esc_attr( $key ) . '" class="button">' . esc_html__( 'Finish this check', 'euteajudo' ) . '</button></p>';
+			echo '</div>';
+		}
+	}
+
+	/**
+	 * Finishes the privacy check chosen with the "Finish this check" button.
+	 *
+	 * @param int $post_id Request ID.
+	 */
+	public static function privacy_on_save( int $post_id ): void {
+		if ( ! isset( $_POST['eta_privacy_complete'], $_POST['_eta_admin_privacy_nonce'] ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
+		$target = sanitize_text_field( wp_unslash( $_POST['eta_privacy_complete'] ) );
+		unset( $_POST['eta_privacy_complete'] ); // Finishing may save the post again.
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_eta_admin_privacy_nonce'] ) ), self::PRIVACY_ACTION ) || ! current_user_can( 'edit_post', $post_id ) ) {
+			self::$privacy_result = 'error';
+			return;
+		}
+		[ $kind, $id ] = array_pad( explode( ':', $target, 2 ), 2, '' );
+		$id            = (int) $id;
+		if ( ! in_array( $kind, PrivacyChecks::KINDS, true ) || PrivacyChecks::request_of( $kind, $id ) !== $post_id ) {
+			self::$privacy_result = 'error';
+			return;
+		}
+		$chosen   = isset( $_POST['eta_privacy'][ $target ] ) && is_array( $_POST['eta_privacy'][ $target ] ) ? map_deep( wp_unslash( $_POST['eta_privacy'][ $target ] ), 'sanitize_text_field' ) : array();
+		$verdicts = array();
+		foreach ( PrivacyChecks::holds( $kind, $id ) as $hold ) {
+			$verdicts[ $hold['id'] ] = array( 'verdict' => PrivacyChecks::SAFE === ( $chosen[ $hold['id'] ] ?? '' ) ? PrivacyChecks::SAFE : PrivacyChecks::PERSONAL );
+		}
+		$result               = PrivacyChecks::complete( $kind, $id, get_current_user_id(), $verdicts, array(), null );
+		self::$privacy_result = is_wp_error( $result ) ? 'error' : 'ok';
+	}
+
+	/**
+	 * "Reply by Friend 123 on ..." for the privacy box.
+	 *
+	 * @param int $reply_id Reply ID.
+	 */
+	private static function reply_label( int $reply_id ): string {
+		$reply = get_comment( $reply_id );
+		/* translators: %s: alias of who wrote the reply. */
+		return $reply instanceof \WP_Comment ? sprintf( __( 'Reply by %s', 'euteajudo' ), $reply->comment_author ) : __( 'Reply', 'euteajudo' );
+	}
+
+	/**
 	 * Carries the reply result to the edit screen after saving.
 	 *
 	 * @param string $location Redirect URL.
 	 */
 	public static function redirect_with_result( string $location ): string {
+		if ( '' !== self::$privacy_result ) {
+			$location = add_query_arg( 'eta_privacy', self::$privacy_result, $location );
+		}
 		return '' === self::$reply_result ? $location : add_query_arg( 'eta_replied', self::$reply_result, $location );
 	}
 
@@ -364,6 +455,14 @@ final class HelpRequestsAdmin {
 	 * Result notice after a reply.
 	 */
 	public static function notice(): void {
+		$privacy = self::param( 'eta_privacy' );
+		if ( '' !== $privacy ) {
+			printf(
+				'<div class="notice notice-%1$s is-dismissible"><p>%2$s</p></div>',
+				esc_attr( 'ok' === $privacy ? 'success' : 'error' ),
+				esc_html( 'ok' === $privacy ? __( 'Privacy check finished. The Agent can reply now, if nothing else is waiting.', 'euteajudo' ) : __( 'The privacy check was not finished. The text may have changed; open the request again.', 'euteajudo' ) )
+			);
+		}
 		$result = self::param( 'eta_replied' );
 		if ( '' === $result ) {
 			return;
@@ -391,17 +490,46 @@ final class HelpRequestsAdmin {
 			$who  = get_userdata( (int) ( $version['user'] ?? 0 ) );
 			$name = $who ? $who->display_name : '?';
 			$when = View::numeric_date_time( (int) ( $version['time'] ?? 0 ) );
-			$line = MessageHistory::DELETED === ( $version['action'] ?? '' )
+			$line = match ( $version['action'] ?? '' ) {
 				/* translators: 1: who deleted, 2: date and time. */
-				? sprintf( __( 'Deleted by %1$s on %2$s', 'euteajudo' ), $name, $when )
+				MessageHistory::DELETED => sprintf( __( 'Deleted by %1$s on %2$s', 'euteajudo' ), $name, $when ),
+				/* translators: 1: who checked, 2: date and time. */
+				MessageHistory::PRIVACY => sprintf( __( 'Privacy check by %1$s on %2$s', 'euteajudo' ), $name, $when ),
 				/* translators: 1: who edited, 2: date and time. */
-				: sprintf( __( 'Replaced by %1$s on %2$s', 'euteajudo' ), $name, $when );
+				default                 => sprintf( __( 'Replaced by %1$s on %2$s', 'euteajudo' ), $name, $when ),
+			};
 			$title  = isset( $version['title'] ) ? '<p><strong>' . esc_html( (string) $version['title'] ) . '</strong></p>' : '';
-			$items .= '<li><p class="description">' . esc_html( $line ) . '</p>' . $title . View::paragraphs( (string) ( $version['content'] ?? '' ) ) . '</li>';
+			$items .= '<li><p class="description">' . esc_html( $line ) . '</p>' . $title . View::paragraphs( (string) ( $version['content'] ?? '' ) ) . self::version_details( $version ) . '</li>';
 		}
 		/* translators: %d: number of earlier versions. */
 		$summary = sprintf( _n( 'History: %d earlier version', 'History: %d earlier versions', count( $versions ), 'euteajudo' ), count( $versions ) );
 		return '<details class="eta-admin-history"><summary>' . esc_html( $summary ) . '</summary><ol>' . $items . '</ol></details>';
+	}
+
+	/**
+	 * Privacy facts kept with a version: passages that were being checked, and verdicts.
+	 *
+	 * @param array<string, mixed> $version Version.
+	 */
+	private static function version_details( array $version ): string {
+		$out  = '';
+		$held = is_array( $version['held'] ?? null ) ? array_map( 'strval', $version['held'] ) : array();
+		if ( array() !== $held ) {
+			/* translators: %s: passages, separated by commas. */
+			$out .= '<p class="description">' . esc_html( sprintf( __( 'Being checked in this version: %s', 'euteajudo' ), implode( ', ', $held ) ) ) . '</p>';
+		}
+		$checked = is_array( $version['privacy'] ?? null ) ? $version['privacy'] : array();
+		if ( array() !== $checked ) {
+			$out .= '<ul>';
+			foreach ( $checked as $item ) {
+				$item    = is_array( $item ) ? $item : array();
+				$verdict = PrivacyChecks::SAFE === ( $item['verdict'] ?? '' ) ? __( 'not personal, put back', 'euteajudo' ) : __( 'personal, removed', 'euteajudo' );
+				$reason  = (string) ( $item['reason'] ?? '' );
+				$out    .= '<li>"' . esc_html( (string) ( $item['original'] ?? '' ) ) . '": ' . esc_html( $verdict . ( '' !== $reason ? ' (' . $reason . ')' : '' ) ) . '</li>';
+			}
+			$out .= '</ul>';
+		}
+		return $out;
 	}
 
 	/**

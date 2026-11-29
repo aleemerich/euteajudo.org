@@ -111,8 +111,8 @@ Detalhadas no repositório privado. A plataforma só precisa estar com a E3 pron
 
 Objetivo: um segundo Agente, só para dados pessoais, com um modelo barato ([ADR 0010](adr/0010-personal-data-layers-and-allowed-links.md)).
 
-- Plataforma: trechos suspeitos viram "[informação em análise]", com o original guardado à parte (`_eta_privacy_holds`); papel e rotas próprias na API para a fila, o detalhe e o veredito; o Agente que responde só recebe texto já verificado; aviso ao Administrador se a verificação atrasar.
-- Agente de privacidade: no repositório privado.
+- Plataforma (feita na 0.15.0): trechos suspeitos viram "[informação em análise]", com o original guardado à parte (`_eta_privacy_holds`); papel e rotas próprias na API para a fila, o detalhe e o veredito; o Agente que responde só recebe texto já verificado; aviso ao Administrador se a verificação atrasar e caixa no painel para concluir uma verificação.
+- Agente de privacidade: no repositório privado (`docs/privacy-agent.md`).
 
 Pronto quando: um trecho suspeito fica em análise, o veredito o devolve ou o remove com registro no Histórico, e o Agente que responde nunca lê um texto com verificação pendente. Precisa estar pronta antes de existirem Ajudadores humanos.
 

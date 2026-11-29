@@ -23,11 +23,13 @@ final class MessageHistory {
 
 	public const EDITED  = 'edited';
 	public const DELETED = 'deleted';
+	public const PRIVACY = 'privacy';
 
 	/**
-	 * Who makes the current change and how, when the caller knows better than the session.
+	 * Who makes the current change and how, when the caller knows better than the session, and
+	 * extra facts to keep with the version (held originals, privacy verdicts).
 	 *
-	 * @var array{user: int, action: string}|null
+	 * @var array{user: int, action: string, details: array<string, mixed>}|null
 	 */
 	private static ?array $context = null;
 
@@ -43,15 +45,17 @@ final class MessageHistory {
 	 * Runs a change on behalf of a user, so the version records them and the action.
 	 *
 	 * @template T
-	 * @param int           $user_id Who makes the change.
-	 * @param string        $action  EDITED or DELETED.
-	 * @param callable(): T $change  The change.
+	 * @param int                  $user_id Who makes the change.
+	 * @param string               $action  EDITED, DELETED or PRIVACY.
+	 * @param callable(): T        $change  The change.
+	 * @param array<string, mixed> $details Extra facts kept with the version.
 	 * @return T
 	 */
-	public static function on_behalf_of( int $user_id, string $action, callable $change ): mixed {
+	public static function on_behalf_of( int $user_id, string $action, callable $change, array $details = array() ): mixed {
 		self::$context = array(
-			'user'   => $user_id,
-			'action' => $action,
+			'user'    => $user_id,
+			'action'  => $action,
+			'details' => $details,
 		);
 		try {
 			return $change();
@@ -108,10 +112,11 @@ final class MessageHistory {
 	/**
 	 * Deletes a reply: its text moves to the history and the comment is emptied.
 	 *
-	 * @param int $reply_id Reply ID.
-	 * @param int $user_id  Who deletes.
+	 * @param int                  $reply_id Reply ID.
+	 * @param int                  $user_id  Who deletes.
+	 * @param array<string, mixed> $details  Extra facts kept with the version.
 	 */
-	public static function delete_reply( int $reply_id, int $user_id ): void {
+	public static function delete_reply( int $reply_id, int $user_id, array $details = array() ): void {
 		self::on_behalf_of(
 			$user_id,
 			self::DELETED,
@@ -120,7 +125,8 @@ final class MessageHistory {
 					'comment_ID'      => $reply_id,
 					'comment_content' => '',
 				)
-			)
+			),
+			$details
 		);
 		update_comment_meta( $reply_id, self::DELETED_AT_META, time() );
 		update_comment_meta( $reply_id, self::DELETED_BY_META, $user_id );
@@ -130,7 +136,7 @@ final class MessageHistory {
 	 * Earlier versions of a request, oldest first.
 	 *
 	 * @param int $post_id Request ID.
-	 * @return list<array{title: string, content: string, user: int, time: int, action: string}>
+	 * @return list<array<string, mixed>>
 	 */
 	public static function request_versions( int $post_id ): array {
 		$versions = get_post_meta( $post_id, self::VERSIONS_META, true );
@@ -141,7 +147,7 @@ final class MessageHistory {
 	 * Earlier versions of a reply, oldest first. The last one of a deleted reply is its final text.
 	 *
 	 * @param int $reply_id Reply ID.
-	 * @return list<array{content: string, user: int, time: int, action: string}>
+	 * @return list<array<string, mixed>>
 	 */
 	public static function reply_versions( int $reply_id ): array {
 		$versions = get_comment_meta( $reply_id, self::VERSIONS_META, true );
@@ -271,14 +277,14 @@ final class MessageHistory {
 	/**
 	 * Who makes the change being recorded, when and how.
 	 *
-	 * @return array{user: int, time: int, action: string}
+	 * @return array<string, mixed>
 	 */
 	private static function who(): array {
 		return array(
 			'user'   => self::$context['user'] ?? get_current_user_id(),
 			'time'   => time(),
 			'action' => self::$context['action'] ?? self::EDITED,
-		);
+		) + ( self::$context['details'] ?? array() );
 	}
 
 	/**

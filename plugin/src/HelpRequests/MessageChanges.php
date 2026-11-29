@@ -73,18 +73,21 @@ final class MessageChanges {
 		if ( '' === $title || '' === $body ) {
 			return new \WP_Error( '' === $title ? 'title_required' : 'body_required' );
 		}
-		$mask = HelpRequests::mask();
+		$prepared = PrivacyChecks::prepare( $body, $user_id );
+		$title    = HelpRequests::mask()->mask( $title );
 		MessageHistory::on_behalf_of(
 			$user_id,
 			MessageHistory::EDITED,
 			static fn () => wp_update_post(
 				array(
 					'ID'           => $request_id,
-					'post_title'   => $mask->mask( $title ),
-					'post_content' => $mask->mask( $body ),
+					'post_title'   => $title,
+					'post_content' => $prepared['text'],
 				)
-			)
+			),
+			self::held_details( 'request', $request_id )
 		);
+		PrivacyChecks::start( 'request', $request_id, $prepared['holds'], $user_id );
 		self::author_changed( $request_id );
 		return true;
 	}
@@ -111,17 +114,19 @@ final class MessageChanges {
 		if ( '' === $text ) {
 			return new \WP_Error( 'edit_empty' );
 		}
-		$masked = HelpRequests::mask()->mask( $text );
+		$prepared = PrivacyChecks::prepare( $text, $user_id );
 		MessageHistory::on_behalf_of(
 			$user_id,
 			MessageHistory::EDITED,
 			static fn () => wp_update_comment(
 				array(
 					'comment_ID'      => $reply_id,
-					'comment_content' => $masked,
+					'comment_content' => $prepared['text'],
 				)
-			)
+			),
+			self::held_details( 'reply', $reply_id )
 		);
+		PrivacyChecks::start( 'reply', $reply_id, $prepared['holds'], $user_id );
 		if ( (int) $request->post_author === $user_id ) {
 			self::author_changed( $request->ID );
 		}
@@ -145,7 +150,8 @@ final class MessageChanges {
 		if ( '' !== $refusal ) {
 			return new \WP_Error( $refusal );
 		}
-		MessageHistory::delete_reply( $reply_id, $user_id );
+		MessageHistory::delete_reply( $reply_id, $user_id, self::held_details( 'reply', $reply_id ) );
+		PrivacyChecks::discard( 'reply', $reply_id );
 		if ( (int) $request->post_author === $user_id ) {
 			self::author_changed( $request->ID );
 			return true;
@@ -210,5 +216,17 @@ final class MessageChanges {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Passages of a text still waiting for a privacy check, kept with the version they belong to.
+	 *
+	 * @param string $kind Kind.
+	 * @param int    $id   Text ID.
+	 * @return array<string, mixed>
+	 */
+	private static function held_details( string $kind, int $id ): array {
+		$holds = PrivacyChecks::holds( $kind, $id );
+		return array() === $holds ? array() : array( 'held' => array_column( $holds, 'original' ) );
 	}
 }

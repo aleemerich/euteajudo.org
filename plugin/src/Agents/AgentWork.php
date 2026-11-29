@@ -13,6 +13,7 @@ use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
 use EuTeAjudo\HelpRequests\MessageChanges;
 use EuTeAjudo\HelpRequests\MessageHistory;
+use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Replies;
 
 /**
@@ -61,8 +62,9 @@ final class AgentWork {
 	}
 
 	/**
-	 * Requests waiting for an Agent: awaiting triage or reply, not reserved by someone else and
-	 * not waiting for a retry. Oldest author activity first.
+	 * Requests waiting for an Agent: awaiting triage or reply, not reserved by someone else, not
+	 * waiting for a retry and with every text through its privacy check. Oldest author activity
+	 * first.
 	 *
 	 * @param int $agent_id Agent asking.
 	 * @param int $limit    Maximum items.
@@ -82,6 +84,7 @@ final class AgentWork {
 		$ready = array_filter(
 			$posts,
 			static fn ( \WP_Post $post ): bool => (int) get_post_meta( $post->ID, self::NEXT_ATTEMPT_META, true ) <= $now
+				&& ! PrivacyChecks::request_pending( $post->ID )
 				&& self::reservation_free_for( $post->ID, $agent_id )
 		);
 		usort( $ready, static fn ( \WP_Post $a, \WP_Post $b ): int => self::author_active_at( $a->ID ) <=> self::author_active_at( $b->ID ) );
@@ -100,6 +103,9 @@ final class AgentWork {
 		$post = self::open_request( $request_id );
 		if ( null === $post || ! in_array( $post->post_status, array( Type::AWAITING_TRIAGE, Type::AWAITING_REPLY ), true ) ) {
 			return new \WP_Error( 'eta_not_pending', 'This request is not waiting for an Agent.', array( 'status' => 409 ) );
+		}
+		if ( PrivacyChecks::request_pending( $request_id ) ) {
+			return self::privacy_pending();
 		}
 		global $wpdb;
 		add_post_meta( $request_id, self::RESERVATION_META, self::encode( 0, 0 ), true );
@@ -155,6 +161,9 @@ final class AgentWork {
 	 * @param string   $summary      One-sentence summary.
 	 */
 	public static function triage( int $request_id, int $agent_id, array $categories, string $severity, array $risk_signals, string $summary ): true|\WP_Error {
+		if ( PrivacyChecks::request_pending( $request_id ) ) {
+			return self::privacy_pending();
+		}
 		$post = self::open_request( $request_id );
 		if ( null === $post || ! in_array( $post->post_status, array( Type::AWAITING_TRIAGE, Type::AWAITING_REPLY ), true ) ) {
 			return new \WP_Error( 'eta_not_pending', 'This request is not waiting for an Agent.', array( 'status' => 409 ) );
@@ -194,6 +203,9 @@ final class AgentWork {
 	 * @return int|\WP_Error Reply ID, or error.
 	 */
 	public static function reply( int $request_id, int $agent_id, string $text, int $in_reply_to ): int|\WP_Error {
+		if ( PrivacyChecks::request_pending( $request_id ) ) {
+			return self::privacy_pending();
+		}
 		$post = self::open_request( $request_id );
 		if ( null === $post ) {
 			return new \WP_Error( 'eta_not_pending', 'This request is not waiting for an Agent.', array( 'status' => 409 ) );
@@ -388,6 +400,13 @@ final class AgentWork {
 			}
 		}
 		return true;
+	}
+
+	/**
+	 * Error while a text of the request waits for its privacy check.
+	 */
+	private static function privacy_pending(): \WP_Error {
+		return new \WP_Error( 'eta_privacy_pending', 'A text of this request is waiting for its privacy check. Try again later.', array( 'status' => 409 ) );
 	}
 
 	/**
