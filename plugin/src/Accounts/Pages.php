@@ -25,6 +25,12 @@ final class Pages {
 	public const ACCOUNT            = 'account';
 	public const WRITE              = 'write';
 	public const MY_REQUESTS        = 'my_requests';
+	public const HELPER_APPLICATION = 'helper_application';
+
+	/**
+	 * Pages only for signed-in people; guests are sent to sign in.
+	 */
+	public const SIGNED_IN_ONLY = array( self::ACCOUNT, self::WRITE, self::MY_REQUESTS, self::HELPER_APPLICATION );
 
 	public const BLOCKS = array(
 		self::SIGN_IN            => 'euteajudo/sign-in',
@@ -35,6 +41,7 @@ final class Pages {
 		self::ACCOUNT            => 'euteajudo/account',
 		self::WRITE              => 'euteajudo/write',
 		self::MY_REQUESTS        => 'euteajudo/my-requests',
+		self::HELPER_APPLICATION => 'euteajudo/helper-application',
 	);
 
 	/**
@@ -134,6 +141,7 @@ final class Pages {
 			self::ACCOUNT            => __( 'My account', 'euteajudo' ),
 			self::WRITE              => __( 'Write', 'euteajudo' ),
 			self::MY_REQUESTS        => __( 'My requests', 'euteajudo' ),
+			self::HELPER_APPLICATION => __( 'I want to help', 'euteajudo' ),
 			default                  => $key,
 		};
 	}

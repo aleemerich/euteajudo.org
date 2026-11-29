@@ -53,12 +53,13 @@ msgstr "EuTeAjudo: faixa de Apelidos ampliada"
 msgid "Aliases with up to %1$d digits were almost all taken, so new aliases can now have up to %2$d digits. Nothing else needs to be done."
 msgstr "Os Apelidos de até %1$d dígitos estavam quase todos ocupados, então os novos Apelidos podem ter até %2$d dígitos. Não é preciso fazer mais nada."
 
+#: src/Admin/HelperApplicationsAdmin.php:139
 #: src/Admin/UsersList.php:46
 msgid "Alias"
 msgstr "Apelido"
 
 #: blocks/account-link/render.php:16
-#: blocks/account/render.php:43
+#: blocks/account/render.php:55
 msgid "Sign out"
 msgstr "Sair"
 
@@ -66,7 +67,7 @@ msgstr "Sair"
 #: blocks/email-confirmation/render.php:30
 #: blocks/sign-in/render.php:37
 #: blocks/sign-up/render.php:41
-#: src/Accounts/Pages.php:129
+#: src/Accounts/Pages.php:136
 msgid "Sign in"
 msgstr "Entrar"
 
@@ -113,7 +114,7 @@ msgid "Ask for a new link"
 msgstr "Pedir um link novo"
 
 #: blocks/password-reset/render.php:30
-#: src/Accounts/Pages.php:132
+#: src/Accounts/Pages.php:139
 msgid "New password"
 msgstr "Nova senha"
 
@@ -136,7 +137,7 @@ msgid "Password"
 msgstr "Senha"
 
 #: blocks/sign-in/render.php:45
-#: src/Accounts/Pages.php:131
+#: src/Accounts/Pages.php:138
 msgid "Forgot password"
 msgstr "Esqueci minha senha"
 
@@ -206,7 +207,7 @@ msgstr "Política de privacidade"
 
 #. translators: %d: minimum number of characters.
 #: blocks/sign-up/render.php:80
-#: src/Accounts/Pages.php:130
+#: src/Accounts/Pages.php:137
 msgid "Create account"
 msgstr "Criar conta"
 
@@ -332,7 +333,7 @@ msgstr ""
 "\n"
 "Se você não pediu isso, pode ignorar esta mensagem. Sua senha continua a mesma."
 
-#: blocks/account/render.php:30
+#: blocks/account/render.php:32
 #: src/Accounts/Forms/View.php:115
 msgid "Email"
 msgstr "E-mail"
@@ -353,7 +354,7 @@ msgstr "Continuar com o Google"
 msgid "or with email"
 msgstr "ou com e-mail"
 
-#: src/Accounts/Pages.php:133
+#: src/Accounts/Pages.php:140
 msgid "Confirm email"
 msgstr "Confirmar e-mail"
 
@@ -418,49 +419,49 @@ msgid "Age, consent and account creation with email or Google."
 msgstr ""
 
 #. translators: %s: alias label, e.g. "Friend 48213".
-#: blocks/account/render.php:24
+#: blocks/account/render.php:26
 #, php-format
 msgid "Here you are %s."
 msgstr "Aqui você é %s."
 
-#: blocks/account/render.php:32
+#: blocks/account/render.php:34
 msgid "Only you see this email. It is used to sign in and to tell you when a reply arrives."
 msgstr "Só você vê este e-mail. Ele serve para você entrar e para a gente avisar quando chegar uma resposta."
 
-#: blocks/account/render.php:35
+#: blocks/account/render.php:37
 msgid "Appearance"
 msgstr "Aparência"
 
-#: blocks/account/render.php:36
+#: blocks/account/render.php:38
 msgid "Automatic (follows your device)"
 msgstr "Automática (segue o seu aparelho)"
 
-#: blocks/account/render.php:37
+#: blocks/account/render.php:39
 msgid "Night"
 msgstr "Noite"
 
-#: blocks/account/render.php:38
+#: blocks/account/render.php:40
 msgid "Day"
 msgstr "Dia"
 
-#: blocks/account/render.php:46
+#: blocks/account/render.php:58
 msgid "Delete account"
 msgstr "Excluir conta"
 
-#: blocks/account/render.php:48
+#: blocks/account/render.php:60
 #: src/Accounts/Forms/Messages.php:42
 msgid "Accounts that manage the site cannot be deleted here."
 msgstr "Contas que administram o site não podem ser excluídas aqui."
 
-#: blocks/account/render.php:50
+#: blocks/account/render.php:62
 msgid "Your email is removed from the site and nobody can sign in to this account anymore. What you wrote stays under your alias, without your email. You can create a new account later; it gets a new alias."
 msgstr "Se você excluir a conta, a gente apaga o seu e-mail e ninguém mais consegue entrar nela. O que você escreveu fica guardado com o seu Apelido, sem o seu e-mail. Se quiser voltar depois, pode criar uma conta nova, que recebe outro Apelido."
 
-#: blocks/account/render.php:52
+#: blocks/account/render.php:64
 msgid "I understand and want to delete my account"
 msgstr "Entendo e quero excluir minha conta"
 
-#: blocks/account/render.php:53
+#: blocks/account/render.php:65
 msgid "Delete my account"
 msgstr "Excluir minha conta"
 
@@ -468,7 +469,7 @@ msgstr "Excluir minha conta"
 msgid "Check the box to confirm that you want to delete your account."
 msgstr "Marque a caixa para confirmar que quer excluir sua conta."
 
-#: src/Accounts/Pages.php:134
+#: src/Accounts/Pages.php:141
 msgid "My account"
 msgstr "Minha conta"
 
@@ -574,6 +575,7 @@ msgstr "Financeiro"
 msgid "Material needs"
 msgstr "Necessidades materiais"
 
+#: src/Helpers/ApplicationForm.php:54
 #: src/HelpRequests/TriageTerms.php:31
 msgid "Health"
 msgstr "Saúde"
@@ -643,13 +645,13 @@ msgid "Personal data in the text"
 msgstr "Dado pessoal no texto"
 
 #: blocks/app-nav/render.php:16
-#: src/Accounts/Pages.php:135
+#: src/Accounts/Pages.php:142
 msgid "Write"
 msgstr "Escrever"
 
 #: blocks/app-nav/render.php:17
 #: blocks/my-requests/render.php:70
-#: src/Accounts/Pages.php:136
+#: src/Accounts/Pages.php:143
 msgid "My requests"
 msgstr "Meus pedidos"
 
@@ -1155,19 +1157,19 @@ msgstr "Sobre"
 msgid "EuTeAjudo: fill in the fields marked \"[preencher: ...]\" before launch: %s."
 msgstr "EuTeAjudo: preencha os campos marcados com \"[preencher: ...]\" antes do lançamento: %s."
 
-#: blocks/account/render.php:39
+#: blocks/account/render.php:41
 msgid "The change is applied right away and saved only in this browser."
 msgstr "A mudança vale na hora e fica guardada só neste navegador."
 
-#: blocks/account/render.php:40
+#: blocks/account/render.php:42
 msgid "Appearance saved."
 msgstr "Aparência guardada."
 
-#: blocks/account/render.php:44
+#: blocks/account/render.php:56
 msgid "If other people use this device, sign out when you finish."
 msgstr "Se outras pessoas usam este aparelho, saia da conta quando terminar. Assim o que você escreveu fica só com você."
 
-#: blocks/account/render.php:44
+#: blocks/account/render.php:56
 msgid "Sign out of this device"
 msgstr "Sair neste aparelho"
 
@@ -1268,11 +1270,11 @@ msgstr "A senha precisa de pelo menos %d caracteres."
 msgid "Something did not work on our side. Try again in a few minutes."
 msgstr "Alguma coisa não funcionou do nosso lado. Tente de novo em alguns minutos."
 
-#: src/Accounts/Forms/Messages.php:49
+#: src/Accounts/Forms/Messages.php:55
 msgid "This cannot be done here. Your requests are in My requests."
 msgstr "Isso não pode ser feito por aqui. Seus pedidos estão em Meus pedidos."
 
-#: src/Accounts/Forms/Messages.php:50
+#: src/Accounts/Forms/Messages.php:56
 msgid "We could not find this request. Your requests are in My requests."
 msgstr "Não encontramos este pedido. Seus pedidos estão em Meus pedidos."
 
@@ -1492,3 +1494,469 @@ msgstr ""
 "Estes pedidos esperam há mais de 30 minutos pela verificação de privacidade, então o Agente ainda não pode responder. Veja se o Agente de privacidade está funcionando (Painel) ou decida você mesmo em cada pedido:\n"
 "\n"
 "%s"
+
+#: blocks/account/render.php:47
+msgid "Helping other Friends"
+msgstr "Ajudar outros Amigos"
+
+#: blocks/account/render.php:49
+#: blocks/helper-application/render.php:36
+msgid "You are a Helper. Thank you for being here for other people."
+msgstr "Você é Ajudador. Obrigado por estar aqui para outras pessoas."
+
+#: blocks/account/render.php:51
+msgid "Helpers answer other Friends' requests. If you want to be one, tell us a little about you."
+msgstr "Ajudadores respondem aos pedidos de outros Amigos. Se quiser ser um deles, conte um pouco sobre você."
+
+#: blocks/account/render.php:51
+#: src/Accounts/Pages.php:144
+msgid "I want to help"
+msgstr "Quero ajudar"
+
+#: blocks/helper-application/render.php:39
+msgid "Accounts that run the site already help from the panel."
+msgstr "Contas que cuidam do site já ajudam pelo painel."
+
+#: blocks/helper-application/render.php:42
+msgid "Confirm your email first. The link is in your inbox."
+msgstr "Confirme seu e-mail primeiro. O link está na sua caixa de entrada."
+
+#: blocks/helper-application/render.php:47
+msgid "Your application arrived. The people who run the site will read it carefully and let you know by email."
+msgstr "Sua candidatura chegou. Quem cuida do site vai ler com atenção e avisar você por e-mail."
+
+#: blocks/helper-application/render.php:48
+msgid "Your application is being read. We let you know by email when there is an answer."
+msgstr "Sua candidatura está sendo lida. A gente avisa por e-mail quando houver uma resposta."
+
+#. translators: %s: date from which a new application can be sent.
+#: blocks/helper-application/render.php:53
+#, php-format
+msgid "You can send a new application from %s on. Thank you for wanting to help."
+msgstr "Você pode enviar uma nova candidatura a partir de %s. Obrigado por querer ajudar."
+
+#: blocks/helper-application/render.php:90
+msgid "Helpers are Friends who answer other Friends' requests, with care and without saying who they are. Tell us a little about you. Only the people who run the site read these answers."
+msgstr "Ajudadores são Amigos que respondem aos pedidos de outros Amigos, com cuidado e sem dizer quem são. Conte um pouco sobre você. Só quem cuida do site lê estas respostas."
+
+#: blocks/helper-application/render.php:91
+msgid "We do not ask for your name, phone or documents."
+msgstr "Não pedimos seu nome, telefone nem documentos."
+
+#: blocks/helper-application/render.php:98
+msgid "About you"
+msgstr "Sobre você"
+
+#: blocks/helper-application/render.php:99
+#: src/Helpers/ApplicationForm.php:105
+msgid "Why do you want to help here?"
+msgstr "Por que você quer ajudar aqui?"
+
+#: blocks/helper-application/render.php:104
+#: src/Helpers/ApplicationForm.php:106
+msgid "Have you done something similar?"
+msgstr "Você já fez algo parecido?"
+
+#: blocks/helper-application/render.php:109
+msgid "If you want, tell us more (optional)"
+msgstr "Se quiser, conte mais (opcional)"
+
+#: blocks/helper-application/render.php:112
+msgid "Do you have training or work in a related field? (optional)"
+msgstr "Tem formação ou trabalho em alguma área ligada a isso? (opcional)"
+
+#: blocks/helper-application/render.php:113
+msgid "Even if you are a professional, here you help as a Friend, not as a professional."
+msgstr "Mesmo que você seja profissional, aqui você ajuda como Amigo, e não atende como profissional."
+
+#: blocks/helper-application/render.php:116
+msgid "How you want to help"
+msgstr "Como você quer ajudar"
+
+#: blocks/helper-application/render.php:118
+msgid "Which subjects do you feel comfortable with?"
+msgstr "Em quais assuntos você se sente à vontade?"
+
+#: blocks/helper-application/render.php:126
+msgid "Is there a subject you prefer not to follow? (optional)"
+msgstr "Tem algum assunto que você prefere não acompanhar? (opcional)"
+
+#: blocks/helper-application/render.php:129
+msgid "How much time per week do you imagine having?"
+msgstr "Quanto tempo por semana você imagina ter?"
+
+#: blocks/helper-application/render.php:136
+msgid "An example"
+msgstr "Um exemplo"
+
+#: blocks/helper-application/render.php:137
+msgid "\"I have not been able to get out of bed for days. I do not think anyone would notice if I disappeared.\""
+msgstr "“Faz dias que não consigo sair da cama. Acho que ninguém ia perceber se eu sumisse.”"
+
+#: blocks/helper-application/render.php:138
+msgid "How would you reply?"
+msgstr "Como você responderia?"
+
+#: blocks/helper-application/render.php:139
+msgid "There is no right answer. Write as you would write here."
+msgstr "Não existe resposta certa. Escreva como você escreveria aqui."
+
+#: blocks/helper-application/render.php:143
+msgid "Taking care of yourself"
+msgstr "Cuidar de você"
+
+#: blocks/helper-application/render.php:144
+msgid "When a conversation weighs on you, what do you do to take care of yourself?"
+msgstr "Quando uma conversa pesa, o que você faz para cuidar de você?"
+
+#: blocks/helper-application/render.php:148
+#: src/Helpers/ApplicationForm.php:114
+msgid "Agreements"
+msgstr "Combinados"
+
+#: blocks/helper-application/render.php:150
+msgid "To help here, I agree that:"
+msgstr "Para ajudar aqui, combino que:"
+
+#: blocks/helper-application/render.php:156
+msgid "How did you hear about EuTeAjudo.org? (optional)"
+msgstr "Como você conheceu o EuTeAjudo.org? (opcional)"
+
+#: blocks/helper-application/render.php:159
+msgid "Send application"
+msgstr "Enviar candidatura"
+
+#: src/Accounts/Forms/Messages.php:49
+msgid "Tell us, in your words, why you want to help."
+msgstr "Conte, do seu jeito, por que você quer ajudar."
+
+#: src/Accounts/Forms/Messages.php:50
+msgid "Choose at least one subject you feel comfortable with."
+msgstr "Escolha pelo menos um assunto em que você se sente à vontade."
+
+#: src/Accounts/Forms/Messages.php:51
+msgid "Choose how much time you imagine having."
+msgstr "Escolha quanto tempo você imagina ter."
+
+#: src/Accounts/Forms/Messages.php:52
+msgid "Write how you would reply to the example. There is no right answer."
+msgstr "Escreva como você responderia ao exemplo. Não existe resposta certa."
+
+#: src/Accounts/Forms/Messages.php:53
+msgid "Tell us how you take care of yourself when a conversation weighs on you."
+msgstr "Conte como você cuida de você quando uma conversa pesa."
+
+#: src/Accounts/Forms/Messages.php:54
+msgid "To help here, all the agreements need to be checked."
+msgstr "Para ajudar aqui, todos os combinados precisam estar marcados."
+
+#: src/Admin/HelperApplicationsAdmin.php:55
+msgid "Application"
+msgstr "Candidatura"
+
+#: src/Admin/HelperApplicationsAdmin.php:56
+#: src/Admin/HelperApplicationsAdmin.php:96
+#: src/Admin/HelperApplicationsAdmin.php:142
+msgid "Decision"
+msgstr "Decisão"
+
+#: src/Admin/HelperApplicationsAdmin.php:57
+msgid "Date"
+msgstr "Data"
+
+#: src/Admin/HelperApplicationsAdmin.php:95
+msgid "Answers"
+msgstr "Respostas"
+
+#: src/Helpers/ApplicationForm.php:107
+msgid "More about it"
+msgstr "Mais sobre isso"
+
+#: src/Helpers/ApplicationForm.php:108
+msgid "Training or work in a related field"
+msgstr "Formação ou trabalho na área"
+
+#: src/Helpers/ApplicationForm.php:109
+msgid "Subjects"
+msgstr "Assuntos"
+
+#: src/Helpers/ApplicationForm.php:110
+msgid "Prefers not to follow"
+msgstr "Prefere não acompanhar"
+
+#: src/Helpers/ApplicationForm.php:111
+msgid "Time per week"
+msgstr "Tempo por semana"
+
+#: src/Helpers/ApplicationForm.php:112
+msgid "Reply to the example"
+msgstr "Resposta ao exemplo"
+
+#: src/Helpers/ApplicationForm.php:113
+msgid "Taking care of oneself"
+msgstr "Como cuida de si"
+
+#: src/Helpers/ApplicationForm.php:115
+msgid "How they heard about the site"
+msgstr "Como conheceu o site"
+
+#: src/Admin/HelperApplicationsAdmin.php:108
+msgid "(no answer)"
+msgstr "(sem resposta)"
+
+#. translators: %d: number of agreements.
+#: src/Admin/HelperApplicationsAdmin.php:112
+#, php-format
+msgid "All %d agreements were accepted when applying."
+msgstr "Os %d combinados foram aceitos na candidatura."
+
+#: src/Admin/HelperApplicationsAdmin.php:124
+msgid "The account of this application was deleted."
+msgstr "A conta desta candidatura foi excluída."
+
+#: src/Admin/HelperApplicationsAdmin.php:140
+msgid "Account created"
+msgstr "Conta criada em"
+
+#: src/Admin/HelperApplicationsAdmin.php:141
+msgid "Requests written"
+msgstr "Pedidos escritos"
+
+#: src/Admin/HelperApplicationsAdmin.php:150
+msgid "Private note (only administrators see it)"
+msgstr "Observação particular (só administradores veem)"
+
+#: src/Admin/HelperApplicationsAdmin.php:152
+msgid "Approve"
+msgstr "Aprovar"
+
+#: src/Admin/HelperApplicationsAdmin.php:153
+#: src/Helpers/ApplicationForm.php:127
+msgid "Not now"
+msgstr "Agora não"
+
+#: src/Admin/HelperApplicationsAdmin.php:154
+msgid "Both send the person a short email. \"Not now\" lets them apply again in 30 days."
+msgstr "As duas opções mandam um e-mail curto para a pessoa. Com \"Agora não\", ela pode tentar de novo em 30 dias."
+
+#: src/Admin/HelperApplicationsAdmin.php:158
+msgid "Note"
+msgstr "Observação"
+
+#: src/Admin/HelperApplicationsAdmin.php:161
+msgid "Take the Helper role away"
+msgstr "Tirar o papel de Ajudador"
+
+#: src/Admin/HelperApplicationsAdmin.php:162
+msgid "The account goes back to being a Friend. No email is sent."
+msgstr "A conta volta a ser só Amigo. Nenhum e-mail é enviado."
+
+#: src/Admin/HelperApplicationsAdmin.php:207
+msgid "Application approved. The account is now a Helper and got an email."
+msgstr "Candidatura aprovada. A conta agora é Ajudador e recebeu um e-mail."
+
+#: src/Admin/HelperApplicationsAdmin.php:208
+msgid "Answered \"not now\". The person got an email."
+msgstr "Respondido \"Agora não\". A pessoa recebeu um e-mail."
+
+#: src/Admin/HelperApplicationsAdmin.php:209
+msgid "The Helper role was taken away. The account is a Friend again."
+msgstr "O papel de Ajudador foi retirado. A conta voltou a ser só Amigo."
+
+#: src/Admin/HelperApplicationsAdmin.php:210
+msgid "Nothing changed. The application may have been decided already."
+msgstr "Nada mudou. A candidatura pode já ter sido decidida."
+
+#: src/Helpers/ApplicationForm.php:126
+msgid "Approved"
+msgstr "Aprovada"
+
+#: src/Helpers/ApplicationForm.php:128
+msgid "Approved, role taken away later"
+msgstr "Aprovada; papel retirado depois"
+
+#: src/Helpers/ApplicationForm.php:129
+msgid "Waiting for a decision"
+msgstr "Aguardando decisão"
+
+#: src/Helpers/ApplicationForm.php:51
+msgid "Listening volunteer (like CVV)"
+msgstr "Voluntariado de escuta (como o CVV)"
+
+#: src/Helpers/ApplicationForm.php:52
+msgid "Support group"
+msgstr "Grupo de apoio"
+
+#: src/Helpers/ApplicationForm.php:53
+msgid "Social or community work"
+msgstr "Trabalho social ou comunitário"
+
+#: src/Helpers/ApplicationForm.php:55
+msgid "Education"
+msgstr "Educação"
+
+#: src/Helpers/ApplicationForm.php:56
+msgid "Not yet"
+msgstr "Ainda não"
+
+#: src/Helpers/ApplicationForm.php:67
+msgid "Less than 1 hour"
+msgstr "Menos de 1 hora"
+
+#: src/Helpers/ApplicationForm.php:68
+msgid "1 to 3 hours"
+msgstr "De 1 a 3 horas"
+
+#: src/Helpers/ApplicationForm.php:69
+msgid "More than 3 hours"
+msgstr "Mais de 3 horas"
+
+#: src/Helpers/ApplicationForm.php:80
+msgid "I do not ask for or give personal data (name, phone, social media, address), and I do not take the conversation outside the site."
+msgstr "Não peço nem passo dados pessoais (nome, telefone, rede social, endereço) e não levo a conversa para fora do site."
+
+#: src/Helpers/ApplicationForm.php:81
+msgid "I do not ask for or offer money or any exchange."
+msgstr "Não peço nem ofereço dinheiro ou qualquer troca."
+
+#: src/Helpers/ApplicationForm.php:82
+msgid "I do not diagnose, do not suggest medicine and do not present myself as a professional."
+msgstr "Não faço diagnóstico, não indico remédio e não me apresento como profissional."
+
+#: src/Helpers/ApplicationForm.php:83
+msgid "If someone talks about hurting themselves or being in danger, I point to 188 (CVV), 192 or 190."
+msgstr "Se alguém falar em se machucar ou em perigo, indico o 188 (CVV), o 192 ou o 190."
+
+#: src/Helpers/ApplicationForm.php:84
+msgid "What I read here stays here."
+msgstr "O que leio aqui fica aqui."
+
+#: src/Helpers/ApplicationForm.php:85
+msgid "I respect it when the Friend prefers that I leave the conversation."
+msgstr "Respeito quando o Amigo prefere que eu saia da conversa."
+
+#: src/Helpers/ApplicationForm.php:86
+msgid "I know the administrator can read the conversations and take my access away if these agreements are not kept."
+msgstr "Sei que quem administra o site pode ler as conversas e tirar meu acesso se estes combinados não forem cumpridos."
+
+#: src/Helpers/HelperApplications.php:67
+#: src/Helpers/HelperApplications.php:70
+msgid "Helper applications"
+msgstr "Candidaturas a Ajudador"
+
+#: src/Helpers/HelperApplications.php:68
+#: src/Helpers/HelperApplications.php:69
+msgid "Helper application"
+msgstr "Candidatura a Ajudador"
+
+#: src/Helpers/HelperApplications.php:71
+msgid "No applications yet."
+msgstr "Nenhuma candidatura ainda."
+
+#. translators: %s: alias of the applicant.
+#: src/Helpers/HelperApplications.php:213
+#, php-format
+msgid "Application from %s"
+msgstr "Candidatura de %s"
+
+#: src/Helpers/HelperApplications.php:223
+msgid "EuTeAjudo: new Helper application"
+msgstr "EuTeAjudo: nova candidatura a Ajudador"
+
+#. translators: %s: link to the application in the admin.
+#: src/Helpers/HelperApplications.php:226
+#, php-format
+msgid ""
+"Someone applied to be a Helper. Read the application and decide in the panel:\n"
+"\n"
+"%s"
+msgstr ""
+"Alguém se candidatou a Ajudador. Leia a candidatura e decida no painel:\n"
+"\n"
+"%s"
+
+#: src/Helpers/HelperApplications.php:249
+msgid "EuTeAjudo: you are now a Helper"
+msgstr "EuTeAjudo: agora você é Ajudador"
+
+#: src/Helpers/HelperApplications.php:250
+msgid ""
+"Hi.\n"
+"\n"
+"Your application was approved. Thank you for wanting to be here for other people.\n"
+"\n"
+"Sign in to the site to see the requests waiting for help. Take care of yourself too: you can step back whenever you need.\n"
+"\n"
+"EuTeAjudo.org"
+msgstr ""
+"Oi.\n"
+"\n"
+"Sua candidatura foi aprovada. Obrigado por querer estar aqui para outras pessoas.\n"
+"\n"
+"Entre no site para ver os pedidos que esperam ajuda. Cuide de você também: você pode se afastar sempre que precisar.\n"
+"\n"
+"EuTeAjudo.org"
+
+#: src/Helpers/HelperApplications.php:270
+msgid "EuTeAjudo: about your application"
+msgstr "EuTeAjudo: sobre sua candidatura"
+
+#: src/Helpers/HelperApplications.php:271
+msgid ""
+"Hi.\n"
+"\n"
+"Thank you for wanting to help. For now, your application was not approved. You can apply again in 30 days.\n"
+"\n"
+"Meanwhile, EuTeAjudo.org is here for you too, whenever you need.\n"
+"\n"
+"EuTeAjudo.org"
+msgstr ""
+"Oi.\n"
+"\n"
+"Obrigado por querer ajudar. Por agora, sua candidatura não foi aprovada. Você pode se candidatar de novo daqui a 30 dias.\n"
+"\n"
+"Enquanto isso, o EuTeAjudo.org continua aqui para você também, sempre que precisar.\n"
+"\n"
+"EuTeAjudo.org"
+
+#: blocks/helper-application/block.json
+msgctxt "block title"
+msgid "Helper application"
+msgstr "Candidatura a Ajudador"
+
+#: blocks/helper-application/block.json
+msgctxt "block description"
+msgid "Form to apply to be a Helper, or where the application stands."
+msgstr ""
+
+#: blocks/helper-application/render.php:60
+msgid "Your applications"
+msgstr "Suas candidaturas"
+
+#: blocks/helper-application/render.php:61
+msgid "They stay here as you sent them, for you to read whenever you want."
+msgstr "Elas ficam aqui do jeito que você enviou, para você ler quando quiser."
+
+#. translators: 1: date the application was sent, 2: its situation.
+#: blocks/helper-application/render.php:67
+#, php-format
+msgid "Sent on %1$s · %2$s"
+msgstr "Enviada em %1$s · %2$s"
+
+#. translators: 1: date and time, 2: who decided.
+#: src/Helpers/ApplicationForm.php:150
+#, php-format
+msgid "Not approved for now on %1$s by %2$s"
+msgstr "Não aprovada por agora em %1$s por %2$s"
+
+#. translators: 1: date and time, 2: who decided.
+#: src/Helpers/ApplicationForm.php:152
+#, php-format
+msgid "Helper role taken away on %1$s by %2$s"
+msgstr "Papel de Ajudador retirado em %1$s por %2$s"
+
+#. translators: 1: date and time, 2: who decided.
+#: src/Helpers/ApplicationForm.php:154
+#, php-format
+msgid "Approved on %1$s by %2$s"
+msgstr "Aprovada em %1$s por %2$s"

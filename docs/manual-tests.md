@@ -69,6 +69,24 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - Marque a caixa e exclua: a conta some e você não consegue mais entrar com ela.
   - No Painel, o Pedido dessa conta aparece como "Encerrado".
 
+## B2. Candidatura a Ajudador
+
+- [ ] **Minha conta**: com um Amigo comum, a seção "Ajudar outros Amigos" tem o link "Quero ajudar".
+- [ ] **Formulário incompleto**: em "Quero ajudar", envie sem responder nada.
+  - Esperado: cada campo obrigatório mostra o que falta (motivação, assuntos, tempo, exemplo, cuidado de si, combinados), e o que foi escrito continua lá.
+- [ ] **Enviar**: preencha tudo, com um telefone no texto da motivação, e envie.
+  - Esperado: "Sua candidatura chegou". No Mailpit, o Administrador recebe "EuTeAjudo: nova candidatura a Ajudador" só com o link.
+  - Voltar a "Quero ajudar" mostra que a candidatura está sendo lida e, embaixo, "Suas candidaturas", com as respostas só para leitura.
+- [ ] **Painel**: em Usuários > Candidaturas a Ajudador, a candidatura aparece como "Aguardando decisão". Abra: as respostas aparecem, com o telefone trocado por "[removido para proteger você]", e ao lado estão o Apelido, a data da conta e os botões.
+- [ ] **Agora não**: com outro Amigo, envie uma candidatura e responda "Agora não".
+  - Esperado: o e-mail "EuTeAjudo: sobre sua candidatura", e "Quero ajudar" diz a data a partir da qual pode tentar de novo.
+- [ ] **Aprovar**: na primeira candidatura, escreva uma observação e clique em "Aprovar".
+  - Esperado: o e-mail "EuTeAjudo: agora você é Ajudador". Em Minha conta: "Você é Ajudador". Em Usuários, o papel é "Helper".
+  - O Ajudador continua conseguindo escrever Pedidos e não entra no painel.
+- [ ] **Quem decidiu**: na candidatura aprovada, o painel mostra "Aprovada em ... por" com o nome e o Apelido do Administrador. Em "Quero ajudar", o Ajudador vê a mesma linha só com o Apelido.
+- [ ] **Tirar o papel**: na candidatura aprovada, clique em "Tirar o papel de Ajudador". A conta volta a ser Amigo, sem e-mail. A candidatura mostra as duas linhas: a aprovação e a retirada.
+- [ ] **Só leitura**: na lista de candidaturas não há "Lixeira" nem ações em massa. Exclua a conta do Amigo recusado em Minha conta: a candidatura continua no painel, com o aviso de que a conta foi excluída.
+
 ## C. Pedido do Amigo
 
 - [ ] **Escrever**: com um Amigo, vá em Escrever. Use o título "Teste de pedido" e um texto com um telefone, como "me liga 11912345678", e um e-mail.

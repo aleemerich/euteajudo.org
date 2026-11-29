@@ -21,6 +21,16 @@ Amigo que completou o perfil de ajudador e aceitou o termo de responsabilidade, 
 _Evitar_: voluntário, amigo que ajuda, helper
 _Código_: `helper` · papel `eta_helper`
 
+**Candidatura**:
+Formulário "Quero ajudar" que um Amigo envia para virar Ajudador: motivação, experiência, assuntos, tempo, resposta a um exemplo, cuidado de si e combinados. O Administrador aprova ou responde "Agora não". Ninguém edita nem apaga uma Candidatura; a pessoa e o Administrador podem lê-la a qualquer momento ([ADR 0011](docs/adr/0011-human-helpers.md)).
+_Evitar_: inscrição, cadastro de voluntário
+_Código_: `helper_application` · CPT `eta_helper_app`
+
+**Combinados**:
+Termo de responsabilidade do Ajudador, aceito item por item na Candidatura.
+_Evitar_: regras, contrato
+_Código_: `agreements`
+
 **Agente**:
 Sistema externo à plataforma (uma IA própria ou de terceiros) autorizado a ler Pedidos e publicar Respostas. Aparece aos Amigos com um Apelido diferente em cada Pedido.
 _Evitar_: bot, robô, IA de apoio, serviço de IA

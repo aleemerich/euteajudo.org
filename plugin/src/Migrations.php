@@ -88,6 +88,11 @@ final class Migrations {
 				Accounts\Roles::install(); // Adds the privacy Agent role.
 				self::agent_capabilities();
 			},
+			'0.16.0' => static function (): void {
+				Accounts\Roles::install(); // Adds the Helper role.
+				self::agent_capabilities();
+				Accounts\Pages::install(); // Adds "Quero ajudar".
+			},
 		);
 	}
 
@@ -97,6 +102,7 @@ final class Migrations {
 	public static function agent_capabilities(): void {
 		get_role( Accounts\Roles::AGENT )?->add_cap( Agents\AgentWork::CAP );
 		get_role( Accounts\Roles::PRIVACY_AGENT )?->add_cap( HelpRequests\PrivacyChecks::CAP );
+		get_role( Accounts\Roles::HELPER )?->add_cap( Helpers\Helpers::CAP );
 		$admin = get_role( 'administrator' );
 		if ( null !== $admin ) {
 			foreach ( SupportServices\SupportServiceType::ADMIN_CAPS as $cap ) {

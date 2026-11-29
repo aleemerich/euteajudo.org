@@ -99,12 +99,18 @@ final class FormState {
 	 */
 	public static function errors_for( string $field ): array {
 		$map = array(
-			'age'      => array( 'age_required' ),
-			'consent'  => array( 'consent_required' ),
-			'email'    => array( 'email_invalid' ),
-			'password' => array( 'password_short', 'credentials' ),
-			'title'    => array( 'title_required' ),
-			'body'     => array( 'body_required' ),
+			'age'        => array( 'age_required' ),
+			'consent'    => array( 'consent_required' ),
+			'email'      => array( 'email_invalid' ),
+			'password'   => array( 'password_short', 'credentials' ),
+			'title'      => array( 'title_required' ),
+			'body'       => array( 'body_required' ),
+			'motivation' => array( 'motivation_required' ),
+			'categories' => array( 'categories_required' ),
+			'hours'      => array( 'hours_required' ),
+			'example'    => array( 'example_required' ),
+			'self_care'  => array( 'self_care_required' ),
+			'agreements' => array( 'agreements_required' ),
 		);
 		return array_values( array_intersect( self::current()['errors'], $map[ $field ] ?? array() ) );
 	}
