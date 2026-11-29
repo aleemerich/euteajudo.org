@@ -182,19 +182,22 @@ $euteajudo_viewer  = get_current_user_id();
 			<button class="eta-button wp-element-button" type="submit"><?php esc_html_e( 'Send reply', 'euteajudo' ); ?></button>
 		</form>
 		<?php if ( $euteajudo_is_author ) : ?>
-			<details class="eta-close">
-				<summary><?php esc_html_e( 'Close request', 'euteajudo' ); ?></summary>
-				<?php echo FormView::open( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
-					<input type="hidden" name="code" value="<?php echo esc_attr( $euteajudo_request->post_name ); ?>">
-					<fieldset class="eta-before">
-						<legend><?php esc_html_e( 'If you want, tell us why you are closing', 'euteajudo' ); ?></legend>
-						<label class="eta-choice"><input type="radio" name="reason" value="better"> <?php esc_html_e( 'I feel better', 'euteajudo' ); ?></label>
-						<label class="eta-choice"><input type="radio" name="reason" value="no_more"> <?php esc_html_e( 'I would rather stop here', 'euteajudo' ); ?></label>
-						<label class="eta-choice"><input type="radio" name="reason" value="unspecified" checked> <?php esc_html_e( 'I prefer not to say', 'euteajudo' ); ?></label>
-					</fieldset>
-					<button class="eta-button eta-button-quiet wp-element-button" type="submit"><?php esc_html_e( 'Close request', 'euteajudo' ); ?></button>
-				</form>
-			</details>
+			<div class="eta-close-area">
+				<p class="eta-note"><?php esc_html_e( 'If you already said what you needed, you can close this request. You can reopen it whenever you want.', 'euteajudo' ); ?></p>
+				<details class="eta-close">
+					<summary><?php esc_html_e( 'Close request', 'euteajudo' ); ?></summary>
+					<?php echo FormView::open( 'close' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
+						<input type="hidden" name="code" value="<?php echo esc_attr( $euteajudo_request->post_name ); ?>">
+						<fieldset class="eta-before">
+							<legend><?php esc_html_e( 'If you want, tell us why you are closing', 'euteajudo' ); ?></legend>
+							<label class="eta-choice"><input type="radio" name="reason" value="better"> <?php esc_html_e( 'I feel better', 'euteajudo' ); ?></label>
+							<label class="eta-choice"><input type="radio" name="reason" value="no_more"> <?php esc_html_e( 'I would rather stop here', 'euteajudo' ); ?></label>
+							<label class="eta-choice"><input type="radio" name="reason" value="unspecified" checked> <?php esc_html_e( 'I prefer not to say', 'euteajudo' ); ?></label>
+						</fieldset>
+						<button class="eta-button eta-button-quiet wp-element-button" type="submit"><?php esc_html_e( 'Close request', 'euteajudo' ); ?></button>
+					</form>
+				</details>
+			</div>
 		<?php endif; ?>
 	<?php endif; ?>
 	<?php echo View::disclosure(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
