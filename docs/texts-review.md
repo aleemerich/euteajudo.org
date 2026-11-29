@@ -106,7 +106,7 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 
 | Texto no site | Original (inglês) | Onde |
 |---|---|---|
-| Título | Title | `plugin/blocks/write/render.php:30` |
+| Título | Title | `plugin/blocks/my-requests/render.php:98` |
 | para você encontrar depois | so you can find it later | `plugin/blocks/write/render.php:30` |
 | O que está acontecendo? | What is happening? | `plugin/blocks/write/render.php:33` |
 | Enviar pedido | Send request | `plugin/blocks/write/render.php:45` |
@@ -124,28 +124,38 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 | Esperando resposta | Awaiting reply | `plugin/src/HelpRequests/HelpRequestType.php:96` |
 | Em conversa | In conversation | `plugin/src/HelpRequests/HelpRequestType.php:101` |
 | Encerrado | Closed | `plugin/src/HelpRequests/HelpRequestType.php:106` |
-| Novo pedido | New request | `plugin/blocks/my-requests/render.php:40` |
-| Nada por aqui ainda. Quando quiser escrever, é só começar. | Nothing here yet. When you want to write, just start. | `plugin/blocks/my-requests/render.php:42` |
-| Resposta nova | New reply | `plugin/blocks/my-requests/render.php:51` |
-| Você escreveu em %s | Written on %s | `plugin/blocks/my-requests/render.php:71` |
-| Você | You | `plugin/blocks/my-requests/render.php:87` |
-| Isso me ajudou | This helped me | `plugin/blocks/my-requests/render.php:96` |
-| Este pedido está encerrado. Você pode reabrir quando quiser continuar a conversa. | This request is closed. You can reopen it whenever you want to keep talking. | `plugin/blocks/my-requests/render.php:104` |
-| Reabrir pedido | Reopen request | `plugin/blocks/my-requests/render.php:108` |
-| Responder | Reply | `plugin/blocks/my-requests/render.php:120` |
-| Escreva quando quiser | Write whenever you want | `plugin/blocks/my-requests/render.php:121` |
-| Enviar resposta | Send reply | `plugin/blocks/my-requests/render.php:122` |
-| Encerrar pedido | Close request | `plugin/blocks/my-requests/render.php:126` |
-| Estou melhor | I feel better | `plugin/blocks/my-requests/render.php:131` |
-| Prefiro não dizer | I prefer not to say | `plugin/blocks/my-requests/render.php:133` |
+| Novo pedido | New request | `plugin/blocks/my-requests/render.php:43` |
+| Nada por aqui ainda. Quando quiser escrever, é só começar. | Nothing here yet. When you want to write, just start. | `plugin/blocks/my-requests/render.php:45` |
+| Resposta nova | New reply | `plugin/blocks/my-requests/render.php:54` |
+| Você escreveu em %s | Written on %s | `plugin/blocks/my-requests/render.php:74` |
+| Você | You | `plugin/blocks/my-requests/render.php:116` |
+| Isso me ajudou | This helped me | `plugin/blocks/my-requests/render.php:155` |
+| Este pedido está encerrado. Você pode reabrir quando quiser continuar a conversa. | This request is closed. You can reopen it whenever you want to keep talking. | `plugin/blocks/my-requests/render.php:164` |
+| Reabrir pedido | Reopen request | `plugin/blocks/my-requests/render.php:168` |
+| Responder | Reply | `plugin/blocks/my-requests/render.php:180` |
+| Escreva quando quiser | Write whenever you want | `plugin/blocks/my-requests/render.php:181` |
+| Enviar resposta | Send reply | `plugin/blocks/my-requests/render.php:182` |
+| Encerrar pedido | Close request | `plugin/blocks/my-requests/render.php:188` |
+| Estou melhor | I feel better | `plugin/blocks/my-requests/render.php:193` |
+| Prefiro não dizer | I prefer not to say | `plugin/blocks/my-requests/render.php:195` |
 | j \d\e F | F j | `plugin/src/HelpRequests/View.php:40` |
 | j \d\e M, H\hi | M j, g:i a | `plugin/src/HelpRequests/View.php:50` |
-| Seu pedido chegou e vai ser lido com atenção. A resposta pode levar algumas horas; a gente avisa por e-mail. | Your request arrived and will be read with care. The reply may take a few hours; we let you know by email. | `plugin/blocks/my-requests/render.php:78` |
-| Sua mensagem chegou. A resposta pode levar algumas horas; a gente avisa por e-mail. | Your message arrived. The reply may take a few hours; we let you know by email. | `plugin/blocks/my-requests/render.php:115` |
-| Se quiser, conte por que está encerrando | If you want, tell us why you are closing | `plugin/blocks/my-requests/render.php:130` |
-| Prefiro parar por aqui | I would rather stop here | `plugin/blocks/my-requests/render.php:132` |
-| [removido para proteger você] | [removed to protect you] | `plugin/src/HelpRequests/HelpRequests.php:191` |
-| As respostas daqui são escritas por uma inteligência artificial feita para acolher, com atenção e com regras de respeito. Se estiver muito difícil agora, ligue 188 (CVV), a qualquer hora. | The replies here are written by an artificial intelligence made to welcome people, with care and rules of respect. If things are very hard right now, call 188 (CVV), at any time. | `plugin/src/HelpRequests/View.php:66` |
+| Salvar alterações | Save changes | `plugin/blocks/my-requests/render.php:102` |
+| Editar | Edit | `plugin/blocks/my-requests/render.php:95` |
+| Seu pedido chegou e vai ser lido com atenção. A resposta pode levar algumas horas; a gente avisa por e-mail. | Your request arrived and will be read with care. The reply may take a few hours; we let you know by email. | `plugin/blocks/my-requests/render.php:81` |
+| Sua mensagem chegou. A resposta pode levar algumas horas; a gente avisa por e-mail. | Your message arrived. The reply may take a few hours; we let you know by email. | `plugin/blocks/my-requests/render.php:175` |
+| Se quiser, conte por que está encerrando | If you want, tell us why you are closing | `plugin/blocks/my-requests/render.php:192` |
+| Prefiro parar por aqui | I would rather stop here | `plugin/blocks/my-requests/render.php:194` |
+| [removido para proteger você] | [removed to protect you] | `plugin/src/HelpRequests/HelpRequests.php:192` |
+| As respostas daqui são escritas por uma inteligência artificial feita para acolher, com atenção e com regras de respeito. Se estiver muito difícil agora, ligue 188 (CVV), a qualquer hora. | The replies here are written by an artificial intelligence made to welcome people, with care and rules of respect. If things are very hard right now, call 188 (CVV), at any time. | `plugin/src/HelpRequests/View.php:111` |
+| Texto | Text | `plugin/blocks/my-requests/render.php:100` |
+| Apagar | Delete | `plugin/blocks/my-requests/render.php:140` |
+| Apagar esta mensagem? Na conversa vai aparecer que ela foi apagada. | Delete this message? The conversation will show that it was deleted. | `plugin/blocks/my-requests/render.php:144` |
+| Apagar mensagem | Delete message | `plugin/blocks/my-requests/render.php:145` |
+| d/m/Y H:i | m/d/Y H:i | `plugin/src/HelpRequests/View.php:60` |
+| Editada em %s | Edited on %s | `plugin/src/HelpRequests/View.php:73` |
+| Mensagem apagada em %s | Message deleted on %s | `plugin/src/HelpRequests/View.php:83` |
+| Se você já disse o que precisava, pode encerrar este pedido. Dá para reabrir quando quiser. | If you already said what you needed, you can close this request. You can reopen it whenever you want. | `plugin/blocks/my-requests/render.php:186` |
 
 ## Mensagens de erro e de aviso (todas as telas)
 
@@ -166,14 +176,16 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 | Falta um título. Pode ser qualquer palavra que ajude você a encontrar este pedido depois. | Give your request a title, so you can find it later. | `plugin/src/Accounts/Forms/Messages.php:43` |
 | O texto está vazio. Escreva algumas linhas para enviar o pedido. | The text is empty. Write a few lines to send your request. | `plugin/src/Accounts/Forms/Messages.php:44` |
 | A resposta está vazia. Escreva algo para enviar. | The reply is empty. Write something to send it. | `plugin/src/Accounts/Forms/Messages.php:45` |
-| Este pedido está encerrado. Reabra para continuar a conversa. | This request is closed. Reopen it to keep talking. | `plugin/src/Accounts/Forms/Messages.php:46` |
+| Este pedido está encerrado. Reabra para continuar a conversa. | This request is closed. Reopen it to keep talking. | `plugin/src/Accounts/Forms/Messages.php:48` |
 | Conte para a gente se você tem 18 anos ou mais. | Tell us whether you are 18 or older. | `plugin/src/Accounts/Forms/Messages.php:26` |
 | Marque a caixa de concordância em "Antes de começar". | Check the agreement box to continue. | `plugin/src/Accounts/Forms/Messages.php:27` |
 | Foram muitas tentativas seguidas. Para proteger sua conta, espere 15 minutos e tente de novo, ou crie uma senha nova em "Esqueci minha senha". | Many attempts in a row. Wait 15 minutes and try again, or create a new password with "Forgot password". | `plugin/src/Accounts/Forms/Messages.php:28` |
 | A senha precisa de pelo menos %d caracteres. | The password needs at least %d characters. | `plugin/src/Accounts/Forms/Messages.php:31` |
 | Alguma coisa não funcionou do nosso lado. Tente de novo em alguns minutos. | Something did not work on our side. Try again in a few minutes. | `plugin/src/Accounts/Forms/Messages.php:40` |
-| Isso não pode ser feito por aqui. Seus pedidos estão em Meus pedidos. | This cannot be done here. Your requests are in My requests. | `plugin/src/Accounts/Forms/Messages.php:47` |
-| Não encontramos este pedido. Seus pedidos estão em Meus pedidos. | We could not find this request. Your requests are in My requests. | `plugin/src/Accounts/Forms/Messages.php:48` |
+| Isso não pode ser feito por aqui. Seus pedidos estão em Meus pedidos. | This cannot be done here. Your requests are in My requests. | `plugin/src/Accounts/Forms/Messages.php:49` |
+| Não encontramos este pedido. Seus pedidos estão em Meus pedidos. | We could not find this request. Your requests are in My requests. | `plugin/src/Accounts/Forms/Messages.php:50` |
+| O texto ficou vazio. Escreva alguma coisa ou apague a mensagem. | The text is empty. Write something, or delete the message. | `plugin/src/Accounts/Forms/Messages.php:46` |
+| Alguém já respondeu depois desta mensagem, então ela fica como está. Você pode continuar a conversa logo abaixo. | Someone already replied after this message, so it stays as it is. You can keep talking below. | `plugin/src/Accounts/Forms/Messages.php:47` |
 
 ## Partes comuns dos formulários e login com Google
 
@@ -198,8 +210,8 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 | Alguém tentou criar uma conta no EuTeAjudo.org com este e-mail, mas ele já tem uma conta aqui.<br><br>Se foi você, é só entrar:<br>%1$s<br><br>Esqueceu a senha? Crie uma nova aqui:<br>%2$s<br><br>Se não foi você, pode ignorar esta mensagem. Nada foi alterado. | Someone tried to create an account at EuTeAjudo.org with this email, which already has one.<br><br>If it was you, sign in here:<br>%1$s<br><br>Forgot your password? Create a new one here:<br>%2$s<br><br>If it was not you, you can ignore this message. Nothing was changed. | `plugin/src/Accounts/Forms/Notices.php:30` |
 | EuTeAjudo: crie uma senha nova | EuTeAjudo: create a new password | `plugin/src/Accounts/Forms/Notices.php:46` |
 | Para criar uma senha nova no EuTeAjudo.org, abra o link abaixo:<br><br>%s<br><br>Se você não pediu isso, pode ignorar esta mensagem. Sua senha continua a mesma. | To create a new password at EuTeAjudo.org, open the link below:<br><br>%s<br><br>If you did not ask for this, you can ignore this message. Your password stays the same. | `plugin/src/Accounts/Forms/Notices.php:49` |
-| EuTeAjudo: uma Resposta do Agente falhou na verificação | EuTeAjudo: an Agent reply failed verification | `plugin/src/Agents/AgentWork.php:392` |
-| O Agente não conseguiu escrever uma Resposta que passasse na verificação. Ele tenta de novo mais tarde, com esperas cada vez maiores.<br><br>Abrir o Pedido: %s | The Agent could not write a reply that passed verification. It will try again later, with longer waits.<br><br>Open the request: %s | `plugin/src/Agents/AgentWork.php:395` |
+| EuTeAjudo: uma Resposta do Agente falhou na verificação | EuTeAjudo: an Agent reply failed verification | `plugin/src/Agents/AgentWork.php:408` |
+| O Agente não conseguiu escrever uma Resposta que passasse na verificação. Ele tenta de novo mais tarde, com esperas cada vez maiores.<br><br>Abrir o Pedido: %s | The Agent could not write a reply that passed verification. It will try again later, with longer waits.<br><br>Open the request: %s | `plugin/src/Agents/AgentWork.php:411` |
 | EuTeAjudo: você tem uma nova mensagem | EuTeAjudo: you have a new message | `plugin/src/HelpRequests/Notifications.php:42` |
 | Oi, %1$s.<br><br>Chegou uma resposta em um dos seus pedidos. Ela fica guardada lá para quando você quiser ler:<br>%2$s<br><br>EuTeAjudo.org | Hi, %1$s.<br><br>There is a new reply in one of your requests. To read it, sign in:<br>%2$s<br><br>EuTeAjudo.org | `plugin/src/HelpRequests/Notifications.php:44` |
 | EuTeAjudo: um pedido seu foi encerrado | EuTeAjudo: one of your requests was closed | `plugin/src/HelpRequests/Notifications.php:56` |
@@ -296,24 +308,24 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 | Escrito em | Written on | `plugin/src/Admin/HelpRequestsAdmin.php:258` |
 | Falhas na verificação | Failed verifications | `plugin/src/Admin/HelpRequestsAdmin.php:259` |
 | Encerrado por | Closed by | `plugin/src/Admin/HelpRequestsAdmin.php:263` |
-| Editado por %1$s em %2$s | Edited by %1$s on %2$s | `plugin/src/Admin/HelpRequestsAdmin.php:273` |
-| Texto original | Original text | `plugin/src/Admin/HelpRequestsAdmin.php:277` |
-| O status muda com a conversa. Salvar mantém o status e registra a edição. | The status changes with the conversation. Saving keeps the status and records the edit. | `plugin/src/Admin/HelpRequestsAdmin.php:279` |
-| Salvar alterações | Save changes | `plugin/src/Admin/HelpRequestsAdmin.php:280` |
-| autor | author | `plugin/src/Admin/HelpRequestsAdmin.php:292` |
-| marcada como "isso me ajudou" | marked "this helped me" | `plugin/src/Admin/HelpRequestsAdmin.php:296` |
-| Editar | Edit | `plugin/src/Admin/HelpRequestsAdmin.php:298` |
-| Este Pedido está encerrado. Só o autor pode reabrir. | This request is closed. Only the author can reopen it. | `plugin/src/Admin/HelpRequestsAdmin.php:307` |
-| Responder como | Reply as | `plugin/src/Admin/HelpRequestsAdmin.php:314` |
-| Responder como %s (você) | Reply as %s (you) | `plugin/src/Admin/HelpRequestsAdmin.php:316` |
-| Responder como %s (Apelido do Agente neste Pedido) | Reply as %s (Agent alias in this request) | `plugin/src/Admin/HelpRequestsAdmin.php:318` |
-| Resposta enviada. | Reply sent. | `plugin/src/Admin/HelpRequestsAdmin.php:379` |
-| A Resposta não foi enviada. Confira se ela não está vazia e se o Pedido está aberto. | The reply was not sent. Check that it is not empty and that the request is open. | `plugin/src/Admin/HelpRequestsAdmin.php:379` |
+| O status muda com a conversa. Salvar mantém o status e registra a edição. | The status changes with the conversation. Saving keeps the status and records the edit. | `plugin/src/Admin/HelpRequestsAdmin.php:271` |
+| autor | author | `plugin/src/Admin/HelpRequestsAdmin.php:284` |
+| marcada como "isso me ajudou" | marked "this helped me" | `plugin/src/Admin/HelpRequestsAdmin.php:288` |
+| Este Pedido está encerrado. Só o autor pode reabrir. | This request is closed. Only the author can reopen it. | `plugin/src/Admin/HelpRequestsAdmin.php:303` |
+| Responder como | Reply as | `plugin/src/Admin/HelpRequestsAdmin.php:310` |
+| Responder como %s (você) | Reply as %s (you) | `plugin/src/Admin/HelpRequestsAdmin.php:312` |
+| Responder como %s (Apelido do Agente neste Pedido) | Reply as %s (Agent alias in this request) | `plugin/src/Admin/HelpRequestsAdmin.php:314` |
+| Resposta enviada. | Reply sent. | `plugin/src/Admin/HelpRequestsAdmin.php:375` |
+| A Resposta não foi enviada. Confira se ela não está vazia e se o Pedido está aberto. | The reply was not sent. Check that it is not empty and that the request is open. | `plugin/src/Admin/HelpRequestsAdmin.php:375` |
 | Todos os Pedidos | All help requests | `plugin/src/HelpRequests/HelpRequestType.php:65` |
 | Buscar Pedidos | Search help requests | `plugin/src/HelpRequests/HelpRequestType.php:66` |
 | Nenhum Pedido encontrado. | No help requests found. | `plugin/src/HelpRequests/HelpRequestType.php:67` |
 | Nenhum Pedido na lixeira. | No help requests found in Trash. | `plugin/src/HelpRequests/HelpRequestType.php:68` |
-| Pedido salvo. | Help request saved. | `plugin/src/Admin/HelpRequestsAdmin.php:361` |
+| Pedido salvo. | Help request saved. | `plugin/src/Admin/HelpRequestsAdmin.php:357` |
+| Apagada por %1$s em %2$s. O texto está no histórico abaixo. | Deleted by %1$s on %2$s. The text is in the history below. | `plugin/src/Admin/HelpRequestsAdmin.php:295` |
+| Apagada por %1$s em %2$s | Deleted by %1$s on %2$s | `plugin/src/Admin/HelpRequestsAdmin.php:396` |
+| Substituída por %1$s em %2$s | Replaced by %1$s on %2$s | `plugin/src/Admin/HelpRequestsAdmin.php:398` |
+| Histórico: %d versão anterior / Histórico: %d versões anteriores | History: %d earlier version | `plugin/src/Admin/HelpRequestsAdmin.php:403` |
 
 ## Outros
 
@@ -321,6 +333,10 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 |---|---|---|
 | EuTeAjudo: sua conta foi excluída | EuTeAjudo: your account was deleted | `plugin/src/Accounts/AccountDeletion.php:65` |
 | Oi.<br><br>Sua conta no EuTeAjudo.org foi excluída, como você pediu.<br><br>EuTeAjudo.org | Hi.<br><br>Your account at EuTeAjudo.org was deleted, as you asked.<br><br>EuTeAjudo.org | `plugin/src/Accounts/AccountDeletion.php:66` |
+| Sites permitidos | Allowed sites | `plugin/src/HelpRequests/AllowedSites.php:111` |
+| Links em pedidos e respostas são tirados para proteger as pessoas, menos os links para estes sites e para os sites dos serviços de apoio. Subdomínios entram junto: "gov.br" também permite "www.gov.br/saude". | Links in requests and replies are removed to protect people, except links to these sites and to the sites of the support services. Subdomains are included: "gov.br" also allows "www.gov.br/saude". | `plugin/src/HelpRequests/AllowedSites.php:142` |
+| Um site por linha | One site per line | `plugin/src/HelpRequests/AllowedSites.php:145` |
+| Também permitidos, pelos serviços de apoio: %s | Also allowed, from the support services: %s | `plugin/src/HelpRequests/AllowedSites.php:150` |
 | **(sem tradução)** | EuTeAjudo | `theme/functions.php:85` |
 | Link | Link | `theme/functions.php:90` |
 | Início | Home | `theme/functions.php:127` |
@@ -333,20 +349,20 @@ As páginas Sobre, Termos de uso e Política de privacidade não estão aqui: s�
 | Se estiver difícil agora, ligue 188 (CVV). É de graça, a qualquer hora. | If things are hard right now, call 188 (CVV). It is free, at any time. | `theme/patterns/footer.php:27` |
 | Início | Home | `theme/patterns/home.php` |
 | Conteúdo da página Início: boas-vindas, a janela acesa, como funciona e ajuda agora. O tema cria a página Início a partir dele uma vez; depois, a página é editada em Páginas. | Content of the Home page: welcome, the lit window, how it works and help right now. The theme creates the Home page from it once; after that, the page is edited in Pages. | `theme/patterns/home.php` |
-| Tem uma luz acesa aqui. | There is a light on here. | `theme/patterns/home.php:16` |
-| Pode escrever a qualquer hora, do seu jeito, sem dizer quem você é. O que você escrever é lido com atenção. | Write at any time, your way, without saying who you are. What you write is read with care. | `theme/patterns/home.php:20` |
-| Começar a escrever | Start writing | `theme/patterns/home.php:25` |
-| Já tenho conta | I already have an account | `theme/patterns/home.php:29` |
 | Como funciona | How it works | `theme/patterns/home.php:38` |
 | Crie uma conta só com e-mail. | Create an account with just an email. | `theme/patterns/home.php:44` |
 | Você não precisa dizer seu nome. Aqui chamamos você de Amigo, com um número que é só seu, como Amigo 48213. | You do not need to give your name. Here we call you Friend, with a number that is only yours, like Friend 48213. | `theme/patterns/home.php:48` |
 | Conte o que está acontecendo. | Tell what is happening. | `theme/patterns/home.php:54` |
 | Do seu jeito, no seu tempo. Não precisa organizar nada. | Your way, in your time. Nothing needs to be organised. | `theme/patterns/home.php:58` |
 | Receba uma resposta escrita com cuidado. | Get a reply written with care. | `theme/patterns/home.php:64` |
-| As respostas são escritas por uma inteligência artificial feita para acolher: ela lê com atenção, não julga e segue regras de respeito. Quando chegar uma resposta, a gente avisa por e-mail, sem mostrar o que você escreveu. | Replies are written by an artificial intelligence made to welcome people: it reads with care, does not judge and follows rules of respect. When a reply arrives, we let you know by email, without showing what you wrote. | `theme/patterns/home.php:68` |
 | Mais sobre como funciona | More about how it works | `theme/patterns/home.php:74` |
-| Se estiver muito difícil agora | If things are very hard right now | `theme/patterns/home.php:80` |
 | O CVV conversa com você de graça, a qualquer hora, pelo telefone 188 ou pelo chat em cvv.org.br. | CVV talks with you for free, at any time, by phone at 188 or by chat at cvv.org.br. | `theme/patterns/home.php:84` |
 | Ligar para o 188 | Call 188 | `theme/patterns/home.php:89` |
 | Janela acesa | Lit window | `theme/patterns/lit-window.php` |
 | Ilustração da identidade: uma fachada com uma janela acesa no celular e uma rua à noite de ponta a ponta em telas largas. A janela acende uma vez, a única animação automática do site. | The identity's illustration: a facade with one lit window on phones, a night street across the page on wide screens. The lit window turns on once, the only automatic animation of the site. | `theme/patterns/lit-window.php` |
+| Uma luz pra você. | A light for you. | `theme/patterns/home.php:16` |
+| Está difícil? Em um momento delicado? Está se sentindo fragilizado e quer alguém para te ajudar? Esse é seu cantinho criado especialmente pra te ouvir. | Is it hard right now? Going through a delicate moment? Feeling fragile and want someone to help you? This is your little corner, made especially to listen to you. | `theme/patterns/home.php:20` |
+| Quero começar | I want to start | `theme/patterns/home.php:25` |
+| Já sou um amigo | I am already a Friend | `theme/patterns/home.php:29` |
+| Aqui praticamos a escuta ativa e seguimos regras de respeito cuidadosamente pensadas para você. | Here we practise active listening and follow rules of respect carefully designed for you. | `theme/patterns/home.php:68` |
+| Se não der para esperar uma resposta... | If you cannot wait for a reply... | `theme/patterns/home.php:80` |

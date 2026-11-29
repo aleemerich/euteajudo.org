@@ -11,7 +11,7 @@ namespace EuTeAjudo\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 
 /**
  * Loads the Night/Day color scheme variables and the component styles.
