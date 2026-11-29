@@ -97,6 +97,9 @@
 	padding: var(--wp--preset--spacing--40);
 	border-radius: var(--wp--preset--border-radius--card);
 }
+.eta-msg > :first-child {
+	margin-top: 0;
+}
 .eta-msg p:last-child {
 	margin-bottom: 0;
 }
@@ -117,6 +120,42 @@
 }
 .eta-who {
 	font-weight: 700;
+	color: var(--wp--preset--color--text);
+}
+.eta-msg-note {
+	margin: var(--wp--preset--spacing--30) 0 0;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--text-muted);
+}
+.eta-msg-deleted .eta-msg-note {
+	margin-top: 0;
+	font-style: italic;
+}
+/* Edit and delete: quiet links that open a small form under the text. */
+.eta-msg-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--wp--preset--spacing--40);
+	margin-top: var(--wp--preset--spacing--20);
+}
+.eta-msg-change summary {
+	cursor: pointer;
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--text-muted);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	list-style: none;
+}
+.eta-msg-change summary::-webkit-details-marker {
+	display: none;
+}
+.eta-msg-change[open] {
+	flex-basis: 100%;
+}
+.eta-msg-change[open] summary {
 	color: var(--wp--preset--color--text);
 }
 .eta-thanks {

@@ -12,6 +12,7 @@ namespace EuTeAjudo\Agents;
 use EuTeAjudo\Accounts\Aliases;
 use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
+use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\View;
 use EuTeAjudo\SupportServices\SupportServices;
@@ -206,12 +207,14 @@ final class AgentApi {
 		);
 		foreach ( View::replies( $post->ID ) as $reply ) {
 			$from       = (int) $reply->user_id === $author ? 'author' : 'helper';
+			$deleted    = MessageHistory::is_deleted( (int) $reply->comment_ID );
 			$messages[] = array(
 				'id'      => (int) $reply->comment_ID,
 				'from'    => $from,
 				'alias'   => $reply->comment_author,
-				'text'    => $reply->comment_content,
+				'text'    => $deleted ? '' : $reply->comment_content,
 				'date'    => mysql_to_rfc3339( $reply->comment_date_gmt ),
+				'deleted' => $deleted,
 				'thanked' => 'helper' === $from && Replies::is_thanked( (int) $reply->comment_ID ),
 			);
 		}

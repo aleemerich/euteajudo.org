@@ -162,6 +162,7 @@ final class HelpRequests {
 				'post_id'        => $request_id,
 				'type'           => HelpRequestType::REPLY,
 				'author__not_in' => array( (int) $post->post_author ),
+				'meta_query'     => MessageHistory::not_deleted_clause(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few replies per request.
 				'orderby'        => 'comment_date_gmt',
 				'order'          => 'DESC',
 				'number'         => 1,
@@ -221,18 +222,19 @@ final class HelpRequests {
 	}
 
 	/**
-	 * Most recent reply, or null.
+	 * Most recent reply that was not deleted, or null.
 	 *
 	 * @param int $request_id Request ID.
 	 */
-	private static function last_reply( int $request_id ): ?\WP_Comment {
+	public static function last_reply( int $request_id ): ?\WP_Comment {
 		$replies = get_comments(
 			array(
-				'post_id' => $request_id,
-				'type'    => HelpRequestType::REPLY,
-				'orderby' => array( 'comment_date_gmt', 'comment_ID' ),
-				'order'   => 'DESC',
-				'number'  => 1,
+				'post_id'    => $request_id,
+				'type'       => HelpRequestType::REPLY,
+				'meta_query' => MessageHistory::not_deleted_clause(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few replies per request.
+				'orderby'    => array( 'comment_date_gmt', 'comment_ID' ),
+				'order'      => 'DESC',
+				'number'     => 1,
 			)
 		);
 		return is_array( $replies ) && isset( $replies[0] ) && $replies[0] instanceof \WP_Comment ? $replies[0] : null;

@@ -48,7 +48,7 @@ final class Plugin {
 		Agents\AgentWork::register();
 		Agents\AgentApi::register();
 		Agents\AgentCli::register();
-		HelpRequests\EditAudit::register();
+		HelpRequests\MessageHistory::register();
 		HelpRequests\Notifications::register();
 		HelpRequests\Schedules::register();
 		Admin\HelpRequestsAdmin::register();

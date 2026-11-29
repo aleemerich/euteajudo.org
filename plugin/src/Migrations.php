@@ -78,6 +78,9 @@ final class Migrations {
 			'0.12.0' => static function (): void {
 				Site\ContentPages::install();
 			},
+			'0.13.0' => static function (): void {
+				HelpRequests\MessageHistory::import_legacy_audit();
+			},
 		);
 	}
 

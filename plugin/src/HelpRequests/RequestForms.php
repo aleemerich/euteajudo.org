@@ -13,7 +13,7 @@ use EuTeAjudo\Accounts\Forms\FormState;
 use EuTeAjudo\Accounts\Pages;
 
 /**
- * Write, reply, thank, close and reopen. Each returns where to send the browser.
+ * Write, reply, edit, delete, thank, close and reopen. Each returns where to send the browser.
  */
 final class RequestForms {
 
@@ -68,6 +68,56 @@ final class RequestForms {
 		return is_wp_error( $result )
 			? self::back( $post, array( 'eta_auth_error' => (string) $result->get_error_code() ) )
 			: self::back( $post, array( 'eta_step' => 'reply_sent' ) ) . '#latest';
+	}
+
+	/**
+	 * Edits the request title and text.
+	 *
+	 * @param array<string, string> $input Fields: code, title, body.
+	 */
+	public static function edit_request( array $input ): string {
+		$post = Conversations::visible_request( $input['code'] ?? '' );
+		if ( null === $post ) {
+			return self::not_found();
+		}
+		$result = MessageChanges::edit_request( $post->ID, get_current_user_id(), $input['title'] ?? '', $input['body'] ?? '' );
+		return is_wp_error( $result )
+			? self::back( $post, array( 'eta_auth_error' => (string) $result->get_error_code() ) )
+			: self::back( $post, array() ) . '#request-text';
+	}
+
+	/**
+	 * Edits a reply.
+	 *
+	 * @param array<string, string> $input Fields: code, reply, text.
+	 */
+	public static function edit_reply( array $input ): string {
+		$post = Conversations::visible_request( $input['code'] ?? '' );
+		if ( null === $post ) {
+			return self::not_found();
+		}
+		$reply  = (int) ( $input['reply'] ?? 0 );
+		$result = MessageChanges::edit_reply( $reply, get_current_user_id(), $input['text'] ?? '' );
+		return is_wp_error( $result )
+			? self::back( $post, array( 'eta_auth_error' => (string) $result->get_error_code() ) )
+			: self::back( $post, array() ) . '#reply-' . $reply;
+	}
+
+	/**
+	 * Deletes a reply.
+	 *
+	 * @param array<string, string> $input Fields: code, reply.
+	 */
+	public static function delete_reply( array $input ): string {
+		$post = Conversations::visible_request( $input['code'] ?? '' );
+		if ( null === $post ) {
+			return self::not_found();
+		}
+		$reply  = (int) ( $input['reply'] ?? 0 );
+		$result = MessageChanges::delete_reply( $reply, get_current_user_id() );
+		return is_wp_error( $result )
+			? self::back( $post, array( 'eta_auth_error' => (string) $result->get_error_code() ) )
+			: self::back( $post, array() ) . '#reply-' . $reply;
 	}
 
 	/**
