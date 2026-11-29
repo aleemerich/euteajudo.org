@@ -28,7 +28,7 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
 
 ## A. Início, identidade e páginas públicas
 
-- [ ] **Início sem login** (janela anônima): título "Tem uma luz acesa aqui.", a janela âmbar acende uma vez, o bloco "Como funciona" diz que as respostas são de uma inteligência artificial, e há a caixa "Se estiver muito difícil agora" com "Ligar para o 188".
+- [ ] **Início sem login** (janela anônima): título "Uma luz pra você.", a janela âmbar acende uma vez, há o bloco "Como funciona" e a caixa "Se não der para esperar uma resposta..." com "Ligar para o 188". O aviso de IA não fica no Início: aparece no cadastro e na conversa ([ADR 0002](adr/0002-ai-disclosure-in-the-interface.md)).
 - [ ] **Início no painel**: em Páginas, a página "Início" aparece como página inicial. Edite uma frase e salve.
   - Esperado: a mudança aparece no site; a rua e a janela acesa continuam lá.
 - [ ] **Imagem do tema**: em Aparência > Temas, o tema EuTeAjudo mostra a rua à noite com a janela acesa.
@@ -37,7 +37,7 @@ O **código** de um Pedido é a última parte do endereço da conversa: em `/meu
   - Esperado: o site segue o aparelho, e Noite é o padrão.
 - [ ] **Rodapé**: abra "Sobre", "Termos de uso" e "Política de privacidade".
   - Esperado: as três abrem e mostram campos `[preencher: ...]`.
-- [ ] **Botão "Começar a escrever"** sem login.
+- [ ] **Botão "Quero começar"** sem login.
   - Esperado: leva para Criar conta.
 
 ## B. Cadastro e conta

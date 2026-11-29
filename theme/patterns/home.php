@@ -13,20 +13,20 @@ $euteajudo_link = static fn ( string $path ): string => esc_url( home_url( $path
 ?>
 <!-- wp:group {"tagName":"section","className":"eta-hero"} -->
 <section class="wp-block-group eta-hero"><!-- wp:heading {"level":1,"className":"eta-display"} -->
-<h1 class="wp-block-heading eta-display"><?php echo esc_html__( 'There is a light on here.', 'euteajudo-theme' ); ?></h1>
+<h1 class="wp-block-heading eta-display"><?php echo esc_html__( 'A light for you.', 'euteajudo-theme' ); ?></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"eta-lede"} -->
-<p class="eta-lede"><?php echo esc_html__( 'Write at any time, your way, without saying who you are. What you write is read with care.', 'euteajudo-theme' ); ?></p>
+<p class="eta-lede"><?php echo esc_html__( 'Is it hard right now? Going through a delicate moment? Feeling fragile and want someone to help you? This is your little corner, made especially to listen to you.', 'euteajudo-theme' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons {"className":"eta-cta"} -->
 <div class="wp-block-buttons eta-cta"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo $euteajudo_link( '/criar-conta/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>"><?php echo esc_html__( 'Start writing', 'euteajudo-theme' ); ?></a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo $euteajudo_link( '/criar-conta/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>"><?php echo esc_html__( 'I want to start', 'euteajudo-theme' ); ?></a></div>
 <!-- /wp:button -->
 
 <!-- wp:button {"className":"is-style-link"} -->
-<div class="wp-block-button is-style-link"><a class="wp-block-button__link wp-element-button" href="<?php echo $euteajudo_link( '/entrar/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>"><?php echo esc_html__( 'I already have an account', 'euteajudo-theme' ); ?></a></div>
+<div class="wp-block-button is-style-link"><a class="wp-block-button__link wp-element-button" href="<?php echo $euteajudo_link( '/entrar/' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>"><?php echo esc_html__( 'I am already a Friend', 'euteajudo-theme' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></section>
 <!-- /wp:group -->
@@ -65,7 +65,7 @@ $euteajudo_link = static fn ( string $path ): string => esc_url( home_url( $path
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php echo esc_html__( 'Replies are written by an artificial intelligence made to welcome people: it reads with care, does not judge and follows rules of respect. When a reply arrives, we let you know by email, without showing what you wrote.', 'euteajudo-theme' ); ?></p>
+<p><?php echo esc_html__( 'Here we practise active listening and follow rules of respect carefully designed for you.', 'euteajudo-theme' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
@@ -77,7 +77,7 @@ $euteajudo_link = static fn ( string $path ): string => esc_url( home_url( $path
 
 <!-- wp:group {"tagName":"section","className":"eta-urgent"} -->
 <section class="wp-block-group eta-urgent"><!-- wp:heading -->
-<h2 class="wp-block-heading"><?php echo esc_html__( 'If things are very hard right now', 'euteajudo-theme' ); ?></h2>
+<h2 class="wp-block-heading"><?php echo esc_html__( 'If you cannot wait for a reply...', 'euteajudo-theme' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->

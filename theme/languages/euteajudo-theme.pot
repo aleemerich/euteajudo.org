@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: EuTeAjudo 0.2.0\n"
+"Project-Id-Version: EuTeAjudo 0.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T15:11:09-03:00\n"
+"POT-Creation-Date: 2026-11-29T15:06:27-03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: euteajudo-theme\n"
@@ -98,19 +98,19 @@ msgid "Content of the Home page: welcome, the lit window, how it works and help 
 msgstr ""
 
 #: patterns/home.php:16
-msgid "There is a light on here."
+msgid "A light for you."
 msgstr ""
 
 #: patterns/home.php:20
-msgid "Write at any time, your way, without saying who you are. What you write is read with care."
+msgid "Is it hard right now? Going through a delicate moment? Feeling fragile and want someone to help you? This is your little corner, made especially to listen to you."
 msgstr ""
 
 #: patterns/home.php:25
-msgid "Start writing"
+msgid "I want to start"
 msgstr ""
 
 #: patterns/home.php:29
-msgid "I already have an account"
+msgid "I am already a Friend"
 msgstr ""
 
 #: patterns/home.php:38
@@ -138,7 +138,7 @@ msgid "Get a reply written with care."
 msgstr ""
 
 #: patterns/home.php:68
-msgid "Replies are written by an artificial intelligence made to welcome people: it reads with care, does not judge and follows rules of respect. When a reply arrives, we let you know by email, without showing what you wrote."
+msgid "Here we practise active listening and follow rules of respect carefully designed for you."
 msgstr ""
 
 #: patterns/home.php:74
@@ -146,7 +146,7 @@ msgid "More about how it works"
 msgstr ""
 
 #: patterns/home.php:80
-msgid "If things are very hard right now"
+msgid "If you cannot wait for a reply..."
 msgstr ""
 
 #: patterns/home.php:84

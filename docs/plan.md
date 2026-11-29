@@ -18,9 +18,9 @@ E4 e E5 são do Agente e ficam detalhadas no repositório privado `euteajudo.org
 |---|---|---|
 | P1 | Ambiente local com as versões da hospedagem | Resolvida: DDEV com PHP 8.5, MySQL 5.7 e Apache ([ADR 0004](adr/0004-ddev-and-hosting-parity.md)). |
 | P2 | Separar o que é público do que é do Agente | Resolvida: dois repositórios; pipeline e riscos no repositório privado. |
-| P3 | Login com Google: plugin pronto ou código próprio | Avaliar um plugin maduro e compatível com PHP 8.5; aceitar só se for possível impedir a gravação de nome e foto. Senão, código próprio com a biblioteca oficial do Google. (E1) |
-| P4 | Serviço de e-mail transacional | Escolher pelo plano gratuito e pela entregabilidade (ex.: Brevo, Amazon SES). (E7) |
-| P5 | Abilities API (núcleo do WordPress) como alternativa à REST nativa pura para os Agentes | Avaliar no início de E3. Se não simplificar, seguir com a REST nativa. |
+| P3 | Login com Google: plugin pronto ou código próprio | Resolvida: código próprio (OAuth com PKCE), que grava só o e-mail e o identificador da conta Google, nunca nome nem foto. (E1) |
+| P4 | Serviço de e-mail transacional | Resolvida: o e-mail da própria hospedagem (HostGator), por SMTP configurado em constantes do `wp-config.php` ([deploy.md](deploy.md)). (E7) |
+| P5 | Abilities API (núcleo do WordPress) como alternativa à REST nativa pura para os Agentes | Resolvida: REST nativa no namespace `euteajudo/v1` ([ADR 0007](adr/0007-agent-api-namespace.md)). |
 
 ## E0. Fundação
 
@@ -185,7 +185,7 @@ Objetivo: abrir ao público.
 
 Já feito na plataforma:
 
-- Início público: uma Página "Início" criada pelo tema a partir do pattern `euteajudo/home` e editável em Páginas ([ADR 0008](adr/0008-plugin-behaviour-theme-presentation.md)). Rua à noite com uma janela acesa no desktop, fachada no celular, a única animação do site (respeita `prefers-reduced-motion`), como funciona, aviso de IA e CVV.
+- Início público: uma Página "Início" criada pelo tema a partir do pattern `euteajudo/home` e editável em Páginas ([ADR 0008](adr/0008-plugin-behaviour-theme-presentation.md)). Rua à noite com uma janela acesa no desktop, fachada no celular, a única animação do site (respeita `prefers-reduced-motion`), como funciona e CVV. O texto final do Início é do mantenedor (29/11/2026); o aviso de IA fica no cadastro e na conversa.
 - Páginas Sobre (`/sobre/`), Termos de uso (`/termos-de-uso/`) e Política de privacidade (`/privacidade/`), criadas pela migração 0.12.0 a partir de `plugin/content/pt_BR/` e editáveis no painel. A de privacidade vira a página de privacidade do WordPress. Os campos do mantenedor foram preenchidos em 22/11/2026 (responsável, contato@euteajudo.org, foro de São Paulo/SP, HostGator para hospedagem e e-mail, registros de acesso por 7 dias). Se alguém deixar `[preencher: ...]` numa dessas páginas, o painel mostra um aviso. Os textos ainda não passaram por revisão jurídica.
 - Consentimento do cadastro com links para os Termos e a Política.
 - Rodapé com os três links e o 188.
