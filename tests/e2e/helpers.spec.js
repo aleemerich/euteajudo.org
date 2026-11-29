@@ -75,11 +75,11 @@ test.describe( 'Helper applications', () => {
 			'Caminho e descanso.'
 		);
 		await admin.getByRole( 'button', { name: 'Aprovar' } ).click();
-		await expect( admin.locator( '.notice-success', {
+		await expect(
+			admin.locator( '.notice-success', {
 				hasText: 'Candidatura aprovada',
-			} ) ).toContainText(
-			'Candidatura aprovada'
-		);
+			} )
+		).toContainText( 'Candidatura aprovada' );
 		await adminContext.close();
 
 		await page.goto( '/minha-conta/' );
