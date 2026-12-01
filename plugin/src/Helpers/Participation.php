@@ -24,11 +24,13 @@ use EuTeAjudo\HelpRequests\PrivacyChecks;
  */
 final class Participation {
 
-	public const HELPER_META = '_eta_helper';
-	public const JOINED_META = '_eta_helpers_joined';
-	public const VIEWS_META  = '_eta_helper_views';
-	public const CLOSED_META = '_eta_closed_to_new';
-	public const SEEN_PREFIX = '_eta_helper_seen_';
+	public const HELPER_META     = '_eta_helper';
+	public const JOINED_META     = '_eta_helpers_joined';
+	public const VIEWS_META      = '_eta_helper_views';
+	public const CLOSED_META     = '_eta_closed_to_new';
+	public const SEEN_PREFIX     = '_eta_helper_seen_';
+	public const REMOVED_META    = '_eta_removed_helper';
+	public const REMOVED_AT_META = '_eta_helpers_removed';
 
 	private const CRITICAL        = 'critical';
 	private const VIEW_LOG_WINDOW = HOUR_IN_SECONDS;
@@ -82,6 +84,7 @@ final class Participation {
 	public static function can_preview( \WP_Post $request, int $user_id ): bool {
 		return HelperApplications::is_helper( $user_id )
 			&& (int) $request->post_author !== $user_id
+			&& ! self::is_removed( $request->ID, $user_id )
 			&& Type::CLOSED !== $request->post_status
 			&& self::on_board( $request );
 	}
@@ -166,6 +169,46 @@ final class Participation {
 		$joined = self::joined( $request_id );
 		unset( $joined[ $user_id ] );
 		update_post_meta( $request_id, self::JOINED_META, $joined );
+	}
+
+	/**
+	 * Removes a Helper from a request (Afastamento), silently: they stop following it, cannot
+	 * come back, and see it as closed, with only what was written before (glossary).
+	 *
+	 * @param int $request_id Request ID.
+	 * @param int $user_id    Helper.
+	 */
+	public static function remove( int $request_id, int $user_id ): void {
+		if ( self::is_removed( $request_id, $user_id ) ) {
+			return;
+		}
+		self::leave( $request_id, $user_id );
+		add_post_meta( $request_id, self::REMOVED_META, $user_id );
+		$removed             = get_post_meta( $request_id, self::REMOVED_AT_META, true );
+		$removed             = is_array( $removed ) ? $removed : array();
+		$removed[ $user_id ] = time();
+		update_post_meta( $request_id, self::REMOVED_AT_META, $removed );
+	}
+
+	/**
+	 * Whether a Helper was removed from a request.
+	 *
+	 * @param int $request_id Request ID.
+	 * @param int $user_id    Helper.
+	 */
+	public static function is_removed( int $request_id, int $user_id ): bool {
+		return $user_id > 0 && in_array( $user_id, array_map( 'intval', get_post_meta( $request_id, self::REMOVED_META, false ) ), true );
+	}
+
+	/**
+	 * When a Helper was removed (0 if not).
+	 *
+	 * @param int $request_id Request ID.
+	 * @param int $user_id    Helper.
+	 */
+	public static function removed_at( int $request_id, int $user_id ): int {
+		$removed = get_post_meta( $request_id, self::REMOVED_AT_META, true );
+		return is_array( $removed ) ? (int) ( $removed[ $user_id ] ?? 0 ) : 0;
 	}
 
 	/**
@@ -275,7 +318,7 @@ final class Participation {
 				'post_type'      => Type::POST_TYPE,
 				'post_status'    => AgentWork::OPEN_STATUSES,
 				'author__not_in' => array( $user_id ),
-				'post__not_in'   => self::joined_ids( $user_id ),
+				'post__not_in'   => array_merge( self::joined_ids( $user_id ), self::removed_ids( $user_id ) ),
 				'orderby'        => 'date',
 				'order'          => 'ASC',
 				'meta_query'     => $meta, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Indexed keys, paged.
@@ -302,8 +345,9 @@ final class Participation {
 	 * @return array{items: \WP_Post[], pages: int, total: int}
 	 */
 	public static function following( int $user_id, array $filters = array() ): array {
-		$ids = self::joined_ids( $user_id );
-		if ( array() === $ids ) {
+		$joined  = self::joined_ids( $user_id );
+		$removed = self::removed_ids( $user_id );
+		if ( array() === $joined && array() === $removed ) {
 			return array(
 				'items' => array(),
 				'pages' => 0,
@@ -311,21 +355,41 @@ final class Participation {
 			);
 		}
 		$situation = (string) ( $filters['situacao'] ?? '' );
-		$args      = array(
+		$open_only = in_array( $situation, array( 'abertas', 'nova' ), true );
+		$ids       = $open_only ? $joined : array_merge( $joined, $removed );
+		if ( array() === $ids ) {
+			return array(
+				'items' => array(),
+				'pages' => 0,
+				'total' => 0,
+			);
+		}
+		$args = array(
 			'post_type'   => Type::POST_TYPE,
-			'post_status' => match ( $situation ) {
-				'encerrado'       => array( Type::CLOSED ),
-				'abertas', 'nova' => AgentWork::OPEN_STATUSES,
-				default           => Type::STATUSES,
-			},
+			'post_status' => $open_only ? AgentWork::OPEN_STATUSES : Type::STATUSES,
 			'post__in'    => $ids,
 			'orderby'     => 'modified',
 			'order'       => 'DESC',
 		) + Lists::search( (string) ( $filters['busca'] ?? '' ), 'post_title' );
+		$page = (int) ( $filters['pagina'] ?? 1 );
 		if ( 'nova' === $situation ) {
-			return Lists::slice( array_filter( Lists::all( $args ), static fn ( \WP_Post $post ): bool => self::has_unseen( $post->ID, $user_id ) ), (int) ( $filters['pagina'] ?? 1 ) );
+			return Lists::slice( array_filter( Lists::all( $args ), static fn ( \WP_Post $post ): bool => self::has_unseen( $post->ID, $user_id ) ), $page );
 		}
-		return Lists::page( $args, (int) ( $filters['pagina'] ?? 1 ) );
+		if ( 'encerrado' === $situation ) {
+			// A request the Helper was removed from looks closed to them.
+			return Lists::slice( array_filter( Lists::all( $args ), static fn ( \WP_Post $post ): bool => self::looks_closed( $post, $user_id ) ), $page );
+		}
+		return Lists::page( $args, $page );
+	}
+
+	/**
+	 * Whether a request is closed for this Helper: really closed, or they were removed.
+	 *
+	 * @param \WP_Post $request Request.
+	 * @param int      $user_id Helper.
+	 */
+	public static function looks_closed( \WP_Post $request, int $user_id ): bool {
+		return Type::CLOSED === $request->post_status || self::is_removed( $request->ID, $user_id );
 	}
 
 	/**
@@ -356,9 +420,30 @@ final class Participation {
 	 * @return int[]
 	 */
 	public static function joined_ids( int $user_id ): array {
+		return self::ids_with( self::HELPER_META, $user_id );
+	}
+
+	/**
+	 * IDs of requests a Helper was removed from.
+	 *
+	 * @param int $user_id Helper.
+	 * @return int[]
+	 */
+	public static function removed_ids( int $user_id ): array {
+		return self::ids_with( self::REMOVED_META, $user_id );
+	}
+
+	/**
+	 * Requests that have a user ID under a meta key.
+	 *
+	 * @param string $key     Meta key.
+	 * @param int    $user_id User.
+	 * @return int[]
+	 */
+	private static function ids_with( string $key, int $user_id ): array {
 		global $wpdb;
 		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One indexed lookup; meta queries cannot select by value across posts more simply.
-			$wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", self::HELPER_META, (string) $user_id )
+			$wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", $key, (string) $user_id )
 		);
 		return array_values( array_unique( array_map( 'intval', $ids ) ) );
 	}

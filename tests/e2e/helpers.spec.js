@@ -169,4 +169,74 @@ test.describe( 'Helper applications', () => {
 		).toHaveCount( 0 );
 		await helperContext.close();
 	} );
+
+	test( 'the author reports a Helper reply and removes that Helper, who then sees the conversation closed', async ( {
+		page,
+		browser,
+		request,
+	}, testInfo ) => {
+		await signedInFriend( page, request, testInfo, 'author-d' );
+		await page.goto( '/escrever/' );
+		await page.getByLabel( 'Título' ).fill( 'Pedido com desconforto' );
+		await page
+			.getByLabel( 'O que está acontecendo?' )
+			.fill( 'Texto do pedido.' );
+		await page.getByRole( 'button', { name: 'Enviar pedido' } ).click();
+		const code = new URL( page.url() ).pathname
+			.split( '/' )
+			.filter( Boolean )
+			.pop();
+		wp( 'euteajudo', 'summary', code, 'Resumo para desconforto.' );
+
+		const helperContext = await browser.newContext( {
+			ignoreHTTPSErrors: true,
+		} );
+		const helper = await helperContext.newPage();
+		const helperEmail = await signedInFriend(
+			helper,
+			request,
+			testInfo,
+			'helper-d'
+		);
+		wp( 'user', 'set-role', helperEmail, 'eta_helper' );
+		await helper.goto( `/ajudar/${ code }/` );
+		await helper
+			.getByRole( 'button', { name: 'Quero ajudar neste pedido' } )
+			.click();
+		await helper.getByLabel( 'Responder' ).fill( 'Me passa seu telefone.' );
+		await helper.getByRole( 'button', { name: 'Enviar resposta' } ).click();
+
+		await page.reload();
+		const answer = page.locator( '.eta-msg-other' ).last();
+		await answer.getByText( 'Denunciar', { exact: true } ).click();
+		await answer.getByLabel( 'Pediu contato ou dados pessoais' ).check();
+		await answer.getByRole( 'button', { name: 'Enviar denúncia' } ).click();
+		await expect( page.locator( '.eta-msg-other' ).last() ).toContainText(
+			'Você denunciou esta mensagem'
+		);
+
+		const again = page.locator( '.eta-msg-other' ).last();
+		await again
+			.getByText( 'Não me senti confortável', { exact: true } )
+			.click();
+		await again
+			.getByLabel( 'Também tirar esta pessoa da minha conversa' )
+			.check();
+		await again
+			.getByRole( 'button', { name: 'Enviar', exact: true } )
+			.click();
+		await expect( page.locator( '.eta-msg-other' ).last() ).toContainText(
+			'não acompanha mais a conversa'
+		);
+
+		await helper.reload();
+		await expect( helper.getByRole( 'status' ) ).toContainText(
+			'Esta conversa foi encerrada'
+		);
+		await expect( helper.getByLabel( 'Responder' ) ).toHaveCount( 0 );
+		await expect( helper.locator( 'body' ) ).not.toContainText(
+			'Não me senti confortável'
+		);
+		await helperContext.close();
+	} );
 } );

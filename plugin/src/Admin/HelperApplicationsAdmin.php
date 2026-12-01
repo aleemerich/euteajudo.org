@@ -13,6 +13,7 @@ use EuTeAjudo\Accounts\Aliases;
 use EuTeAjudo\HelpRequests\HelpRequestType;
 use EuTeAjudo\HelpRequests\View;
 use EuTeAjudo\Helpers\ApplicationForm;
+use EuTeAjudo\Helpers\Discomforts;
 use EuTeAjudo\Helpers\HelperApplications as Apps;
 
 /**
@@ -139,6 +140,7 @@ final class HelperApplicationsAdmin {
 		echo '<dt>' . esc_html__( 'Alias', 'euteajudo' ) . '</dt><dd>' . esc_html( Aliases::label( Aliases::number_of( $user->ID ) ) ) . '</dd>';
 		echo '<dt>' . esc_html__( 'Account created', 'euteajudo' ) . '</dt><dd>' . esc_html( View::numeric_date_time( (int) strtotime( $user->user_registered . ' UTC' ) ) ) . '</dd>';
 		echo '<dt>' . esc_html__( 'Requests written', 'euteajudo' ) . '</dt><dd>' . (int) $requests . '</dd>';
+		echo '<dt>' . esc_html__( 'Discomforts received', 'euteajudo' ) . '</dt><dd>' . (int) Discomforts::count( $user->ID ) . '</dd>';
 		echo '<dt>' . esc_html__( 'Decision', 'euteajudo' ) . '</dt><dd>' . esc_html( ApplicationForm::decision_label( $decision ) ) . '</dd>';
 		foreach ( ApplicationForm::decision_lines( $post->ID, true ) as $line ) {
 			echo '<dd>' . esc_html( $line ) . '</dd>';

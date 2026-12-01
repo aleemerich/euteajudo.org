@@ -154,7 +154,7 @@ $euteajudo_filters = Lists::filters();
 			<ul class="eta-requests">
 				<?php foreach ( $euteajudo_result['items'] as $euteajudo_item ) : ?>
 					<?php
-					$euteajudo_closed = HelpRequestType::CLOSED === $euteajudo_item->post_status;
+					$euteajudo_closed = Participation::looks_closed( $euteajudo_item, $euteajudo_viewer );
 					$euteajudo_new    = ! $euteajudo_closed && Participation::has_unseen( $euteajudo_item->ID, $euteajudo_viewer );
 					?>
 					<li class="<?php echo esc_attr( $euteajudo_closed ? 'is-closed' : '' ); ?>">

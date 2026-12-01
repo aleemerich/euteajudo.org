@@ -111,6 +111,7 @@ final class HelpRequests {
 		return (int) $post->post_author === $user_id
 			|| user_can( $user_id, 'edit_others_eta_help_requests' )
 			|| Participation::is_participant( $post->ID, $user_id )
+			|| Participation::is_removed( $post->ID, $user_id )
 			|| Participation::can_preview( $post, $user_id );
 	}
 
