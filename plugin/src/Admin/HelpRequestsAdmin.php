@@ -16,9 +16,11 @@ use EuTeAjudo\HelpRequests\HelpRequests;
 use EuTeAjudo\HelpRequests\HelpRequestType as Type;
 use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\PrivacyChecks;
+use EuTeAjudo\HelpRequests\Reports;
 use EuTeAjudo\HelpRequests\Replies;
 use EuTeAjudo\HelpRequests\Schedules;
 use EuTeAjudo\HelpRequests\View;
+use EuTeAjudo\Helpers\Discomforts;
 use EuTeAjudo\Helpers\Participation;
 
 /**
@@ -30,6 +32,7 @@ final class HelpRequestsAdmin {
 	public const ALIAS_USED_META = '_eta_alias_used';
 	public const REPLY_ACTION    = 'eta_admin_reply';
 	public const PRIVACY_ACTION  = 'eta_admin_privacy';
+	public const CARE_ACTION     = 'eta_admin_care';
 
 	/**
 	 * Result of the reply sent with the last save, for the redirect.
@@ -57,6 +60,7 @@ final class HelpRequestsAdmin {
 		add_action( 'add_meta_boxes_' . Type::POST_TYPE, array( self::class, 'boxes' ) );
 		add_action( 'save_post_' . Type::POST_TYPE, array( self::class, 'reply_on_save' ), 20 );
 		add_action( 'save_post_' . Type::POST_TYPE, array( self::class, 'privacy_on_save' ), 20 );
+		add_action( 'save_post_' . Type::POST_TYPE, array( self::class, 'care_on_save' ), 20 );
 		add_filter( 'redirect_post_location', array( self::class, 'redirect_with_result' ) );
 		add_filter( 'post_updated_messages', array( self::class, 'messages' ) );
 		add_action( 'admin_notices', array( self::class, 'notice' ) );
@@ -112,6 +116,14 @@ final class HelpRequestsAdmin {
 		return match ( $situation ) {
 			'late'   => Schedules::late_query(),
 			'privacy' => PrivacyChecks::pending_query(),
+			'reports' => array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few reported requests.
+					array(
+						'key'     => Reports::REPORTED_META,
+						'compare' => 'EXISTS',
+					),
+				),
+			),
 			'failed' => array(
 				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Few open requests.
 					array(
@@ -162,6 +174,9 @@ final class HelpRequestsAdmin {
 				if ( PrivacyChecks::request_pending( $post_id ) ) {
 					echo '<br><strong>' . esc_html__( 'Privacy check pending', 'euteajudo' ) . '</strong>';
 				}
+				if ( Reports::unseen( $post_id ) ) {
+					echo '<br><strong>' . esc_html__( 'New report', 'euteajudo' ) . '</strong>';
+				}
 				$failures = AgentWork::failures( $post_id );
 				if ( $failures > 0 ) {
 					/* translators: %d: number of failed verifications. */
@@ -209,6 +224,7 @@ final class HelpRequestsAdmin {
 			'late'    => __( 'No Agent reply for 24h', 'euteajudo' ),
 			'failed'  => __( 'Failed verification', 'euteajudo' ),
 			'privacy' => __( 'Privacy check pending', 'euteajudo' ),
+			'reports' => __( 'With reports', 'euteajudo' ),
 		) as $value => $label ) {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
@@ -315,6 +331,7 @@ final class HelpRequestsAdmin {
 			} else {
 				echo View::paragraphs( $reply->comment_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View.
 			}
+			echo self::care_notes( 'reply', (int) $reply->comment_ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in care_notes().
 			echo self::versions( MessageHistory::reply_versions( (int) $reply->comment_ID ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in versions().
 			echo '</div>';
 		}
@@ -542,13 +559,25 @@ final class HelpRequestsAdmin {
 	private static function helpers_facts( int $request_id ): void {
 		$name   = static fn ( int $user_id ): string => Aliases::label( Aliases::number_of( $user_id ) );
 		$joined = Participation::joined( $request_id );
-		echo '<p><strong>' . esc_html__( 'Helpers', 'euteajudo' ) . ':</strong> ';
-		echo esc_html(
-			array() === $joined
-				? __( 'none', 'euteajudo' )
-				: implode( ', ', array_map( static fn ( int $user_id, int $time ): string => $name( $user_id ) . ' (' . View::numeric_date_time( $time ) . ')', array_keys( $joined ), $joined ) )
-		);
+		wp_nonce_field( self::CARE_ACTION, '_eta_admin_care_nonce' );
+		echo '<p><strong>' . esc_html__( 'Helpers', 'euteajudo' ) . ':</strong>';
+		if ( array() === $joined ) {
+			echo ' ' . esc_html__( 'none', 'euteajudo' );
+		}
 		echo '</p>';
+		if ( array() !== $joined ) {
+			echo '<ul>';
+			foreach ( $joined as $user_id => $time ) {
+				/* translators: %d: number of discomforts. */
+				$marks = sprintf( _n( '%d discomfort', '%d discomforts', Discomforts::count( $user_id ), 'euteajudo' ), Discomforts::count( $user_id ) );
+				echo '<li>' . esc_html( $name( $user_id ) . ', ' . View::numeric_date_time( $time ) . ' · ' . $marks ) . ' <button type="submit" name="eta_remove_helper" value="' . (int) $user_id . '" class="button-link">' . esc_html__( 'Remove from this request', 'euteajudo' ) . '</button></li>';
+			}
+			echo '</ul>';
+		}
+		$removed = get_post_meta( $request_id, Participation::REMOVED_AT_META, true );
+		if ( is_array( $removed ) && array() !== $removed ) {
+			echo '<p class="description">' . esc_html__( 'Removed', 'euteajudo' ) . ': ' . esc_html( implode( ', ', array_map( static fn ( $user_id, $time ): string => $name( (int) $user_id ) . ' (' . View::numeric_date_time( (int) $time ) . ')', array_keys( $removed ), $removed ) ) ) . '</p>';
+		}
 		if ( ! Participation::open_to_new( $request_id ) ) {
 			echo '<p class="description">' . esc_html__( 'The author closed it to new Helpers.', 'euteajudo' ) . '</p>';
 		}
@@ -560,6 +589,64 @@ final class HelpRequestsAdmin {
 				echo '<li>' . esc_html( $name( $view['user'] ) . ', ' . View::numeric_date_time( $view['time'] ) ) . '</li>';
 			}
 			echo '</ul></details>';
+		}
+		echo self::care_notes( 'request', $request_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in care_notes().
+		if ( Reports::unseen( $request_id ) ) {
+			echo '<p><button type="submit" name="eta_reports_seen" value="1" class="button">' . esc_html__( 'Mark reports as seen', 'euteajudo' ) . '</button></p>';
+		}
+	}
+
+	/**
+	 * Discomfort mark and reports on a message, for the panel.
+	 *
+	 * @param string $kind "request" or "reply".
+	 * @param int    $id   Message ID.
+	 */
+	private static function care_notes( string $kind, int $id ): string {
+		$name = static fn ( int $user_id ): string => Aliases::label( Aliases::number_of( $user_id ) );
+		$html = '';
+		$mark = 'reply' === $kind ? Discomforts::mark_of( $id ) : null;
+		if ( null !== $mark ) {
+			$html .= '<p><strong>' . esc_html(
+				$mark['removed']
+					/* translators: 1: date and time. */
+					? sprintf( __( 'Discomfort marked by the author on %s; the Helper was removed from the request.', 'euteajudo' ), View::numeric_date_time( $mark['time'] ) )
+					/* translators: 1: date and time. */
+					: sprintf( __( 'Discomfort marked by the author on %s.', 'euteajudo' ), View::numeric_date_time( $mark['time'] ) )
+			) . '</strong></p>';
+		}
+		$labels = Reports::reason_labels();
+		foreach ( Reports::of( $kind, $id ) as $report ) {
+			/* translators: 1: who reported, 2: date and time, 3: reason. */
+			$line  = sprintf( __( 'Reported by %1$s on %2$s: %3$s', 'euteajudo' ), $name( (int) $report['by'] ), View::numeric_date_time( (int) $report['time'] ), $labels[ $report['reason'] ] ?? $report['reason'] );
+			$html .= '<p><strong>' . esc_html( $line ) . '</strong>' . ( '' !== $report['note'] ? '<br>' . esc_html( $report['note'] ) : '' ) . '</p>';
+		}
+		return $html;
+	}
+
+	/**
+	 * Removes a Helper from the request, or marks its reports as seen, from the buttons in the
+	 * Request box.
+	 *
+	 * @param int $post_id Request ID.
+	 */
+	public static function care_on_save( int $post_id ): void {
+		if ( ! isset( $_POST['_eta_admin_care_nonce'] ) || ( ! isset( $_POST['eta_remove_helper'] ) && ! isset( $_POST['eta_reports_seen'] ) ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_eta_admin_care_nonce'] ) ), self::CARE_ACTION ) || ! current_user_can( 'edit_others_eta_help_requests' ) ) {
+			return;
+		}
+		if ( isset( $_POST['eta_remove_helper'] ) ) {
+			$helper_id = absint( $_POST['eta_remove_helper'] );
+			unset( $_POST['eta_remove_helper'] );
+			if ( Participation::is_participant( $post_id, $helper_id ) ) {
+				Participation::remove( $post_id, $helper_id );
+			}
+		}
+		if ( isset( $_POST['eta_reports_seen'] ) ) {
+			unset( $_POST['eta_reports_seen'] );
+			Reports::mark_seen( $post_id );
 		}
 	}
 

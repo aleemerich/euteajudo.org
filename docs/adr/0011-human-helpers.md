@@ -18,7 +18,9 @@ O MVP previa só o Agente de IA respondendo e deixava os Ajudadores humanos para
 ## O que o Amigo controla
 
 - **Aberto a novos Ajudadores (sim ou não):** com "não", o Pedido sai da lista e só quem já entrou continua. O Amigo muda quando quiser.
-- O Desconforto e o Afastamento do glossário (tirar um Ajudador da conversa) entram numa etapa seguinte.
+- **Desconforto:** numa Resposta de Ajudador, o autor marca "Não me senti confortável" e escolhe entre "Só avisar o site" e "Também tirar esta pessoa da minha conversa" (Afastamento). O Ajudador não fica sabendo. O Administrador recebe um e-mail sem conteúdo a cada marca e um alerta quando um Ajudador chega a 3 Desconfortos, somando os Pedidos; tirar o papel de Ajudador continua sendo decisão dele.
+- **Afastamento:** o Ajudador afastado deixa de acompanhar o Pedido, não volta pela lista e vê a conversa como encerrada, só até o momento do Afastamento. O Administrador também pode afastar um Ajudador pela caixa Pedido no painel.
+- **Denúncia:** o autor denuncia uma Resposta de Ajudador, e um Ajudador da conversa denuncia o que o autor escreveu, com um motivo e um texto opcional. O Administrador recebe um e-mail sem conteúdo, vê as denúncias no painel (filtro "Com denúncia") e as marca como vistas. Nada acontece automaticamente. Mensagens do Agente e do Administrador não são denunciadas por aqui.
 
 ## Como ficou na tela
 
@@ -51,4 +53,4 @@ Meus pedidos, Pedidos para ajudar e Conversas que acompanho têm busca, filtros 
 3. Conversa com várias pessoas e Conversas que acompanho (0.17.0).
 4. Aberto a novos Ajudadores (0.17.0).
 5. Busca, filtros e paginação nas três listas (0.17.0, sem migração).
-6. Desconforto, Afastamento e Denúncia.
+6. Desconforto, Afastamento e Denúncia (0.17.0, sem migração).

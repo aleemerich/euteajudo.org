@@ -165,11 +165,16 @@ _Evitar_: curtida, like, voto
 _Código_: `thanks` · metadado de comentário
 
 **Desconforto**:
-Marca que o autor do Pedido, ou um Administrador, coloca numa Resposta de Ajudador para dizer "não me senti confortável com essa resposta". Nenhum outro Amigo a vê. Respostas de Agente não recebem Desconforto.
+Marca que o autor do Pedido coloca numa Resposta de Ajudador para dizer "não me senti confortável com essa resposta". Ao marcar, o autor escolhe entre só avisar o site e também afastar o Ajudador (Afastamento). O Ajudador não fica sabendo; o Administrador recebe um e-mail a cada marca e um alerta quando um mesmo Ajudador chega a 3, somando os Pedidos. Respostas de Agente e do Administrador não recebem Desconforto.
 _Evitar_: denúncia, reclamação, dislike
 _Código_: `discomfort` · metadado de comentário
 
+**Denúncia**:
+Aviso ao Administrador sobre uma mensagem: o autor denuncia uma Resposta de Ajudador, e um Ajudador da conversa denuncia o que o autor escreveu. Tem um motivo (contato ou dados pessoais, dinheiro ou troca, ofensa ou assédio, golpe, risco, outro) e um texto opcional. Nada acontece sozinho: o Administrador lê e decide.
+_Evitar_: reclamação, flag
+_Código_: `report` · metadado `_eta_reports`
+
 **Afastamento**:
-Remoção silenciosa de um Ajudador de um Pedido depois de um Desconforto. Para o Ajudador afastado, o Pedido aparece como encerrado.
+Remoção silenciosa de um Ajudador de um Pedido, escolhida pelo autor junto com um Desconforto ou feita pelo Administrador no painel. Para o Ajudador afastado, o Pedido aparece como encerrado, só com o que foi escrito até o Afastamento, e ele não pode voltar.
 _Evitar_: bloqueio, banimento, suspensão
 _Código_: `removal` · metadado de post

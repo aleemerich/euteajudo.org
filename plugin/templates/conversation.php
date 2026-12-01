@@ -15,7 +15,9 @@ use EuTeAjudo\HelpRequests\MessageChanges;
 use EuTeAjudo\HelpRequests\MessageHistory;
 use EuTeAjudo\HelpRequests\PrivacyChecks;
 use EuTeAjudo\HelpRequests\Replies;
+use EuTeAjudo\HelpRequests\Reports;
 use EuTeAjudo\HelpRequests\View;
+use EuTeAjudo\Helpers\Discomforts;
 use EuTeAjudo\Helpers\Participation;
 
 defined( 'ABSPATH' ) || exit;
@@ -29,13 +31,35 @@ defined( 'ABSPATH' ) || exit;
 ?>
 	<?php
 	$euteajudo_is_author = (int) $euteajudo_request->post_author === $euteajudo_viewer;
-	$euteajudo_closed    = HelpRequestType::CLOSED === $euteajudo_request->post_status;
+	$euteajudo_removed   = ! $euteajudo_is_author && Participation::is_removed( $euteajudo_request->ID, $euteajudo_viewer );
+	$euteajudo_closed    = HelpRequestType::CLOSED === $euteajudo_request->post_status || $euteajudo_removed;
 	$euteajudo_replies   = View::replies( $euteajudo_request->ID );
-	$euteajudo_step      = Messages::current_step();
-	$euteajudo_joined    = Participation::is_participant( $euteajudo_request->ID, $euteajudo_viewer );
-	$euteajudo_deciding  = ! $euteajudo_is_author && ! $euteajudo_joined && Participation::can_preview( $euteajudo_request, $euteajudo_viewer );
-	$euteajudo_helping   = $euteajudo_joined || $euteajudo_deciding;
-	$euteajudo_author    = \EuTeAjudo\Accounts\Aliases::label( \EuTeAjudo\Accounts\Aliases::number_of( (int) $euteajudo_request->post_author ) );
+	if ( $euteajudo_removed ) {
+		// A removed Helper sees the conversation as it was when they left it, and closed.
+		$euteajudo_until   = Participation::removed_at( $euteajudo_request->ID, $euteajudo_viewer );
+		$euteajudo_replies = array_values( array_filter( $euteajudo_replies, static fn ( WP_Comment $reply ): bool => (int) strtotime( $reply->comment_date_gmt . ' UTC' ) <= $euteajudo_until ) );
+	}
+	// Report and discomfort forms: "What happened?" with the reasons, and the optional words.
+	$euteajudo_report_form = static function ( string $kind, int $id ) use ( $euteajudo_request ): string {
+		$reasons = Reports::reason_labels();
+		$field   = 'eta-report-' . $kind . '-' . $id;
+		$html    = '<details class="eta-msg-change"><summary>' . esc_html__( 'Report', 'euteajudo' ) . '</summary>' . FormView::open( 'report' );
+		$html   .= '<input type="hidden" name="code" value="' . esc_attr( $euteajudo_request->post_name ) . '"><input type="hidden" name="kind" value="' . esc_attr( $kind ) . '"><input type="hidden" name="id" value="' . (int) $id . '">';
+		$html   .= '<p>' . esc_html__( 'Only the people who run the site see reports. Nobody else is told who reported.', 'euteajudo' ) . '</p>';
+		$html   .= '<fieldset class="eta-before"><legend>' . esc_html__( 'What happened?', 'euteajudo' ) . '</legend>';
+		foreach ( $reasons as $value => $label ) {
+			$html .= '<label class="eta-choice"><input type="radio" name="reason" value="' . esc_attr( $value ) . '"> ' . esc_html( $label ) . '</label>';
+		}
+		$html .= '</fieldset><label for="' . esc_attr( $field ) . '">' . esc_html__( 'If you want, tell us more (optional)', 'euteajudo' ) . '</label>';
+		$html .= '<textarea id="' . esc_attr( $field ) . '" name="note" rows="3"></textarea>';
+		$html .= '<button class="eta-button eta-button-quiet wp-element-button" type="submit">' . esc_html__( 'Send report', 'euteajudo' ) . '</button></form></details>';
+		return $html;
+	};
+	$euteajudo_step        = Messages::current_step();
+	$euteajudo_joined      = Participation::is_participant( $euteajudo_request->ID, $euteajudo_viewer );
+	$euteajudo_deciding    = ! $euteajudo_is_author && ! $euteajudo_joined && Participation::can_preview( $euteajudo_request, $euteajudo_viewer );
+	$euteajudo_helping     = $euteajudo_joined || $euteajudo_deciding;
+	$euteajudo_author      = \EuTeAjudo\Accounts\Aliases::label( \EuTeAjudo\Accounts\Aliases::number_of( (int) $euteajudo_request->post_author ) );
 	?>
 	<?php if ( $euteajudo_is_author ) : ?>
 		<a class="eta-back" href="<?php echo esc_url( Pages::url( Pages::MY_REQUESTS ) ); ?>"><?php esc_html_e( 'My requests', 'euteajudo' ); ?></a>
@@ -109,6 +133,11 @@ defined( 'ABSPATH' ) || exit;
 				</details>
 			</div>
 		<?php endif; ?>
+		<?php if ( Reports::reported_by( 'request', $euteajudo_request->ID, $euteajudo_viewer ) ) : ?>
+			<p class="eta-msg-note"><?php esc_html_e( 'You reported this message. The people who run the site will look at it carefully.', 'euteajudo' ); ?></p>
+		<?php elseif ( Reports::can_report( 'request', $euteajudo_request->ID, $euteajudo_viewer ) ) : ?>
+			<div class="eta-msg-actions"><?php echo $euteajudo_report_form( 'request', $euteajudo_request->ID ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?></div>
+		<?php endif; ?>
 	</article>
 	<?php foreach ( $euteajudo_replies as $euteajudo_reply ) : ?>
 		<?php
@@ -161,13 +190,56 @@ defined( 'ABSPATH' ) || exit;
 						<button class="eta-thanks" type="submit" aria-pressed="<?php echo $euteajudo_thanked ? 'true' : 'false'; ?>"><?php esc_html_e( 'This helped me', 'euteajudo' ); ?></button>
 					</form>
 				<?php endif; ?>
+				<?php
+				$euteajudo_mark       = $euteajudo_is_author ? Discomforts::mark_of( $euteajudo_reply_id ) : null;
+				$euteajudo_discomfort = Discomforts::can_mark( $euteajudo_reply, $euteajudo_viewer );
+				$euteajudo_reported   = Reports::reported_by( 'reply', $euteajudo_reply_id, $euteajudo_viewer );
+				$euteajudo_reportable = ! $euteajudo_reported && Reports::can_report( 'reply', $euteajudo_reply_id, $euteajudo_viewer );
+				?>
+				<?php if ( null !== $euteajudo_mark ) : ?>
+					<p class="eta-msg-note">
+						<?php
+						echo esc_html(
+							$euteajudo_mark['removed']
+								? __( 'You told us you did not feel comfortable with this reply. This person no longer follows the conversation.', 'euteajudo' )
+								: __( 'You told us you did not feel comfortable with this reply. Thank you for telling us.', 'euteajudo' )
+						);
+						?>
+					</p>
+				<?php endif; ?>
+				<?php if ( $euteajudo_reported ) : ?>
+					<p class="eta-msg-note"><?php esc_html_e( 'You reported this message. The people who run the site will look at it carefully.', 'euteajudo' ); ?></p>
+				<?php endif; ?>
+				<?php if ( $euteajudo_discomfort || $euteajudo_reportable ) : ?>
+					<div class="eta-msg-actions">
+						<?php if ( $euteajudo_discomfort ) : ?>
+							<details class="eta-msg-change">
+								<summary><?php esc_html_e( 'I did not feel comfortable', 'euteajudo' ); ?></summary>
+								<?php echo FormView::open( 'discomfort' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
+									<input type="hidden" name="code" value="<?php echo esc_attr( $euteajudo_request->post_name ); ?>">
+									<input type="hidden" name="reply" value="<?php echo (int) $euteajudo_reply_id; ?>">
+									<p><?php esc_html_e( 'Thank you for telling us. The person who wrote it is not told.', 'euteajudo' ); ?></p>
+									<fieldset class="eta-before">
+										<legend><?php esc_html_e( 'What do you prefer?', 'euteajudo' ); ?></legend>
+										<label class="eta-choice"><input type="radio" name="remove" value="0" checked> <?php esc_html_e( 'Just let the site know', 'euteajudo' ); ?></label>
+										<label class="eta-choice"><input type="radio" name="remove" value="1"> <?php esc_html_e( 'Also remove this person from my conversation', 'euteajudo' ); ?></label>
+									</fieldset>
+									<button class="eta-button eta-button-quiet wp-element-button" type="submit"><?php esc_html_e( 'Send', 'euteajudo' ); ?></button>
+								</form>
+							</details>
+						<?php endif; ?>
+						<?php if ( $euteajudo_reportable ) : ?>
+							<?php echo $euteajudo_report_form( 'reply', $euteajudo_reply_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
 			<?php endif; ?>
 		</article>
 	<?php endforeach; ?>
 
 	<div id="latest"></div>
 	<?php if ( $euteajudo_closed ) : ?>
-		<?php echo FormView::notice( __( 'This request is closed. You can reopen it whenever you want to keep talking.', 'euteajudo' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
+		<?php echo FormView::notice( $euteajudo_is_author ? __( 'This request is closed. You can reopen it whenever you want to keep talking.', 'euteajudo' ) : __( 'This conversation is closed.', 'euteajudo' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
 		<?php if ( $euteajudo_is_author ) : ?>
 			<?php echo FormView::open( 'reopen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in View. ?>
 				<input type="hidden" name="code" value="<?php echo esc_attr( $euteajudo_request->post_name ); ?>">

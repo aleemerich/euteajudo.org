@@ -115,6 +115,23 @@ Use três janelas: o autor (Amigo comum), o Ajudador aprovado na parte B2 e o pa
 - [ ] **Meus pedidos com muitos Pedidos**: rode `ddev wp euteajudo seed --friends=1` ou escreva mais de 20 Pedidos com o mesmo Amigo.
   - Esperado: aparecem a busca, o filtro de situação e "Página 1 de 2" com "Próxima". Os filtros continuam ao trocar de página.
 
+## B4. Desconforto, Afastamento e Denúncia
+
+Continue com o autor e o Ajudador da parte B3, numa conversa aberta em que o Ajudador respondeu.
+
+- [ ] **Desconforto sem afastar**: como autor, numa Resposta do Ajudador, clique em "Não me senti confortável", deixe "Só avisar o site" e envie.
+  - Esperado: embaixo da Resposta, "Você contou que não se sentiu confortável...". O Ajudador continua na conversa e não vê nada disso.
+  - No Mailpit, o Administrador recebe "EuTeAjudo: desconforto com a resposta de um Ajudador", só com o link. No painel, a Resposta mostra "Desconforto marcado pelo autor em ...", e a candidatura do Ajudador mostra "Desconfortos recebidos: 1".
+- [ ] **Desconforto com Afastamento**: o Ajudador responde de novo. Como autor, marque desconforto e escolha "Também tirar esta pessoa da minha conversa".
+  - Esperado: como Ajudador, em "Conversas que acompanho" o Pedido aparece como encerrado. Ao abrir: "Esta conversa foi encerrada", sem campo de resposta e sem o que o autor escrever depois.
+  - O Pedido não volta para "Pedidos para ajudar" desse Ajudador.
+- [ ] **Alerta com 3**: repita o Desconforto em mais Pedidos com o mesmo Ajudador até somar 3. O e-mail ao Administrador muda para "EuTeAjudo: um Ajudador recebeu vários desconfortos".
+- [ ] **Denúncia do autor**: numa Resposta de Ajudador, clique em "Denunciar", escolha "Pediu contato ou dados pessoais", escreva algo e envie.
+  - Esperado: "Você denunciou esta mensagem...". O Administrador recebe "EuTeAjudo: uma mensagem foi denunciada". No painel, a coluna Status mostra "Denúncia nova", o filtro "Com denúncia" encontra o Pedido, e a Resposta mostra o motivo e o texto.
+  - Clique em "Marcar denúncias como vistas": "Denúncia nova" some.
+- [ ] **Denúncia do Ajudador**: como Ajudador que entrou numa conversa, denuncie o texto do Pedido. O Administrador recebe o e-mail.
+- [ ] **Afastar pelo painel**: na caixa Pedido, clique em "Afastar deste pedido" ao lado de um Ajudador e salve. Ele passa para "Afastados".
+
 ## C. Pedido do Amigo
 
 - [ ] **Escrever**: com um Amigo, vá em Escrever. Use o título "Teste de pedido" e um texto com um telefone, como "me liga 11912345678", e um e-mail.

@@ -45,6 +45,8 @@ final class Dispatcher {
 		'helper_join'      => array( 'code' ),
 		'helper_leave'     => array( 'code' ),
 		'helper_access'    => array( 'code', 'open' ),
+		'discomfort'       => array( 'code', 'reply', 'remove' ),
+		'report'           => array( 'code', 'kind', 'id', 'reason', 'note' ),
 	);
 
 	/**
@@ -144,6 +146,8 @@ final class Dispatcher {
 			'helper_join'      => HelperForms::join( $input ),
 			'helper_leave'     => HelperForms::leave( $input ),
 			'helper_access'    => HelperForms::access( $input ),
+			'discomfort'       => HelperForms::discomfort( $input ),
+			'report'           => HelperForms::report( $input ),
 		};
 	}
 
